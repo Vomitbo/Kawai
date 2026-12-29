@@ -1,7 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
+<!-- ... existing code ... -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kawaii Tokyo Tracker 🎀</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,7 +8,7 @@
     *, *::before, *::after { box-sizing: border-box; max-width: 100%; }
     :root {
       --bg-grad: linear-gradient(155deg, #FFF5F7 0%, #FFE4EC 52%, #FFF9E6 100%);
-      --card-bg: rgba(255, 240, 246, 0.88);
+      --card-bg: rgba(255, 240, 246, 0.9);
       --card-border: rgba(255, 117, 151, 0.56);
       --lace-ring: rgba(255, 255, 255, 0.92);
       --text: #4A2433;
@@ -35,7 +32,7 @@
     }
     body[data-theme="gothic"] {
       --bg-grad: radial-gradient(circle at 50% 0%, #2C1B2D 0%, #1A141A 65%, #0F0A10 100%);
-      --card-bg: rgba(34, 22, 36, 0.9);
+      --card-bg: rgba(34, 22, 36, 0.92);
       --card-border: rgba(255, 105, 180, 0.72);
       --lace-ring: rgba(255, 182, 222, 0.42);
       --text: #FFE4F2;
@@ -56,7 +53,7 @@
     }
     body[data-theme="matcha"] {
       --bg-grad: linear-gradient(155deg, #EBF5EB 0%, #F4FAF2 50%, #FFF0F5 100%);
-      --card-bg: rgba(238, 250, 242, 0.9);
+      --card-bg: rgba(238, 250, 242, 0.92);
       --card-border: rgba(255, 133, 162, 0.58);
       --lace-ring: rgba(255, 255, 255, 0.92);
       --text: #223E2F;
@@ -77,7 +74,7 @@
     }
     body[data-theme="mochi"] {
       --bg-grad: linear-gradient(155deg, #F3E8FF 0%, #FCE7F3 56%, #FFF1E6 100%);
-      --card-bg: rgba(250, 243, 255, 0.9);
+      --card-bg: rgba(250, 243, 255, 0.92);
       --card-border: rgba(236, 72, 153, 0.56);
       --lace-ring: rgba(255, 255, 255, 0.92);
       --text: #3A234E;
@@ -113,7 +110,7 @@
       z-index: -1; pointer-events: none;
     }
     #fx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 120; }
-    .app-shell { position: relative; z-index: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 14px 12px 104px; }
+    .app-shell { position: relative; z-index: 1; width: 100%; max-width: 840px; margin: 0 auto; padding: 14px 12px 96px; }
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--card-bg); border: 2px solid var(--card-border);
@@ -147,47 +144,86 @@
       box-shadow: 0 5px 14px rgba(226, 140, 170, 0.16);
     }
     .tab-btn.active { background: var(--tab-active-bg); color: var(--tab-active-text); border-color: transparent; box-shadow: var(--glow); }
-    .tabs-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .panel { display: none; }
     .panel.active { display: block; }
-    .card {
-      position: relative; overflow: hidden; background: linear-gradient(165deg, #FFFFFF 0%, #FFF8FA 68%, #FFF2F6 100%);
-      border: 2px solid rgba(226, 182, 122, 0.72); outline: 2.5px dashed rgba(255, 165, 196, 0.72);
-      outline-offset: -7px; border-radius: 28px; padding: 18px 16px; margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(212, 132, 160, 0.16), inset 0 0 0 1.5px rgba(255,255,255,0.95);
+    .card, .fate-card, .quote-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(165deg, rgba(255,255,255,0.96) 0%, rgba(255,246,249,0.94) 100%);
+      border: 2px solid rgba(226, 182, 122, 0.72);
+      outline: 2.5px dashed rgba(255, 165, 196, 0.72);
+      outline-offset: -7px;
+      border-radius: 30px; padding: 18px 16px; margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(212, 132, 160, 0.16);
     }
-    body[data-theme="gothic"] .card {
+    body[data-theme="gothic"] .card,
+    body[data-theme="gothic"] .fate-card,
+    body[data-theme="gothic"] .quote-card {
       background: linear-gradient(165deg, #2D182F 0%, #201122 100%);
     }
-    .card::before, .card::after {
-      content: "✿ 🎀 ✿"; position: absolute; font-size: 0.62rem; letter-spacing: 2px;
-      color: rgba(214, 158, 92, 0.72); pointer-events: none;
-    }
-    .card::before { top: 6px; left: 14px; }
-    .card::after { bottom: 6px; right: 14px; content: "☕ ♡ ✿"; }
     .card-title {
-      margin: 0 0 4px; text-align: center;
-      font-family: "Great Vibes", "Parisienne", cursive; font-size: clamp(1.65rem, 6vw, 2.2rem);
-      font-weight: 400; color: #D94E82; letter-spacing: 0.02em;
+      margin: 0 0 8px; text-align: center;
+      font-family: "Great Vibes", "Parisienne", cursive;
+      font-size: clamp(1.65rem, 6vw, 2.2rem); font-weight: 400; color: #D94E82;
     }
+    .card-title::before { content: "🎀 "; font-family: "Nunito", sans-serif; font-size: 1rem; }
+    .card-title::after { content: " 🎀"; font-family: "Nunito", sans-serif; font-size: 1rem; }
     body[data-theme="gothic"] .card-title { color: #F7C568; }
-    .fate-card {
-      position: relative; overflow: hidden; background: var(--thread-grad);
-      border: 2px solid rgba(226, 182, 122, 0.72); outline: 2.5px dashed rgba(255, 165, 196, 0.72);
-      outline-offset: -7px; border-radius: 30px; padding: 18px 16px; margin-bottom: 14px; box-shadow: var(--glow);
+    .diary-hero {
+      position: relative;
+      background: linear-gradient(165deg, #FFFFFF 0%, #FFF6F9 68%, #FFF0F5 100%);
+      border: 2px solid rgba(226, 182, 122, 0.72);
+      outline: 3px dashed rgba(255, 165, 196, 0.75);
+      outline-offset: -8px;
+      border-radius: 34px; padding: 20px 16px 16px; margin: 10px 0 12px;
+      text-align: center; box-shadow: 0 12px 30px rgba(214, 138, 164, 0.18);
     }
-    .fate-inner { background: rgba(255, 255, 255, 0.86); border-radius: 22px; padding: 16px; color: #4A2433; }
-    body[data-theme="gothic"] .fate-inner { background: rgba(28, 18, 32, 0.88); color: #FFE4F2; }
+    body[data-theme="gothic"] .diary-hero { background: linear-gradient(165deg, #2C172D 0%, #1E1020 100%); }
+    .diary-script { font-family: "Great Vibes", cursive; font-size: clamp(2.1rem, 8.2vw, 3.1rem); color: #E25A8A; line-height: 1.05; margin: 0; }
+    .diary-subtitle { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(1.05rem, 3.8vw, 1.32rem); color: var(--muted); margin: 4px 0 12px; }
+    .diary-meta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; align-items: center; }
+    .diary-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(224, 172, 108, 0.65);
+      color: var(--text); font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 0.98rem;
+    }
+    body[data-theme="gothic"] .diary-pill { background: rgba(45, 25, 48, 0.9); }
+    .tokyo-clock-hero {
+      margin: 8px auto 10px;
+      padding: 12px 18px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 117, 151, 0.16), rgba(255, 209, 102, 0.22));
+      border: 2px solid #FF7597;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--glow);
+    }
+    .tokyo-clock-label { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.08em; color: var(--accent-strong); }
+    .tokyo-clock-big {
+      font-family: "M PLUS Rounded 1c", monospace;
+      font-size: clamp(1.95rem, 7.5vw, 3.05rem);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .diary-letter-note {
+      font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.04rem; font-style: italic;
+      color: var(--text); border: 1.5px dashed rgba(224, 172, 108, 0.72); border-radius: 20px; padding: 8px 14px;
+    }
+    .fate-inner { background: rgba(255, 255, 255, 0.88); border-radius: 22px; padding: 16px; color: #4A2433; }
+    body[data-theme="gothic"] .fate-inner { background: rgba(28, 18, 32, 0.9); color: #FFE4F2; }
     .countdown-big { text-align: center; font-size: clamp(2.1rem, 9vw, 3.3rem); font-weight: 900; color: var(--accent-strong); line-height: 1.05; margin: 6px 0; }
     .target-date-big { text-align: center; font-size: clamp(1.18rem, 5vw, 1.7rem); font-weight: 900; margin: 4px 0 10px; }
     .progress-track { position: relative; width: 100%; height: 14px; border-radius: 999px; background: var(--bar-bg); overflow: hidden; margin: 10px 0; }
     .progress-fill { position: relative; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--sun)); transition: width 0.35s ease; }
-    .stats-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .stats-2, .stats-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    @media (min-width: 640px) { .stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .stat-box { background: var(--bar-bg); border-radius: 16px; padding: 10px; text-align: center; }
-    .stat-box strong { display: block; font-size: 1.12rem; font-weight: 900; }
-    .stat-box span { font-size: 0.76rem; color: var(--muted); }
+    .stat-box strong { display: block; font-size: 1.08rem; font-weight: 900; }
+    .stat-box span { font-size: 0.74rem; color: var(--muted); }
     .row-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
-    input {
+    input, select {
       width: 100%; border: 2px solid var(--card-border); background: var(--input-bg);
       color: var(--text); border-radius: 15px; padding: 9px 12px; font-family: inherit; font-weight: 800; font-size: 0.92rem;
     }
@@ -199,242 +235,107 @@
       cursor: pointer; overflow: hidden; font-size: 1.35rem; box-shadow: var(--glow);
     }
     .sticker-slot img { width: 100%; height: 100%; object-fit: cover; }
-    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 6px; flex-wrap: wrap; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
     .cal-cell {
-      min-height: 58px; padding: 4px 2px; gap: 1px; border-radius: 14px; background: var(--cal-empty); border: 1.5px solid var(--card-border);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.82rem; cursor: pointer;
+      min-height: 58px; padding: 4px 2px; gap: 1px; border-radius: 14px; background: var(--cal-empty);
+      border: 1.5px solid var(--card-border); display: flex; flex-direction: column; align-items: center;
+      justify-content: center; font-size: 0.82rem; cursor: pointer;
     }
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .cal-cell.filled { background: var(--cal-filled); font-weight: 900; }
     .cal-cell .cal-day { font-size: 0.78rem; font-weight: 900; line-height: 1.05; }
     .cal-cell .cal-kcal { font-size: 0.66rem; font-weight: 900; color: var(--accent-strong); line-height: 1.05; }
     .cal-cell .cal-loss { font-size: 0.68rem; font-weight: 900; color: var(--accent-strong); line-height: 1.08; white-space: nowrap; }
-    .cal-cell.has-loss { border-color: var(--accent-strong); box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.25); }
-
     .weekly-big { text-align: center; font-size: 1.9rem; font-weight: 900; color: var(--accent-strong); margin: 4px 0; }
     .measure-rows { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
-    .measure-row { display: flex; align-items: center; justify-content: space-between; background: var(--bar-bg); border-radius: 14px; padding: 9px 12px; font-size: 0.9rem; font-weight: 800; }
-    .mirror-card { background: linear-gradient(155deg, rgba(255, 224, 236, 0.92), rgba(255, 245, 250, 0.94)); }
-    body[data-theme="gothic"] .mirror-card { background: linear-gradient(155deg, rgba(64, 28, 62, 0.92), rgba(34, 20, 38, 0.94)); }
-    .mirror-glass { background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 22px; padding: 16px 14px; text-align: center; margin-bottom: 10px; transition: opacity 0.25s ease, transform 0.25s ease; }
-    .mirror-glass.sparkle { opacity: 0.45; transform: scale(0.98); }
-    .mirror-jp { font-family: "M PLUS Rounded 1c", sans-serif; font-size: clamp(1.35rem, 5.2vw, 1.9rem); font-weight: 900; color: var(--accent-strong); }
-    .sweet-words-chip {
-      display: block; text-align: center; padding: 10px 14px; border-radius: 18px;
-      background: var(--bar-bg); border: 1.5px dashed var(--card-border);
-      font-weight: 800; font-size: 0.95rem; margin-bottom: 10px;
-    }
-    .gacha-locked-btn { opacity: 0.65; cursor: not-allowed !important; }
+    .measure-row { display: flex; align-items: center; justify-content: space-between; background: var(--bar-bg); border-radius: 14px; padding: 9px 12px; font-size: 0.9rem; font-weight: 800; gap: 8px; }
+    .pill-toggle { display: inline-flex; background: var(--bar-bg); border-radius: 999px; padding: 3px; border: 1.5px solid var(--card-border); }
+    .pill-toggle button { border: none; background: transparent; color: var(--text); font-family: inherit; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.84rem; }
+    .pill-toggle button.active { background: var(--tab-active-bg); color: var(--tab-active-text); }
+    .bar-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; min-height: 132px; padding: 10px 6px 4px; background: var(--bar-bg); border-radius: 18px; margin-top: 10px; }
+    .bar-chart.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .bar-fill { width: 100%; max-width: 34px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--sun), var(--accent-strong)); min-height: 4px; transition: height 0.3s ease; }
+    .bar-lbl { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+    .bar-val { font-size: 0.66rem; font-weight: 900; color: var(--text); white-space: nowrap; }
+    .affirm-glass { background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 22px; padding: 14px; text-align: center; margin-bottom: 10px; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .affirm-glass.sparkle { opacity: 0.45; transform: scale(0.98); }
+    .affirm-jp { font-family: "M PLUS Rounded 1c", sans-serif; font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 900; color: var(--accent-strong); }
+    .quote-text { font-size: 0.96rem; line-height: 1.5; font-weight: 700; text-align: center; }
 
-    /* Yamanote staggered station labels */
+    /* Gacha Princess */
+    .gp-crown-wrap { text-align: center; margin-bottom: 6px; font-size: 1.85rem; }
+    .gp-streak-medallion {
+      width: 100%; background: linear-gradient(155deg, #FFFFFF 0%, #FFF3F7 55%, #FFF8E6 100%);
+      border: 2.5px solid #E2B67A; outline: 3px dashed rgba(255, 143, 171, 0.75); outline-offset: -7px;
+      border-radius: 32px; padding: 18px 16px; text-align: center; cursor: pointer; box-shadow: 0 12px 28px rgba(226, 152, 178, 0.24);
+    }
+    .gp-streak-title { font-family: "Great Vibes", cursive; font-size: clamp(2.1rem, 7.5vw, 2.9rem); color: #D94E82; line-height: 1.05; }
+    .gp-streak-rank { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.22rem; font-weight: 700; color: #7A4B5E; margin-top: 4px; }
+    .gp-quests-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0; }
+    @media (min-width: 640px) { .gp-quests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .gp-quest-card { background: linear-gradient(165deg, #FFFFFF 0%, #FFF7FA 100%); border: 2px solid #E2B67A; border-radius: 26px; padding: 16px 14px; }
+    .gp-quest-card.done { background: linear-gradient(165deg, #F4FFF9 0%, #E7FBF0 100%); border-color: #68B892; }
+    .gp-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #FFE5EE; color: #B83A6B; border: 1px solid #E2B67A; }
+    .gp-badge.star5 { background: #FFF4CE; color: #9A6200; border-color: #F4B41A; }
+    .gp-check-btn { width: 100%; margin-top: 10px; padding: 10px 14px; border-radius: 999px; border: 2px solid #E2B67A; background: #FFF9FB; color: #5C3244; font-weight: 800; cursor: pointer; }
+    .gp-check-btn.checked { background: linear-gradient(135deg, #FF85A2, #FB6F92); color: #fff; border-color: #F4B41A; }
+    .gp-candy-btn {
+      width: 100%; padding: 13px 16px; border-radius: 999px; border: 2px solid #E2B67A;
+      background: linear-gradient(180deg, #FF9AB8 0%, #FB6F92 100%); color: #fff; font-weight: 800; cursor: pointer;
+    }
+    .gp-candy-btn:disabled { opacity: 0.75; background: linear-gradient(180deg, #F5DCE5, #E7C8D4); color: #6B4A58; cursor: not-allowed; }
+    .secret-box-stage {
+      text-align: center; padding: 18px 14px; border-radius: 26px;
+      background: radial-gradient(circle at 50% 25%, #FFFFFF, #FFF0F6); border: 2px dashed #E2B67A; margin-bottom: 12px;
+    }
+    .secret-gift-icon { font-size: 3.4rem; display: inline-block; transition: transform 0.25s ease; }
+    .secret-gift-icon.shaking { animation: giftShake 0.45s ease-in-out infinite; }
+    @keyframes giftShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-12deg) scale(1.12); }
+      75% { transform: rotate(12deg) scale(1.12); }
+    }
+    .gp-history-item { background: rgba(255,255,255,0.88); border: 1.5px solid #E2B67A; border-radius: 16px; padding: 9px 12px; margin-bottom: 8px; font-size: 0.92rem; color: #4A2433; }
+
+    /* Time Tab */
+    .timeline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 5px; margin: 10px 0; }
+    .hour-slot { border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 0.72rem; font-weight: 800; background: var(--bar-bg); border: 1px solid var(--card-border); }
+    .hour-slot.filled { background: var(--tab-active-bg); color: var(--tab-active-text); border-color: transparent; }
+
+    /* Japan Tab */
     .metro-wrap { position: relative; padding: 38px 2px 34px; margin: 4px 0 10px; }
     .metro-track { position: relative; height: 8px; border-radius: 999px; background: var(--bar-bg); margin: 0 14px; }
     .metro-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FF85A2, #FF2E93); transition: width 0.35s ease; }
-    .metro-train { position: absolute; top: -27px; left: 0%; transform: translateX(-50%); font-size: 1.35rem; transition: left 0.35s ease; pointer-events: none; }
-    .metro-stations {
-      position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-      align-items: center; margin-top: -17px;
-    }
+    .metro-train { position: absolute; top: -27px; left: 0%; transform: translateX(-50%); font-size: 1.35rem; transition: left 0.35s ease; }
+    .metro-stations { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; margin-top: -17px; }
     .metro-station { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .metro-dot {
-      width: 26px; height: 26px; border-radius: 999px; background: var(--input-bg);
-      border: 2.5px solid var(--card-border); display: flex; align-items: center; justify-content: center;
-      font-size: 0.72rem; z-index: 2;
-    }
-    .metro-station.reached .metro-dot {
-      background: linear-gradient(135deg, #FF7597, #FF2E93); border-color: #FF2E93; color: #fff; box-shadow: var(--glow);
-    }
-    .metro-label { position: absolute; font-size: 9px; font-weight: 800; line-height: 1.1; white-space: nowrap; pointer-events: none; }
+    .metro-dot { width: 26px; height: 26px; border-radius: 999px; background: var(--input-bg); border: 2.5px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; z-index: 2; }
+    .metro-station.reached .metro-dot { background: linear-gradient(135deg, #FF7597, #FF2E93); border-color: #FF2E93; color: #fff; }
+    .metro-label { position: absolute; font-size: 9px; font-weight: 800; white-space: nowrap; }
     .metro-station.top .metro-label { bottom: 30px; }
     .metro-station.bottom .metro-label { top: 30px; }
-    .metro-amt { display: block; font-size: 8px; color: var(--muted); }
-
-    /* Shinkansen Boarding Pass */
-    .ticket-card {
-      position: relative; border-radius: 24px; padding: 18px 18px 16px; margin-bottom: 14px;
-      border: 2px solid #FF85A2; background: linear-gradient(145deg, rgba(255, 232, 242, 0.78), rgba(255, 248, 252, 0.86));
-      opacity: 0.82; overflow: hidden; transition: all 0.35s ease; box-shadow: var(--glow);
-    }
-    .ticket-card::before, .ticket-card::after {
-      content: ""; position: absolute; top: 50%; transform: translateY(-50%);
-      width: 22px; height: 22px; border-radius: 999px; background: var(--card-bg); border: 2px dashed #FF7597;
-    }
-    .ticket-card::before { left: -12px; }
-    .ticket-card::after { right: -12px; }
-    .ticket-card.tier-mid {
-      opacity: 1; background: linear-gradient(145deg, #FF7597, #FF4D6D); color: #FFFFFF;
-      border-color: #FFD166; box-shadow: 0 0 24px rgba(255, 77, 109, 0.45);
-    }
-    .ticket-card.tier-gold {
-      opacity: 1; background: linear-gradient(135deg, #FF85A2 0%, #FFD166 50%, #FF4D6D 100%);
-      background-size: 200% 200%; animation: ticketGoldShift 4s ease infinite;
-      color: #2B1020; border-color: #FFD166; box-shadow: 0 0 32px rgba(255, 209, 102, 0.75);
-    }
-    @keyframes ticketGoldShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    .ticket-sparkles { position: absolute; inset: 0; pointer-events: none; display: none; }
-    .ticket-card.tier-gold .ticket-sparkles { display: block; }
-    .ticket-sp { position: absolute; font-size: 1rem; animation: spFloat 1.8s ease-in-out infinite; }
-    @keyframes spFloat {
-      0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.7; }
-      50% { transform: translateY(-7px) scale(1.2); opacity: 1; }
-    }
-    .ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 2px dashed rgba(255, 77, 109, 0.45); padding-bottom: 8px; }
-    .ticket-route { font-size: clamp(1rem, 4.2vw, 1.35rem); font-weight: 900; letter-spacing: 0.04em; margin: 10px 0 4px; text-align: center; }
-    .ticket-sub { text-align: center; font-size: 0.78rem; opacity: 0.85; }
-    .ticket-passenger {
-      display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.55); color: #3D1A2B; font-weight: 900; cursor: pointer; border: none;
-    }
-    .ticket-barcode { text-align: center; letter-spacing: 0.25em; font-size: 0.92rem; margin: 10px 0 6px; opacity: 0.85; }
-    .ticket-status-box { text-align: center; font-size: 1.04rem; font-weight: 900; margin-top: 4px; }
-    .ticket-stamp {
-      position: absolute; right: 14px; bottom: 14px; width: 92px; height: 92px; border-radius: 999px;
-      border: 3px double #B45309; background: rgba(255, 243, 196, 0.92); color: #92400E;
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; font-size: 0.62rem; font-weight: 900; transform: rotate(-14deg);
-      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.35); pointer-events: none;
-    }
-    .ticket-card.tier-gold .ticket-stamp { display: flex; }
-
+    .ticket-card { position: relative; border-radius: 24px; padding: 18px; margin-bottom: 12px; border: 2px solid #FF85A2; background: linear-gradient(145deg, rgba(255,232,242,0.85), rgba(255,248,252,0.92)); }
+    .ticket-card.tier-mid { background: linear-gradient(145deg, #FF7597, #FF4D6D); color: #fff; }
+    .ticket-card.tier-gold { background: linear-gradient(135deg, #FF85A2, #FFD166, #FF4D6D); color: #2B1020; }
+    .ticket-top { display: flex; justify-content: space-between; border-bottom: 2px dashed rgba(255,77,109,0.45); padding-bottom: 8px; font-weight: 900; }
+    .ticket-route { font-size: clamp(1rem, 4.2vw, 1.35rem); font-weight: 900; text-align: center; margin: 10px 0 4px; }
     .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     @media (min-width: 600px) { .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .mood-card { position: relative; min-height: 144px; border-radius: 22px; border: 2px solid var(--card-border); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--glow); }
-    .mood-sticker-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem; padding-bottom: 22px; }
+    .mood-card { position: relative; min-height: 132px; border-radius: 22px; border: 2px solid var(--card-border); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; }
+    .mood-sticker-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; padding-bottom: 20px; }
     .mood-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .mood-cap { position: relative; z-index: 2; background: rgba(34, 15, 27, 0.74); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 7px; text-align: center; }
-    .mood-clear { position: absolute; top: 8px; right: 8px; z-index: 3; width: 26px; height: 26px; border-radius: 999px; border: none; background: rgba(24, 10, 20, 0.78); color: #fff; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .souvenirs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-    .souvenir-card { border: 1.5px solid var(--card-border); background: var(--input-bg); border-radius: 16px; padding: 10px; font-size: 0.82rem; text-align: left; cursor: pointer; color: var(--text); }
-    .souvenir-card.locked { opacity: 0.5; }
-    .souvenir-card.unlocked { border-color: var(--accent-strong); }
+    .mood-cap { position: relative; z-index: 2; background: rgba(34,15,27,0.74); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 6px; text-align: center; }
+    .mood-clear { position: absolute; top: 8px; right: 8px; z-index: 3; width: 26px; height: 26px; border-radius: 999px; border: none; background: rgba(24,10,20,0.78); color: #fff; font-weight: 900; cursor: pointer; }
+    .donut-wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; margin: 10px 0; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(24, 10, 20, 0.58); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 150; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 440px; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 26px; padding: 18px; }
     .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px); background: #2C1324; color: #FFF5FA; padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 800; opacity: 0; pointer-events: none; z-index: 200; transition: opacity 0.25s ease, transform 0.25s ease; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .muted { font-size: 0.84rem; color: var(--muted); }
-
-    .quote-card {
-      position: relative; overflow: hidden; background: rgba(255, 255, 255, 0.9);
-      border: 2px solid #ffc2d9; border-radius: 28px; padding: 22px 18px; margin: 16px auto;
-      box-shadow: 0 10px 25px rgba(255, 111, 165, 0.15); text-align: center;
-      font-family: 'Comfortaa', 'Nunito', sans-serif;
-    }
-    body[data-theme="gothic"] .quote-card { background: rgba(34, 22, 36, 0.92); border-color: rgba(255, 105, 180, 0.72); }
-    .quote-header { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; position: relative; z-index: 2; }
-    .quote-title { font-size: 18px; font-weight: 800; color: #5c2a42; }
-    body[data-theme="gothic"] .quote-title { color: #FFE4F2; }
-    .chibi-krishna { width: 48px; height: 48px; animation: gentleFloat 3s ease-in-out infinite; filter: drop-shadow(0 3px 5px rgba(216, 58, 120, 0.2)); flex-shrink: 0; }
-    @keyframes gentleFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
-    .quote-inner { position: relative; z-index: 2; background: rgba(255, 249, 252, 0.85); border: 2px dashed #ffb3d1; border-radius: 20px; padding: 16px 14px; margin-bottom: 16px; transition: transform 0.25s ease, opacity 0.25s ease; }
-    body[data-theme="gothic"] .quote-inner { background: rgba(45, 28, 48, 0.88); border-color: rgba(255, 182, 222, 0.55); }
-    .quote-inner.reveal-pop { transform: scale(1.02); }
-    .quote-text { font-size: 14px; line-height: 1.5; color: #4a2536; font-weight: 700; margin-bottom: 10px; }
-    body[data-theme="gothic"] .quote-text { color: #FFE4F2; }
-    .quote-author { font-size: 13px; font-weight: 800; color: #ff5292; }
-    .quote-ref { font-size: 11px; color: #9e637e; margin-top: 2px; }
-    body[data-theme="gothic"] .quote-ref { color: #E0B2CC; }
-    .sakura-petal { position: absolute; top: -15px; background: linear-gradient(135deg, #ffc2d9, #ff85b3); border-radius: 15px 0 15px 0; opacity: 0.7; pointer-events: none; z-index: 1; animation: fallSakura linear infinite; }
-    @keyframes fallSakura {
-      0% { transform: translateY(-10px) rotate(0deg) translateX(0); opacity: 0; }
-      20% { opacity: 0.8; } 80% { opacity: 0.8; }
-      100% { transform: translateY(320px) rotate(360deg) translateX(25px); opacity: 0; }
-    }
-    .p1 { left: 10%; width: 12px; height: 12px; animation-duration: 5s; animation-delay: 0s; }
-    .p2 { left: 30%; width: 9px; height: 9px; animation-duration: 6.5s; animation-delay: 1.5s; }
-    .p3 { left: 55%; width: 14px; height: 14px; animation-duration: 5.5s; animation-delay: 0.7s; }
-    .p4 { left: 75%; width: 10px; height: 10px; animation-duration: 7s; animation-delay: 2.2s; }
-    .p5 { left: 90%; width: 11px; height: 11px; animation-duration: 4.8s; animation-delay: 1s; }
-    .quote-btn { position: relative; z-index: 2; width: 100%; padding: 13px; border: none; border-radius: 50px; background: linear-gradient(180deg, #ff7eb3 0%, #ff5292 100%); color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 4px 0 #d6336c; cursor: pointer; }
-    .quote-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #d6336c; }
-
-    .fasting-card { position: relative; overflow: hidden; }
-    .fasting-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .fasting-hours-pill { background: var(--bar-bg); border: 1.5px solid var(--card-border); border-radius: 999px; padding: 6px 12px; font-weight: 900; font-size: 0.9rem; color: var(--accent-strong); }
-    .gacha-machine { margin: 12px auto 6px; max-width: 310px; background: linear-gradient(180deg, #FFF5F9 0%, #FFE0EC 100%); border: 3px solid #FF7597; border-radius: 34px 34px 26px 26px; padding: 14px 14px 18px; box-shadow: var(--glow); text-align: center; position: relative; }
-    body[data-theme="gothic"] .gacha-machine { background: linear-gradient(180deg, #3A1F3D 0%, #241328 100%); border-color: #FF69B4; }
-    .gacha-dome { position: relative; width: 176px; height: 150px; margin: 0 auto 10px; border-radius: 90px 90px 36px 36px; background: radial-gradient(circle at 30% 24%, rgba(255,255,255,0.92), rgba(255,220,238,0.42) 62%, rgba(255,133,162,0.28) 100%); border: 3px solid rgba(255,255,255,0.9); box-shadow: inset 0 8px 18px rgba(255,255,255,0.75); overflow: hidden; }
-    .gacha-cap { position: absolute; width: 34px; height: 34px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 900; box-shadow: 0 3px 8px rgba(0,0,0,0.12); transition: transform 0.35s ease; }
-    .gacha-machine.spinning .gacha-cap { animation: gachaBounce 0.32s infinite alternate ease-in-out; }
-    @keyframes gachaBounce { 0% { transform: translateY(0) rotate(-14deg); } 100% { transform: translateY(-28px) rotate(18deg); } }
-    .gacha-base { background: linear-gradient(135deg, #FF85A2, #FF4D6D); border-radius: 20px; padding: 12px; color: #fff; border: 2px solid rgba(255,255,255,0.75); }
-    .gacha-knob { width: 58px; height: 58px; margin: 0 auto 8px; border-radius: 999px; background: #FFF0F6; border: 3px solid #FFD166; color: #FF4D6D; font-size: 1.4rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .gacha-machine.spinning .gacha-knob { transform: rotate(360deg); }
-    .gacha-slot { background: rgba(34, 15, 27, 0.72); border-radius: 14px; padding: 8px 10px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 0.88rem; font-weight: 900; color: #FFE4F2; }
-    .gacha-capsule-reveal { margin-top: 10px; padding: 12px; border-radius: 20px; background: var(--input-bg); border: 2px dashed var(--accent-strong); text-align: center; }
-    .gacha-locked { opacity: 0.78; filter: grayscale(0.25); }
-
-    .twinkle-star { position: fixed; pointer-events: none; color: #ff85b3; font-size: 14px; z-index: 9990; animation: starTwinkle 2.2s ease-in-out forwards; }
-    @keyframes starTwinkle { 0% { opacity: 0; transform: scale(0.3) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1.2) rotate(90deg); } 100% { opacity: 0; transform: scale(0.3) rotate(180deg); } }
-
-    .diary-hero { position: relative; background: linear-gradient(165deg, #FFFFFF 0%, #FFF6F9 68%, #FFF0F5 100%); border: 2px solid rgba(226, 182, 122, 0.72); outline: 3px dashed rgba(255, 165, 196, 0.75); outline-offset: -8px; border-radius: 34px; padding: 20px 16px 16px; margin: 10px 0 12px; text-align: center; box-shadow: 0 12px 30px rgba(214, 138, 164, 0.18), inset 0 0 0 1px rgba(255,255,255,0.9); }
-    body[data-theme="gothic"] .diary-hero { background: linear-gradient(165deg, #2C172D 0%, #1E1020 100%); }
-    .diary-script { font-family: "Great Vibes", "Parisienne", cursive; font-size: clamp(2.1rem, 8.2vw, 3.1rem); color: #E25A8A; line-height: 1.05; margin: 0; text-shadow: 0 2px 10px rgba(255, 133, 179, 0.22); }
-    .diary-subtitle { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(1.05rem, 3.8vw, 1.32rem); color: var(--muted); margin: 4px 0 12px; letter-spacing: 0.02em; }
-    .diary-meta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; }
-    .diary-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(224, 172, 108, 0.65); color: var(--text); font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 0.98rem; box-shadow: 0 4px 12px rgba(235, 150, 180, 0.14); }
-    body[data-theme="gothic"] .diary-pill { background: rgba(45, 25, 48, 0.9); }
-    .diary-letter-note { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.04rem; font-style: italic; color: var(--text); background: linear-gradient(90deg, rgba(255,244,248,0.9), rgba(255,249,235,0.9), rgba(255,244,248,0.9)); border: 1.5px dashed rgba(224, 172, 108, 0.72); border-radius: 20px; padding: 8px 14px; }
-    body[data-theme="gothic"] .diary-letter-note { background: rgba(52, 28, 56, 0.78); }
-
-    .gp-crown-wrap { text-align: center; margin-bottom: 6px; font-size: 1.85rem; line-height: 1.1; filter: drop-shadow(0 4px 10px rgba(226, 172, 92, 0.35)); }
-    .gp-streak-medallion { width: 100%; background: linear-gradient(155deg, #FFFFFF 0%, #FFF3F7 55%, #FFF8E6 100%); border: 2.5px solid #E2B67A; outline: 3px dashed rgba(255, 143, 171, 0.75); outline-offset: -7px; border-radius: 32px; padding: 18px 16px; text-align: center; cursor: pointer; box-shadow: 0 12px 28px rgba(226, 152, 178, 0.24); transition: transform 0.2s ease; }
-    .gp-streak-medallion:active { transform: scale(0.97); }
-    .gp-streak-title { font-family: "Great Vibes", cursive; font-size: clamp(2.1rem, 7.5vw, 2.9rem); color: #D94E82; line-height: 1.05; }
-    .gp-streak-rank { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.22rem; font-weight: 700; color: #7A4B5E; margin-top: 4px; }
-    .gp-quests-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0; }
-    @media (min-width: 640px) { .gp-quests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .gp-quest-card { position: relative; background: linear-gradient(165deg, #FFFFFF 0%, #FFF7FA 100%); border: 2px solid #E2B67A; border-radius: 26px; padding: 16px 14px; box-shadow: 0 10px 22px rgba(220, 145, 172, 0.16); transition: background 0.28s ease, transform 0.2s ease; }
-    .gp-quest-card.done { background: linear-gradient(165deg, #F4FFF9 0%, #E7FBF0 100%); border-color: #68B892; }
-    .gp-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #FFE5EE; color: #B83A6B; border: 1px solid #E2B67A; }
-    .gp-badge.star5 { background: #FFF4CE; color: #9A6200; border-color: #F4B41A; }
-    .gp-check-btn { width: 100%; margin-top: 12px; padding: 10px 14px; border-radius: 999px; border: 2px solid #E2B67A; background: #FFF9FB; color: #5C3244; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.08rem; font-weight: 700; cursor: pointer; transition: all 0.22s ease; }
-    .gp-check-btn.checked { background: linear-gradient(135deg, #FF85A2 0%, #FB6F92 100%); color: #FFFFFF; border-color: #F4B41A; box-shadow: 0 0 18px rgba(244, 180, 26, 0.45); }
-    .gp-cake-art { text-align: center; margin: 8px auto 12px; padding: 12px; border-radius: 24px; background: radial-gradient(circle at 50% 25%, #FFFFFF, #FFF0F6); border: 1.5px dashed #E2B67A; }
-    .gp-candy-btn { width: 100%; padding: 13px 16px; border-radius: 999px; border: 2px solid #E2B67A; outline: 2px solid rgba(255, 133, 171, 0.45); background: linear-gradient(180deg, #FF9AB8 0%, #FB6F92 100%); color: #FFFFFF; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.08rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(251, 111, 146, 0.28); transition: transform 0.16s ease; }
-    .gp-candy-btn:active { transform: scale(0.97); }
-    .gp-candy-btn:disabled { opacity: 0.72; background: linear-gradient(180deg, #F5DCE5 0%, #E7C8D4 100%); color: #6B4A58; cursor: not-allowed; }
-    .gp-bottom-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
-    @media (min-width: 560px) { .gp-bottom-row { grid-template-columns: 1fr 1fr; } }
-    .gp-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
-    .gp-history-item { background: rgba(255, 255, 255, 0.86); border: 1.5px solid #E2B67A; border-radius: 16px; padding: 9px 12px; margin-bottom: 8px; font-size: 0.96rem; }
-
-    .sweet-letter-fab { position: fixed; bottom: 14px; left: 14px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #fff5f9 0%, #ffd6e7 100%); border: 2.5px solid #ff6fa5; box-shadow: 0 6px 18px rgba(255, 111, 165, 0.28); font-size: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9990; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .sweet-letter-fab:active { transform: scale(0.88); }
-    .letter-backdrop { position: fixed; inset: 0; background: rgba(74, 37, 54, 0.45); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10000; }
-    .letter-backdrop.open { display: flex; }
-    .letter-card { background: linear-gradient(180deg, #ffffff 0%, #fff5f9 100%); border: 2px solid #ffb3d1; border-radius: 32px; max-width: 340px; width: 100%; padding: 28px 22px 24px; text-align: center; position: relative; box-shadow: 0 20px 45px rgba(216, 58, 120, 0.22); animation: cardFloatIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes cardFloatIn { from { opacity: 0; transform: translateY(20px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .letter-close { position: absolute; top: 14px; right: 16px; background: transparent; border: none; color: #c97a9b; font-size: 18px; cursor: pointer; }
-    .letter-lace { font-size: 13px; color: #ff85b3; letter-spacing: 3px; margin-bottom: 10px; }
-    .sweet-medallion { width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffffff, #ffe0ec); border: 2px dashed #ff85b3; display: flex; align-items: center; justify-content: center; font-size: 46px; box-shadow: inset 0 0 15px rgba(255, 133, 179, 0.25), 0 8px 20px rgba(255, 111, 165, 0.15); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .sweet-medallion.flip { transform: rotateY(360deg) scale(1.08); }
-    .letter-category { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #d83a78; font-weight: 800; margin-bottom: 6px; }
-    .letter-name { font-size: 18px; font-weight: 800; color: #4a2536; line-height: 1.35; margin-bottom: 8px; }
-    .letter-desc { font-size: 13px; color: #8c5870; line-height: 1.45; margin-bottom: 20px; padding: 0 6px; }
-    .letter-btn { width: 100%; padding: 14px 20px; border: none; border-radius: 50px; background: linear-gradient(90deg, #ff85b3 0%, #ff5c97 100%); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 8px 20px rgba(255, 92, 151, 0.3); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-    .letter-btn:active { transform: scale(0.96); box-shadow: 0 4px 10px rgba(255, 92, 151, 0.25); }
-
-    /* Time Tracker Tab */
-    .time-scale-wrap { position: relative; margin: 12px 0 8px; }
-    .time-scale-ticks { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-bottom: 5px; padding: 0 2px; }
-    .time-scale-bar { position: relative; width: 100%; height: 34px; border-radius: 999px; background: var(--bar-bg); border: 2px solid var(--card-border); overflow: hidden; }
-    .time-seg { position: absolute; top: 0; bottom: 0; min-width: 3px; opacity: 0.92; transition: opacity 0.2s ease; cursor: pointer; }
-    .time-seg:hover { opacity: 1; z-index: 2; }
-    .time-legend { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .time-legend-item { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--bar-bg); font-size: 0.78rem; font-weight: 800; }
-    .time-swatch { width: 11px; height: 11px; border-radius: 999px; flex-shrink: 0; }
-    .time-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-    @media (min-width: 640px) { .time-form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .time-entry-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .time-entry-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 18px; background: var(--bar-bg); border: 1.5px solid var(--card-border); }
-    .time-stat-row { margin-bottom: 10px; }
-    .time-stat-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 800; margin-bottom: 4px; }
+    .sweet-letter-fab { position: fixed; bottom: 14px; left: 14px; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #fff5f9, #ffd6e7); border: 2.5px solid #ff6fa5; font-size: 24px; cursor: pointer; z-index: 9990; }
   </style>
 </head>
 <body data-theme="sunny">
@@ -444,42 +345,61 @@
 
   <div class="app-shell">
     <header class="topbar">
-      <h1 class="brand-title">ฅ^•ﻌ•^ฅ Kawaii Tokyo Tracker</h1>
+      <h1 class="brand-title">🎀 Kawaii Tokyo Tracker 🎀</h1>
       <div class="top-controls">
         <select id="themeSelect" class="theme-select" aria-label="Тема">
           <option value="sunny">🎀 Sweet Lolita</option>
-          <option value="matcha">🍵 Розово-зелёная (Sakura Matcha)</option>
-          <option value="mochi">🍡 Черничный Моти</option>
+          <option value="matcha">🍵 Sakura Matcha</option>
+          <option value="mochi">🍡 Blueberry Mochi</option>
           <option value="gothic">🖤 Dark Lolita</option>
         </select>
         <button id="openBgBtn" class="btn shimmer">🖼️ Свой фон / GIF</button>
       </div>
     </header>
 
-    <div class="divider-line">୨୧ ‧₊˚ ⋅ ☆ ⋅ ˚₊‧ ୨୧</div>
+    <div class="divider-line">୨୧ ⋆｡˚ ☁︎ ˚｡⋆｡ ┈ ♡ ┈ ⋆｡˚ ☁︎ ˚｡⋆｡ ୨୧</div>
 
     <div class="diary-hero">
-      <div style="font-size:1.35rem;margin-bottom:2px;">🎀 ✿ 🎀</div>
-      <h2 class="diary-script">Welcome to my little world ♡</h2>
-    <nav class="tabs tabs-3" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+      <div style="font-size:1.35rem;margin-bottom:2px;">🎀 ✧ 🦢 ✧ 🎀</div>
+      <h2 class="diary-script">🎀 Welcome to my little world ♡ 🎀</h2>
+      <div class="diary-subtitle">🕯️ Маленький мир больших мечтаний 🧸</div>
+      <div class="tokyo-clock-hero">
+        <span class="tokyo-clock-label">🗼 ТОКИО LIVE JST</span>
+        <div id="tokyoClockBig" class="tokyo-clock-big">--:--:-- JST</div>
+      </div>
+      <div class="diary-meta-row">
+        <span class="diary-pill" id="diaryGreeting">🍓 Добрый день, принцесса</span>
+        <span class="diary-pill" id="diaryDatePill">💌 —</span>
+      </div>
+      <div class="diary-letter-note">୨୧ ⋆｡˚ ☁︎ ˚｡⋆｡ ┈ Ежедневное послание: пусть каждый шаг ведёт к Токио ┈ ⋆｡˚ ☁︎ ˚｡⋆｡ ୨୧</div>
+    </div>
+
+    <nav class="tabs">
       <button class="tab-btn shimmer active" data-tab="weight">🍓 Похудение</button>
-      <button class="tab-btn shimmer" data-tab="japan">✨ Япония</button>
-      <button class="tab-btn shimmer" data-tab="princess">👑 Гача-принцесса</button>
-      <button class="tab-btn shimmer" data-tab="time">🕒 Время</button>
+      <button class="tab-btn shimmer" data-tab="princess">🍰 Гача-принцесса</button>
+      <button class="tab-btn shimmer" data-tab="time">🕯️ Время</button>
+      <button class="tab-btn shimmer" data-tab="japan">🦢 Япония</button>
     </nav>
 
+    <!-- TAB 1: ПОХУДЕНИЕ -->
     <section id="tab-weight" class="panel active">
       <div class="sticker-row" id="homeStickers"></div>
-      <div class="card mirror-card">
-        <h2 class="card-title">🎀 Аффирмации и милые слова 🪞💖</h2>
-        <div id="mirrorGlass" class="mirror-glass">
-          <div id="mirrorJp" class="mirror-jp">私はかわいい</div>
-          <div id="mirrorReading" class="muted" style="margin-top:4px;">わたしはかわいい • Watashi wa kawaii</div>
-          <div id="mirrorRu" style="font-weight:900; margin-top:6px;">Я очаровательна и мила</div>
+
+      <div class="card">
+        <h2 class="card-title">Аффирмации и милые слова</h2>
+        <div class="divider-line">୨୧ ⋆｡˚ ☁︎ ˚｡⋆｡ ┈ ♡ ┈ ⋆｡˚ ☁︎ ˚｡⋆｡ ୨୧</div>
+        <div id="affirmGlass" class="affirm-glass">
+          <div id="affirmJp" class="affirm-jp">私はかわいい</div>
+          <div id="affirmReading" class="muted" style="margin-top:4px;">わたしはかわいい • Watashi wa kawaii</div>
+          <div id="affirmRu" style="font-weight:900; margin-top:6px;">Я очаровательна и мила</div>
         </div>
-        <div id="sweetWordNote" class="sweet-words-chip">🌸 Ты — маленькое чудо, и каждый твой шаг к мечте прекрасен.</div>
-        <button id="mirrorBtn" class="btn btn-primary shimmer" style="width:100%;">Следующая аффирмация и милые слова ✨</button>
+        <div id="sweetQuoteBox" class="quote-text" style="margin-bottom:10px;">«На этом пути ни одно усилие не пропадает даром» — Шри Кришна</div>
+        <div class="row-grid">
+          <button id="nextAffirmBtn" class="btn btn-primary shimmer">Следующая аффирмация ✨</button>
+          <button id="nextSweetWordBtn" class="btn">Милые слова дня 🌸</button>
+        </div>
       </div>
+
       <div class="fate-card">
         <div class="fate-inner">
           <div class="muted" style="text-align:center;">ОСТАЛОСЬ ДО ЦЕЛИ</div>
@@ -492,18 +412,20 @@
           </div>
           <div class="stats-2" style="margin-top:8px;">
             <div class="stat-box"><strong id="fastingCount">0</strong><span>ДНЕЙ ГОЛОДАНИЯ</span></div>
+            <div class="stat-box"><strong id="fastingHours">0 ч</strong><span>ЧАСОВ ГОЛОДАНИЯ</span></div>
           </div>
           <input id="stepSlider" type="range" min="250" max="1500" step="50" value="600" />
-          <button id="antiSlipBtn" class="btn btn-primary shimmer" style="width:100%; margin-top:8px;">
-            🛡️ Я удержалась от срыва (+50 XP)
-          </button>
+          <div class="row-grid" style="align-items:center;">
+            <button id="addFastingDayBtn" class="btn">+1 день голодания</button>
+            <button id="removeFastingDayBtn" class="btn">−1 день</button>
+            <button id="antiSlipBtn" class="btn btn-primary shimmer">🛡️ Я удержалась от срыва</button>
+          </div>
           <div id="antiSlipNote" class="muted" style="text-align:center; margin-top:8px;">Побед: 0</div>
         </div>
       </div>
 
       <div class="card">
         <h2 class="card-title">Календарь</h2>
-        <div class="divider-line">｡ﾟ•┈୨♡୧┈•ﾟ｡</div>
         <div class="cal-head">
           <button id="prevM" class="btn">◀</button>
           <strong id="calTitle"></strong>
@@ -511,47 +433,6 @@
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div id="calMonthSummary" class="muted" style="text-align:center;margin-top:8px;font-weight:800;"></div>
-      </div>
-
-      <div class="card fasting-card" id="fastingGachaCard">
-        <h2 class="card-title">🫧 Голодание & Hello Kitty Gachapon 🔮</h2>
-        <div class="divider-line">୨୧ ‧₊˚ ⋅ 🎀 ⋅ ˚₊‧ ୨୧</div>
-        <div class="fasting-top">
-          <div>
-            <strong id="fastingDaysBig" style="font-size:1.35rem;color:var(--accent-strong);">0 дн.</strong>
-            <span id="fastingHoursText" class="fasting-hours-pill">0 ч</span>
-          </div>
-          <div class="muted">Цель: <strong id="fastingGoalLabel">20</strong> дн.</div>
-        </div>
-        <div class="progress-track"><div id="fastingGoalBar" class="progress-fill"></div></div>
-        <div class="row-grid" style="align-items:center;">
-          <button id="addFastingDayBtn" class="btn btn-primary shimmer">+1 день голодания</button>
-          <button id="removeFastingDayBtn" class="btn">−1 день</button>
-          <input id="fastingGoalInput" type="number" min="1" max="60" value="20" aria-label="Цель дней голодания" />
-        </div>
-
-        <div id="gachaMachine" class="gacha-machine gacha-locked">
-          <div style="font-size:0.78rem;font-weight:900;color:#FF4D6D;margin-bottom:6px;">🎀 HELLO KITTY GACHA • РБ EDITION 🎀</div>
-          <div class="gacha-dome" id="gachaDome">
-            <div class="gacha-cap" style="left:16px;bottom:14px;background:#FFD6E7;">🎀</div>
-            <div class="gacha-cap" style="left:54px;bottom:10px;background:#FFE8A3;">♡</div>
-            <div class="gacha-cap" style="left:96px;bottom:16px;background:#E9D5FF;">🎀</div>
-            <div class="gacha-cap" style="left:128px;bottom:12px;background:#D5F2E1;">✦</div>
-            <div class="gacha-cap" style="left:36px;bottom:46px;background:#FFBAD2;">♡</div>
-            <div class="gacha-cap" style="left:78px;bottom:44px;background:#FFF0B3;">🎀</div>
-            <div class="gacha-cap" style="left:118px;bottom:48px;background:#FBCFE8;">♡</div>
-          </div>
-          <div class="gacha-base">
-            <button type="button" id="gachaSpinBtn" class="gacha-knob gacha-locked-btn" disabled aria-disabled="true" title="Гачапон заблокирован">🔒</button>
-            <div id="gachaStatusSlot" class="gacha-slot">🔒 Гачапон заблокирован • Нажимание отключено</div>
-          </div>
-        </div>
-
-        <div id="gachaRevealBox" class="gacha-capsule-reveal">
-          <div class="muted" style="font-size:0.78rem;">КАПСУЛА С БАНТИКОМ (ЗАФИКСИРОВАНО)</div>
-          <div id="gachaPrizeTitle" style="font-weight:900;font-size:1rem;margin-top:4px;">1. Шоколад Milka MMMAX (карамель / Oreo) 🎀</div>
-          <div id="gachaPrizeSub" class="muted" style="margin-top:3px;">Прокрутка и смена приза заблокированы.</div>
-        </div>
       </div>
 
       <div class="card">
@@ -562,18 +443,142 @@
           <span class="muted">Недельный план, ккал:</span>
           <input id="weekPlanInput" type="number" min="500" max="50000" step="500" />
         </div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">Динамика замеров в % 🎀</h2>
         <div class="measure-rows">
           <div class="measure-row"><span>⚖️ Вес (кг)</span><strong id="weightDeltaText">0 кг</strong></div>
           <div class="measure-row"><span>📏 Талия</span><strong id="waistPctText">0%</strong></div>
           <div class="measure-row"><span>🍑 Бёдра</span><strong id="hipsPctText">0%</strong></div>
         </div>
       </div>
+
+      <div class="card">
+        <div class="cal-head">
+          <h2 class="card-title" style="margin:0;">Статистика сброса веса</h2>
+          <div class="pill-toggle">
+            <button type="button" id="wStatWeekBtn" class="active">По неделям</button>
+            <button type="button" id="wStatMonthBtn">По месяцам</button>
+          </div>
+        </div>
+        <div class="cal-head">
+          <button type="button" id="wPeriodPrev" class="btn">◀</button>
+          <strong id="wPeriodLabel">—</strong>
+          <button type="button" id="wPeriodNext" class="btn">▶</button>
+        </div>
+        <div class="stats-4">
+          <div class="stat-box"><strong id="wStatDeficit">0</strong><span>ДЕФИЦИТ ККАЛ</span></div>
+          <div class="stat-box"><strong id="wStatEstKg">0.00 кг</strong><span>ОЦЕНКА СБРОСА</span></div>
+          <div class="stat-box"><strong id="wStatScaleDelta">0.0 кг</strong><span>ПО ВЕСАМ</span></div>
+          <div class="stat-box"><strong id="wStatAvg">0</strong><span>СРЕДНИЙ / ДЕНЬ</span></div>
+        </div>
+        <div class="muted" style="margin-top:10px;display:flex;justify-content:space-between;">
+          <span>До следующего −1 кг</span>
+          <strong id="wMilestoneText">0.00 / 1.00 кг</strong>
+        </div>
+        <div class="progress-track"><div id="wMilestoneBar" class="progress-fill"></div></div>
+        <div id="wChart" class="bar-chart"></div>
+        <div class="cal-head" style="margin-top:10px;">
+          <strong style="font-size:0.9rem;">История замеров</strong>
+          <button type="button" id="wToggleAllMeasures" class="btn" style="padding:5px 10px;font-size:0.78rem;">Показать все</button>
+        </div>
+        <div id="wMeasuresList" class="measure-rows"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Фактики по дням</h2>
+        <div class="divider-line">୨୧ ┈ ✧ ┈ ୨୧</div>
+        <div id="dayFactsSummary" class="muted" style="text-align:center;font-weight:800;">—</div>
+        <div id="dayFactsBars" class="bar-chart"></div>
+      </div>
     </section>
 
+    <!-- TAB 2: ГАЧА-ПРИНЦЕССА -->
+    <section id="tab-princess" class="panel">
+      <div class="gp-crown-wrap">🎀 👑 🎀</div>
+      <div class="divider-line">୨୧ ⋆｡˚ ☁︎ ˚｡⋆｡ ┈ ♡ ┈ ⋆｡˚ ☁︎ ˚｡⋆｡ ୨୧</div>
+      <button type="button" id="gpStreakBtn" class="gp-streak-medallion">
+        <div id="gpStreakTitle" class="gp-streak-title">👑 0 дней подряд</div>
+        <div id="gpStreakRank" class="gp-streak-rank">Фарфоровая куколка</div>
+      </button>
+
+      <div class="gp-quests-grid">
+        <div id="gpWalkCard" class="gp-quest-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-family:'Great Vibes',cursive;font-size:1.65rem;color:#D94E82;">Прогулка</strong>
+            <span id="gpWalkBadge" class="gp-badge">3★ Прогулка</span>
+          </div>
+          <div id="gpWalkVal" style="font-size:1.35rem;font-weight:800;margin:8px 0 4px;">— шагов</div>
+          <div id="gpWalkSub" class="muted">Закрыто лентой — нажми крутить</div>
+          <button type="button" id="gpSpinWalkBtn" class="gp-candy-btn" style="margin-top:10px;">🩰 Крутить шаги</button>
+          <button type="button" id="gpWalkCheckBtn" class="gp-check-btn">♡ Выполнено 🩰</button>
+        </div>
+
+        <div id="gpBoudoirCard" class="gp-quest-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-family:'Great Vibes',cursive;font-size:1.65rem;color:#D94E82;">Будуар</strong>
+            <span id="gpBoudoirBadge" class="gp-badge">Дело дня</span>
+          </div>
+          <div id="gpBoudoirVal" style="font-size:1.15rem;font-weight:800;margin:8px 0 4px;">—</div>
+          <div id="gpBoudoirSub" class="muted">Закрыто лентой — нажми крутить</div>
+          <button type="button" id="gpSpinBoudoirBtn" class="gp-candy-btn" style="margin-top:10px;">🎀 Крутить дело</button>
+          <button type="button" id="gpBoudoirCheckBtn" class="gp-check-btn">♡ Выполнено 🌸</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Главная Гача-Шкатулка</h2>
+        <div class="secret-box-stage">
+          <div id="secretGiftIcon" class="secret-gift-icon">🎁</div>
+          <div id="secretBoxHint" class="muted" style="margin-top:6px;font-weight:800;">
+            Секретный рандом: содержимое скрыто до открытия! Выполни оба дела дня.
+          </div>
+        </div>
+        <button type="button" id="gpOpenMenuBtn" class="gp-candy-btn" disabled>🔒 Запечатано лентой до выполнения дел</button>
+        <div id="gpMenuResult" style="margin-top:12px;text-align:center;"></div>
+      </div>
+
+      <div class="row-grid">
+        <button type="button" id="gpNewDayBtn" class="gp-candy-btn">🎀 Призвать задания нового дня</button>
+        <button type="button" id="gpOpenStatsBtn" class="gp-candy-btn">🎀 Статистика и Дневник</button>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <button type="button" id="gpToggleHistoryBtn" class="btn" style="width:100%;">▾ История открытых вкусняшек</button>
+        <div id="gpHistoryList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ВРЕМЯ -->
+    <section id="tab-time" class="panel">
+      <div class="card">
+        <h2 class="card-title">🕒 Трекер времени (0:00–24:00)</h2>
+        <div class="row-grid">
+          <select id="timeCatSelect"></select>
+          <input id="timeStartInp" type="number" min="0" max="23" placeholder="С (0–23)" value="9" />
+          <input id="timeEndInp" type="number" min="1" max="24" placeholder="До (1–24)" value="10" />
+          <button type="button" id="addTimeEntryBtn" class="btn btn-primary shimmer">Записать</button>
+        </div>
+        <div class="row-grid" style="margin-top:8px;">
+          <input id="newTimeCatInp" type="text" placeholder="Новая категория времени..." />
+          <button type="button" id="addTimeCatBtn" class="btn">+ Категория</button>
+        </div>
+        <div id="timeCatChips" class="row-grid" style="margin-top:8px;"></div>
+        <div id="timelineGrid" class="timeline-grid"></div>
+        <div id="timeEntriesList" class="measure-rows"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Статистика за месяц в %</h2>
+        <div id="timeMonthStats" class="measure-rows"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Фактики по времени</h2>
+        <div class="divider-line">୨୧ ┈ ✧ ┈ ୨୧</div>
+        <div id="timeFactsSummary" class="muted" style="text-align:center;font-weight:800;">—</div>
+        <div id="timeFactsBars" class="bar-chart"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ЯПОНИЯ -->
     <section id="tab-japan" class="panel">
       <div class="card">
         <h2 class="card-title">Копилка (100 000 ₽) • Яманотэ 🚄🇯🇵</h2>
@@ -592,42 +597,45 @@
       </div>
 
       <div class="card">
+        <h2 class="card-title">Траты на категории поездки & Чек-лист покупок</h2>
+        <div class="row-grid">
+          <select id="tripCatSelect"></select>
+          <input id="tripItemName" type="text" placeholder="Что купить / статья..." />
+          <input id="tripItemCost" type="number" min="0" placeholder="Сумма, ₽" />
+          <button type="button" id="addTripItemBtn" class="btn btn-primary shimmer">Добавить</button>
+        </div>
+        <div class="row-grid" style="margin-top:8px;">
+          <input id="newTripCatName" type="text" placeholder="Новая категория поездки..." />
+          <button type="button" id="addTripCatBtn" class="btn">+ Категория</button>
+        </div>
+        <div id="tripCatChips" class="row-grid" style="margin-top:8px;"></div>
+        <div class="donut-wrap">
+          <svg id="tripDonutSvg" width="144" height="144" viewBox="0 0 144 144" aria-label="Диаграмма трат"></svg>
+          <div id="tripDonutLegend" style="flex:1;min-width:190px;"></div>
+        </div>
+        <div id="tripItemsList" class="measure-rows"></div>
+      </div>
+
+      <div class="card">
         <h2 class="card-title">Посадочный талон на Синкансэн 🎫🚄</h2>
         <div id="ticketCard" class="ticket-card">
-          <div class="ticket-sparkles">
-            <span class="ticket-sp" style="top:8%;left:8%;">✨</span>
-            <span class="ticket-sp" style="top:14%;right:14%;animation-delay:0.4s;">⭐</span>
-            <span class="ticket-sp" style="bottom:18%;left:12%;animation-delay:0.8s;">🌸</span>
-            <span class="ticket-sp" style="bottom:12%;right:24%;animation-delay:1.2s;">✨</span>
-          </div>
           <div class="ticket-top">
             <span>🎀 SHINKANSEN PASS</span>
             <span id="ticketPct">0%</span>
           </div>
           <div class="ticket-route">MINSK ➔ TOKYO</div>
-          <div class="ticket-sub">SHINKANSEN NOZOMI • CAR 07 • SEAT 1A</div>
           <div style="text-align:center;">
-            <button type="button" id="ticketPassengerBtn" class="ticket-passenger" title="Нажми, чтобы изменить имя">
+            <button type="button" id="ticketPassengerBtn" class="btn" style="padding:5px 12px;font-size:0.82rem;">
               Пассажир: <span id="ticketPassengerName">Принцесса Сакуры 🌸</span>
             </button>
           </div>
-          <div class="ticket-barcode">♡ ✦ ♡ ⋆ ♡ ✦ ♡</div>
-          <div class="muted" style="text-align:center; font-size:0.72rem;">СТАТУС БИЛЕТА</div>
-          <div id="ticketStatus" class="ticket-status-box">БРОНИРОВАНИЕ МЕЧТЫ... ⏳</div>
-          <div class="ticket-stamp">
-            <span>ОПЛАЧЕНО</span>
-            <span>СЧАСТЛИВОГО ПУТИ!</span>
-            <span>🇯🇵👑</span>
-          </div>
+          <div id="ticketStatus" style="text-align:center;font-weight:900;margin-top:8px;">БРОНИРОВАНИЕ МЕЧТЫ... ⏳</div>
         </div>
-        <button id="ticketFireworkBtn" class="btn btn-primary shimmer" style="width:100%;">
-          Проверить салют билета ✨
-        </button>
+        <button id="ticketFireworkBtn" class="btn btn-primary shimmer" style="width:100%;">Проверить салют билета ✨</button>
       </div>
 
       <div class="card">
         <h2 class="card-title">Мудборд</h2>
-        <div class="divider-line">୨୧ ‧₊˚ ⋅ ☆ ⋅ ˚₊‧ ୨୧</div>
         <div id="moodGrid" class="mood-grid"></div>
       </div>
 
@@ -640,128 +648,17 @@
         <input id="importFile" type="file" accept="application/json" style="display:none;" />
       </div>
     </section>
-
-    <section id="tab-princess" class="panel">
-      <div class="gp-crown-wrap">🎀 👑 🎀</div>
-      <button type="button" id="gpStreakBtn" class="gp-streak-medallion" title="Открыть статистику и дневник">
-        <div id="gpStreakTitle" class="gp-streak-title">👑 0 дней подряд</div>
-        <div id="gpStreakRank" class="gp-streak-rank">Фарфоровая куколка</div>
-      </button>
-
-      <div class="gp-quests-grid">
-        <div id="gpWalkCard" class="gp-quest-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong style="font-family:'Great Vibes',cursive;font-size:1.65rem;color:#D94E82;">Прогулка</strong>
-            <span id="gpWalkBadge" class="gp-badge">3★ Прогулка</span>
-          </div>
-          <div id="gpWalkVal" style="font-size:1.45rem;font-weight:800;margin:8px 0 4px;">8 000 шагов</div>
-          <div id="gpWalkSub" class="muted">Фиксированный слот • Гача заблокирована</div>
-          <button type="button" id="gpSpinWalkBtn" class="gp-candy-btn gacha-locked-btn" disabled aria-disabled="true" style="margin-top:10px;">🔒 Шаги заблокированы</button>
-          <button type="button" id="gpWalkCheckBtn" class="gp-check-btn">♡ Выполнено 🩰</button>
-        </div>
-
-        <div id="gpBoudoirCard" class="gp-quest-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong style="font-family:'Great Vibes',cursive;font-size:1.65rem;color:#D94E82;">Будуар</strong>
-            <span id="gpBoudoirBadge" class="gp-badge">Дело дня</span>
-          </div>
-          <div id="gpBoudoirVal" style="font-size:1.22rem;font-weight:800;margin:8px 0 4px;">Прописывать кандзи (5–10 иероглифов)</div>
-          <div id="gpBoudoirSub" class="muted">Фиксированное дело • Гача заблокирована</div>
-          <button type="button" id="gpSpinBoudoirBtn" class="gp-candy-btn gacha-locked-btn" disabled aria-disabled="true" style="margin-top:10px;">🔒 Дело заблокировано</button>
-          <button type="button" id="gpBoudoirCheckBtn" class="gp-check-btn">♡ Выполнено 🌸</button>
-        </div>
-      </div>
-
-      <div class="card" id="gpMenuBoxCard">
-        <h2 class="card-title">Главная Гача-Шкатулка</h2>
-        <div class="gp-cake-art">
-          <svg width="118" height="96" viewBox="0 0 140 112" xmlns="http://www.w3.org/2000/svg" aria-label="Клубничный тортик">
-            <ellipse cx="70" cy="100" rx="54" ry="8" fill="#FFE2EC" stroke="#E2B67A" stroke-width="2"/>
-            <rect x="28" y="66" width="84" height="30" rx="12" fill="#FFF5F8" stroke="#E2B67A" stroke-width="2.5"/>
-            <path d="M28 74 Q42 86 56 74 Q70 88 84 74 Q98 86 112 74 L112 66 L28 66 Z" fill="#FF8FAB"/>
-            <rect x="40" y="38" width="60" height="28" rx="10" fill="#FFFFFF" stroke="#E2B67A" stroke-width="2.2"/>
-            <path d="M40 45 Q55 56 70 45 Q85 56 100 45 L100 38 L40 38 Z" fill="#FFB3C6"/>
-            <circle cx="56" cy="31" r="7" fill="#FF4D6D"/>
-            <circle cx="84" cy="31" r="7" fill="#FF4D6D"/>
-            <circle cx="70" cy="24" r="8" fill="#FF2E63"/>
-            <path d="M70 16 Q76 8 83 12" stroke="#55946D" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <text x="16" y="32" font-size="14">✨</text>
-            <text x="112" y="32" font-size="14">✨</text>
-          </svg>
-          <div style="font-style:italic;color:#7A4B5E;font-size:1.05rem;">Награда за старания: открой королевский десерт!</div>
-        </div>
-        <button type="button" id="gpOpenMenuBtn" class="gp-candy-btn" disabled>🔒 Запечатано лентой до выполнения дел</button>
-        <div id="gpMenuResult" style="margin-top:12px;text-align:center;"></div>
-      </div>
-
-      <div class="gp-bottom-row">
-        <button type="button" id="gpNewDayBtn" class="gp-candy-btn gacha-locked-btn" disabled aria-disabled="true">🔒 Смена дня заблокирована</button>
-        <button type="button" id="gpOpenStatsBtn" class="gp-candy-btn">🎀 Статистика и Дневник</button>
-      </div>
-
-      <div class="card" style="margin-top:14px;">
-        <button type="button" id="gpToggleHistoryBtn" class="btn" style="width:100%;">▾ История открытых вкусняшек</button>
-        <div id="gpHistoryList" style="margin-top:10px;"></div>
-      </div>
-    </section>
-
-    <section id="tab-time" class="panel">
-      <div class="card">
-        <h2 class="card-title">🕒 Дневник времени (0:00 — 24:00)</h2>
-        <div class="divider-line">୨୧ ‧₊˚ ⋅ 🕰️ ⋅ ˚₊‧ ୨୧</div>
-        <div class="time-form-grid">
-          <input id="timeDateInput" type="date" aria-label="Дата" />
-          <input id="timeStartInput" type="time" value="09:00" aria-label="Начало" />
-          <input id="timeEndInput" type="time" value="10:30" aria-label="Конец" />
-          <select id="timeCategorySelect" class="theme-select" aria-label="Категория">
-            <option value="Учёба">📚 Учёба</option>
-            <option value="Японский">🇯🇵 Японский</option>
-            <option value="Отдых">🌸 Отдых</option>
-            <option value="Прогулка">🩰 Прогулка</option>
-            <option value="Спорт">🍓 Спорт</option>
-            <option value="Сон">🌙 Сон</option>
-            <option value="Своя категория">🎀 Своя категория</option>
-          </select>
-          <input id="timeCustomCatInput" type="text" placeholder="Своя категория" style="display:none;" />
-          <input id="timeNoteInput" type="text" placeholder="Заметка (необязательно)" />
-        </div>
-        <button id="timeAddBtn" class="btn btn-primary shimmer" style="width:100%;margin-top:10px;">
-          ♡ Записать блок времени ✨
-        </button>
-
-        <div class="time-scale-wrap">
-          <div class="time-scale-ticks">
-            <span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
-          </div>
-          <div id="timeScaleBar" class="time-scale-bar"></div>
-          <div id="timeLegend" class="time-legend"></div>
-        </div>
-        <div id="timeDaySummary" class="muted" style="text-align:center;font-weight:800;margin-top:6px;"></div>
-        <div id="timeEntriesList" class="time-entry-list"></div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">📊 Статистика за месяц (%)</h2>
-        <div class="cal-head">
-          <button id="timePrevMonthBtn" class="btn">◀</button>
-          <strong id="timeMonthTitle"></strong>
-          <button id="timeNextMonthBtn" class="btn">▶</button>
-        </div>
-        <div id="timeMonthTotal" class="weekly-big" style="font-size:1.35rem;">0 ч 0 мин</div>
-        <div id="timeMonthStats"></div>
-      </div>
-    </section>
   </div>
 
-  <!-- Modals -->
+  <!-- MODALS -->
   <div id="dayModal" class="modal-backdrop">
     <div class="modal-card">
       <h3 id="modalTitle" class="card-title">Дата</h3>
       <input id="modalDeficit" type="number" min="0" max="5000" placeholder="Дефицит ккал" />
-      <div id="modalLossPreview" class="muted" style="margin-top:6px;font-weight:900;color:var(--accent-strong);">Оценка: −0.00 кг</div>
+      <div id="modalLossPreview" class="muted" style="margin-top:6px;font-weight:900;color:var(--accent-strong);">Оценка: 0.00 кг</div>
       <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:0.9rem;cursor:pointer;">
         <input id="modalFasting" type="checkbox" style="width:auto;" />
-        <span>🫧 День голодания (отмечать в календаре и счётчике)</span>
+        <span>🫧 День голодания</span>
       </label>
       <div id="lockMsg" class="muted" style="margin:10px 0 6px;"></div>
       <div class="row-grid">
@@ -781,9 +678,9 @@
       <h3 class="card-title">Свой фон (Фото / GIF)</h3>
       <input id="bgUrlInput" type="text" placeholder="Ссылка на фото или .gif" />
       <input id="bgFileInput" type="file" accept="image/*" style="margin-top:8px;" />
-      <label class="muted" style="display:block; margin-top:10px;">Размытие: <span id="blurVal">0</span>px</label>
+      <label class="muted" style="display:block;margin-top:10px;">Размытие: <span id="blurVal">0</span>px</label>
       <input id="bgBlurRange" type="range" min="0" max="16" value="0" />
-      <label class="muted" style="display:block; margin-top:6px;">Затемнение: <span id="dimVal">0</span>%</label>
+      <label class="muted" style="display:block;margin-top:6px;">Затемнение: <span id="dimVal">0</span>%</label>
       <input id="bgDimRange" type="range" min="0" max="70" value="0" />
       <div class="row-grid" style="margin-top:12px;">
         <button id="bgSaveBtn" class="btn btn-primary">Сохранить</button>
@@ -805,21 +702,10 @@
     </div>
   </div>
 
-  <div id="passengerModal" class="modal-backdrop">
-    <div class="modal-card">
-      <h3 class="card-title">Имя пассажира</h3>
-      <input id="passengerInput" type="text" placeholder="Принцесса Сакуры 🌸" />
-      <div class="row-grid" style="margin-top:12px;">
-        <button id="passengerSaveBtn" class="btn btn-primary">Сохранить</button>
-        <button id="passengerCloseBtn" class="btn">Закрыть</button>
-      </div>
-    </div>
-  </div>
-
   <div id="gpStatsModal" class="modal-backdrop">
     <div class="modal-card" style="max-width:520px;max-height:85vh;overflow:auto;">
       <h3 class="card-title">Статистика и Дневник</h3>
-      <div class="gp-stats-grid">
+      <div class="stats-2">
         <div class="stat-box"><strong id="gpStatDays">0</strong><span>ДНЕЙ ЗАКРЫТО 💖</span></div>
         <div class="stat-box"><strong id="gpStatSteps">0</strong><span>ШАГОВ ПРОЙДЕНО 🩰</span></div>
         <div class="stat-box"><strong id="gpStatStars">0 / 0 / 0</strong><span>3★ / 4★ / 5★ 🍰</span></div>
@@ -831,74 +717,23 @@
   </div>
 
   <button class="sweet-letter-fab" id="openLetterBtn" title="Послание дня">💌</button>
-  <div class="letter-backdrop" id="letterBackdrop">
-    <div class="letter-card">
-      <button class="letter-close" id="closeLetterBtn">✕</button>
-      <div class="letter-lace">୨୧ ˚ ⋆ ˚ ୨୧</div>
-      <div class="sweet-medallion" id="sweetMedallion">💌</div>
-      <div class="letter-category" id="letterCategory">Сладкое предсказание</div>
-      <div class="letter-name" id="letterName">Открой конверт дня</div>
-      <div class="letter-desc" id="letterDesc">Нажми на кнопку ниже, чтобы узнать, какая милая вкусняшка подойдёт под твоё настроение</div>
-      <button class="letter-btn" id="drawLetterBtn">Распечатать конверт ✨</button>
-    </div>
-  </div>
-
   <div id="toast" class="toast"></div>
 
   <script>
     const GOAL = 115500;
     const JAPAN_GOAL = 100000;
-    const KEY = "kawaii_tokyo_tracker_v10_time";
-
-    const RB_SWEETS = [
-      "1. Шоколад Milka MMMAX (карамель / Oreo)", "2. Десерт «Савушкин ТОП» (карамель / фундук)",
-      "3. Палочки Pocky (клубника / шоколад)", "4. Глазированный сырок со сгущёнкой",
-      "5. Зефир «Красный пищевик» (ваниль / клюква)", "6. Коктейль «Савушкин ТОП» (карамель / клубника)",
-      "7. Печенье Milka ChocoMoo", "8. Жевательный мармелад Bon Pari / Trolli",
-      "9. Батончик Kinder Bueno", "10. Пончик с розовой глазурью",
-      "11. Мороженое «28 копеек» или пломбир в стаканчике", "12. Мягкие венские вафли со сливками",
-      "13. Шоколад «Коммунарка» с солёной карамелью или нугой", "14. Конфеты Raffaello или батончик Bounty",
-      "15. Круассан 7Days с варёнкой или какао", "16. Сырок «Ростагроэкспорт» в молочном шоколаде",
-      "17. Воздушный розовый маршмеллоу", "18. Шоколад Ritter Sport (клубника-йогурт / печенье)",
-      "19. Пирожное «Медвежонок Барни»", "20. Пирожное Моти (манго / клубника)",
-      "21. Сочник 🥐", "22. Киндер 🥚💖"
-    ];
-
-    const TIME_COLORS = {
-      "Учёба": "#FF7597",
-      "Японский": "#C084FC",
-      "Отдых": "#FFD166",
-      "Прогулка": "#77B28C",
-      "Спорт": "#FF4D6D",
-      "Сон": "#818CF8"
-    };
-    function getCategoryColor(cat) {
-      if (TIME_COLORS[cat]) return TIME_COLORS[cat];
-      let hash = 0;
-      for (let i = 0; i < cat.length; i++) hash = (cat.charCodeAt(i) + ((hash << 5) - hash)) | 0;
-      const hue = Math.abs(hash) % 360;
-      return `hsl(${hue}, 72%, 68%)`;
-    }
-
-    const SOUVENIRS = [
-      ["🍡", "Моти с матча"], ["💄", "Блеск с бантом"], ["🏮", "Асакуса"], ["🍢", "Данго"], ["🌸", "Палетка сакуры"],
-      ["🗼", "Токийская башня"], ["🐟", "Тайяки"], ["💖", "Румяна-сердце"], ["🛍️", "Харадзюку"], ["👑", "Фудзи и корона"]
-    ];
-
-    const KITTY_STAGES = [
-      { lvl: 1, reqXP: 0,    name: "Бантик",          locClass: "loc-room",     locName: "🏠 Розовая комната" },
-      { lvl: 2, reqXP: 150,  name: "Сейлор-фуку",     locClass: "loc-harajuku", locName: "🏫 Школа в Токио" },
-      { lvl: 3, reqXP: 400,  name: "Sweet Lolita",    locClass: "loc-harajuku", locName: "🍭 Харадзюку" },
-      { lvl: 4, reqXP: 800,  name: "Кимоно Сакуры",   locClass: "loc-asakusa",  locName: "⛩️ Храм Асакуса" },
-      { lvl: 5, reqXP: 1500, name: "Принцесса Токио", locClass: "loc-tokyo",    locName: "🗼 Ночной Токио" }
-    ];
-
-    const WARDROBE = [
-      { id: "bow", lv: 1, label: "🎀 Бантик" },
-      { id: "sakura", lv: 2, label: "🌸 Венок" },
-      { id: "crown", lv: 3, label: "👑 Корона" },
-      { id: "wand", lv: 4, label: "✨ Палочка" },
-      { id: "strawberry", lv: 5, label: "🍓 Платье" }
+    const STORAGE_KEY = "kawaii_tokyo_tracker_v18_coquette_canvas";
+    const LEGACY_KEYS = [
+      "kawaii_tokyo_tracker_v17_verified_box",
+      "kawaii_tokyo_tracker_v16_japan_budget",
+      "kawaii_tokyo_tracker_v15_secret_gacha",
+      "kawaii_tokyo_tracker_v14_facts",
+      "kawaii_tokyo_tracker_v13_weight_periods",
+      "kawaii_tokyo_tracker_v12_weight_stats",
+      "kawaii_tokyo_tracker_v11_no_capsule",
+      "kawaii_tokyo_tracker_v10_time",
+      "kawaii_tokyo_tracker_v9_locked",
+      "kawaii_tokyo_tracker_v8"
     ];
 
     const METRO_STATIONS = [
@@ -923,37 +758,83 @@
       ["私はかわいい", "わたしはかわいい", "Watashi wa kawaii", "Я очаровательна и мила"],
       ["私はできる", "わたしはできる", "Watashi wa dekiru", "Я всё смогу, у меня всё получится"],
       ["毎日きれいになる", "まいにちきれいになる", "Mainichi kirei ni naru", "С каждым днём я становлюсь всё прекраснее"],
-      ["私は光り輝いている", "わたしはひかりかがやいている", "Watashi wa hikari kagayaite iru", "Я сияю, как яркая звёздочка"],
       ["夢は必ず叶う", "ゆめはかならずかなう", "Yume wa kanarazu kanau", "Моя мечта обязательно сбудется"],
-      ["私は自分を愛している", "わたしはじぶんをあいしている", "Watashi wa jibun o aishite iru", "Я люблю и берегу себя"],
-      ["今日も最高の一日", "きょうもさいこうのいちにち", "Kyō mo saikō no ichinichi", "Сегодня снова самый лучший день"],
       ["東京が私を待っている", "とうきょうがわたしをまっている", "Tōkyō ga watashi o matte iru", "Токио уже ждёт меня"],
-      ["私は世界一幸せ", "わたしはせかいいちしあわせ", "Watashi wa sekaiichi shiawase", "Я самая счастливая девушка на свете"]
+      ["今日もよく頑張ったね", "きょうもよくがんばったね", "Kyō mo yoku ganbatta ne", "Я сегодня отлично постаралась, молодец!"]
     ];
 
-    const SWEET_WORDS = [
-      "🌸 Ты — маленькое чудо, и каждый твой шаг к мечте прекрасен.",
-      "🎀 Не торопись: нежная дисциплина творит настоящие чудеса.",
-      "🍓 Ты достойна самого тёплого утра, красивых лент и светлого Токио.",
-      "✨ Даже тихие победы сегодня складываются в твоё большое сияние.",
-      "☁️ Береги себя, пей воду и помни, какая ты невероятная."
+    const SWEET_QUOTES = [
+      "«На этом пути ни одно усилие не пропадает даром» — Шри Кришна",
+      "«Кто сам себя победил, тот сам себе друг» — БГ 6.6",
+      "«Счастье в благости вначале кажется ядом, а в конце становится нектаром» — БГ 18.37",
+      "«Твоя нежность и дисциплина ведут тебя к Токио» — Kawaii Diary"
     ];
 
-    const TREATS_LETTER = [
-      { emoji: "🍓", cat: "Японский вайб", name: "Клубничные палочки Pocky", desc: "Нежно-розовая пачка для красивого перерыва" },
-      { emoji: "🍡", cat: "Японский вайб", name: "Пирожное Моти", desc: "Мягкое японское облачко с ягодами" },
-      { emoji: "🍩", cat: "Японский вайб", name: "Пончик с розовой глазурью", desc: "Как из кофейни в Токио" },
-      { emoji: "☁️", cat: "Уют в домике", name: "Розовый маршмеллоу", desc: "Идеально к тёплому какао" },
-      { emoji: "🍦", cat: "Маленькая роскошь", name: "Сливочный пломбир", desc: "Маленькая радость в солнечный день" }
+    const GP_DECK = [
+      { cat: "Лекции", text: "Лакшми Нараяна Дас (1 выпуск)" },
+      { cat: "Лекции", text: "Леонид Тугутов (1 выпуск)" },
+      { cat: "Лекции", text: "Вита Катарсис (1 видео/подкаст)" },
+      { cat: "Лекции", text: "Екатерина Малинина (1 разбор)" },
+      { cat: "Лекции", text: "Арсен Маркарян (1 выпуск)" },
+      { cat: "YouTube", text: "Посмотреть интересное видео на YouTube" },
+      { cat: "Японский", text: "Прописывать кандзи (5–10 иероглифов)" },
+      { cat: "Японский", text: "Учить новую лексику (7–10 слов)" },
+      { cat: "Японский", text: "Разобрать новую грамматику" },
+      { cat: "Отдых", text: "Посмотреть сериал, фильм или аниме" },
+      { cat: "Отдых", text: "Послушать музыку / новый альбом" }
     ];
+
+    const GP_MENU_3 = [
+      "🍓 Нежный творожный сырок с чаем",
+      "🥄 Воздушный йогурт с ложкой нежности",
+      "🍪 Хрустящее печенье к чаепитию в будуаре",
+      "🍫 Сладкий батончик для заряда магии",
+      "🥟 Сочник",
+      "🍓 Клубничные палочки Pocky",
+      "🍡 Пирожное Моти",
+      "🍮 Десерт Савушкин ТОП",
+      "🌷 Зефир Красный пищевик",
+      "💜 Шоколад Milka (карамель / Oreo)",
+      "🐮 Печенье Milka ChocoMoo",
+      "🪶 Карта Лёгкость феи: голод и только водичка с лимоном"
+    ];
+
+    const GP_MENU_4 = [
+      "☕️ Чашка тёплого какао с облачком зефирок",
+      "🥤 Сладкий молочный коктейль со вкусом мечты",
+      "🍫 Киндер (Kinder Bueno / сюрприз)",
+      "🍨 Шарик нежного мороженого для принцессы",
+      "🥥 Конфеты Raffaello",
+      "🥐 Круассан 7Days",
+      "🍩 Пончик с розовой глазурью",
+      "🍓 Шоколад Ritter Sport (клубника-йогурт)"
+    ];
+
+    const GP_MENU_5 = [
+      "👑 Королевский дуэт: сочник и горячее какао",
+      "🎀 Сладкий каприз: киндер и мороженое 28 копеек",
+      "✨ Голодай принцесса"
+    ];
+
+    const DEFAULT_TIME_CATS = ["Сон", "Учёба / Японский", "Прогулка", "Отдых", "Уход"];
+    const DEFAULT_TRIP_CATS = ["Билеты", "Отель", "Еда и моти", "Шопинг", "Транспорт"];
+
+    function getTodayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
 
     function defaultPrincess() {
       return {
-        streak: 0, pity3: 0,
-        walk: { steps: 8000, stars: 3, label: "8 000 шагов", rarity: "Прогулка 3★" },
-        boudoir: { cat: "Японский", text: "Прописывать кандзи (5–10 иероглифов)" },
-        walkDone: false, boudoirDone: false,
-        treat: null, historyOpen: true,
+        date: getTodayIso(),
+        streak: 0,
+        pity3: 0,
+        walk: null,
+        boudoir: null,
+        walkDone: false,
+        boudoirDone: false,
+        treat: null,
+        historyOpen: true,
         stats: { closedDays: 0, totalSteps: 0, s3: 0, s4: 0, s5: 0, counts: {} },
         history: []
       };
@@ -962,21 +843,19 @@
     function defaultState() {
       const now = new Date();
       const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
-      const todayIso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       return {
         theme: "sunny", bgUrl: "", bgBlur: 0, bgDim: 0, stickers: ["", "", ""],
         step: 600, weekPlan: 8400, calYear: y, calMonth: m,
-        selected: todayIso,
-        deficits: {}, fastingDays: {}, fastingBonusDays: 0, fastingGoal: 20,
-        gachaPrize: RB_SWEETS[0],
-        measures: [], antiSlip: 0, mirrorIdx: 0, sweetWordIdx: 0,
+        selected: `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+        deficits: {}, fastingDays: {}, fastingBonusDays: 0, measures: [], antiSlip: 0,
+        mirrorIdx: 0, quoteIdx: 0,
         japanSaved: 0, passengerName: "Принцесса Сакуры 🌸", ticketCelebrated: false,
         mood: MOOD_PRESETS.map((p) => ({ label: p.label, url: "" })),
         princess: defaultPrincess(),
-        timeLogs: [],
-        timeDate: todayIso,
-        timeYear: y,
-        timeMonth: m
+        timeCategories: [...DEFAULT_TIME_CATS],
+        timeEntries: [],
+        tripCategories: [...DEFAULT_TRIP_CATS],
+        tripItems: []
       };
     }
 
@@ -986,56 +865,64 @@
       return base.map((item, i) => {
         const entry = raw[i];
         if (!entry || typeof entry !== "object") return item;
-        return {
-          label: typeof entry.label === "string" && entry.label.trim() ? entry.label : item.label,
-          url: typeof entry.url === "string" ? entry.url : ""
-        };
+        return { label: entry.label || item.label, url: typeof entry.url === "string" ? entry.url : "" };
       });
     }
 
-    let state = (() => {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(KEY) || "{}");
-        const merged = { ...defaultState(), ...parsed };
-        merged.mood = normalizeMood(parsed.mood);
-        if (!Array.isArray(merged.stickers) || merged.stickers.length !== 3) merged.stickers = ["", "", ""];
-        merged.princess = {
-          ...defaultPrincess(),
-          ...(parsed.princess || {}),
-          stats: { ...defaultPrincess().stats, ...((parsed.princess && parsed.princess.stats) || {}) }
-        };
-        merged.timeLogs = Array.isArray(parsed.timeLogs) ? parsed.timeLogs : [];
-        return merged;
-      } catch {
-        return defaultState();
+    function loadMigratedState() {
+      const keys = [STORAGE_KEY, ...LEGACY_KEYS];
+      for (const k of keys) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") continue;
+          const base = defaultState();
+          const merged = { ...base, ...parsed };
+          merged.mood = normalizeMood(parsed.mood);
+          merged.stickers = Array.isArray(parsed.stickers) && parsed.stickers.length === 3 ? parsed.stickers : ["", "", ""];
+          merged.princess = {
+            ...defaultPrincess(),
+            ...(parsed.princess || {}),
+            stats: { ...defaultPrincess().stats, ...((parsed.princess && parsed.princess.stats) || {}) },
+            history: Array.isArray(parsed.princess && parsed.princess.history) ? parsed.princess.history : []
+          };
+          merged.timeCategories = Array.isArray(parsed.timeCategories) && parsed.timeCategories.length ? parsed.timeCategories : [...DEFAULT_TIME_CATS];
+          merged.timeEntries = Array.isArray(parsed.timeEntries) ? parsed.timeEntries : [];
+          merged.tripCategories = Array.isArray(parsed.tripCategories) && parsed.tripCategories.length ? parsed.tripCategories : [...DEFAULT_TRIP_CATS];
+          merged.tripItems = Array.isArray(parsed.tripItems) ? parsed.tripItems : [];
+          return merged;
+        } catch {}
       }
-    })();
+      return defaultState();
+    }
+
+    let state = loadMigratedState();
+    let wStatMode = "week";
+    let wPeriodOffset = 0;
+    let wShowAllMeasures = false;
+    let activeMoodIndex = 0;
 
     function save() {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
       catch { toast("Не хватило памяти браузера"); return false; }
     }
-    window.addEventListener("beforeunload", () => { try { save(); } catch {} });
-    setInterval(() => { try { save(); } catch {} }, 15000);
 
     function toast(m) {
       const el = document.getElementById("toast");
       if (!el) return;
       el.textContent = m; el.classList.add("show");
-      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2300);
     }
 
-    function getTodayIso() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function formatTokyoClock(now) {
+    // Tokyo JST live clock with seconds
+    function formatTokyoClockWithSeconds(now) {
       try {
         return new Intl.DateTimeFormat("ru-RU", {
           timeZone: "Asia/Tokyo",
           hour: "2-digit",
           minute: "2-digit",
+          second: "2-digit",
           hour12: false
         }).format(now);
       } catch {
@@ -1043,7 +930,8 @@
         const jst = new Date(utcMs + 9 * 3600000);
         const hh = String(jst.getUTCHours()).padStart(2, "0");
         const mm = String(jst.getUTCMinutes()).padStart(2, "0");
-        return `${hh}:${mm}`;
+        const ss = String(jst.getUTCSeconds()).padStart(2, "0");
+        return `${hh}:${mm}:${ss}`;
       }
     }
 
@@ -1052,94 +940,16 @@
       const h = now.getHours();
       const greet = document.getElementById("diaryGreeting");
       const datePill = document.getElementById("diaryDatePill");
-      const tokyoPill = document.getElementById("tokyoClockPill");
+      const clockBig = document.getElementById("tokyoClockBig");
       if (greet) greet.textContent = h < 12 ? "☀️ Доброе утро, принцесса" : (h < 18 ? "🌸 Добрый день, принцесса" : "🌙 Добрый вечер, принцесса");
       if (datePill) datePill.textContent = "📅 " + now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
-      if (tokyoPill) tokyoPill.textContent = "🗼 Токио: " + formatTokyoClock(now) + " JST";
+      if (clockBig) clockBig.textContent = formatTokyoClockWithSeconds(now) + " JST";
     }
     updateDiaryHeader();
-    setInterval(updateDiaryHeader, 30000);
-
-    function compressImageFile(file, callback) {
-      if (!file) return;
-      if (file.type === "image/gif" && file.size <= 900 * 1024) {
-        const r = new FileReader(); r.onload = () => callback(r.result); r.readAsDataURL(file); return;
-      }
-      const img = new Image(), url = URL.createObjectURL(file);
-      img.onload = () => {
-        URL.revokeObjectURL(url);
-        const maxDim = 900; let w = img.width, h = img.height;
-        if (w > maxDim || h > maxDim) {
-          if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-          else { w = Math.round((w * maxDim) / h); h = maxDim; }
-        }
-        const c = document.createElement("canvas"); c.width = w; c.height = h;
-        c.getContext("2d").drawImage(img, 0, 0, w, h);
-        callback(c.toDataURL("image/jpeg", 0.82));
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); toast("Не удалось прочитать изображение"); };
-      img.src = url;
-    }
-
-    const canvas = document.getElementById("fx-canvas"), ctx = canvas.getContext("2d");
-    const GLYPHS = ["✨", "✦", "♡", "🌸"];
-    const petals = Array.from({ length: 12 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 4 + Math.random() * 5, vy: 0.65 + Math.random() * 1.1, star: Math.random() > 0.55 }));
-    const sparks = [];
-    function pushSpark(sp) { if (sparks.length > 140) sparks.splice(0, sparks.length - 140); sparks.push(sp); }
-    function launchTicketFireworks() {
-      const glyphs = ["✨", "⭐", "🌸", "💖", "✦"];
-      for (let b = 0; b < 3; b++) {
-        setTimeout(() => {
-          const cx = innerWidth * (0.2 + b * 0.3), cy = innerHeight * (0.25 + (b % 2) * 0.22);
-          for (let i = 0; i < 20; i++) {
-            const ang = (Math.PI * 2 * i) / 20 + Math.random() * 0.25, spd = 2.6 + Math.random() * 4.2;
-            pushSpark({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2, glyph: glyphs[i % glyphs.length], life: 1.35 });
-          }
-        }, b * 220);
-      }
-    }
-    let petalCol = "#FF85A2", starCol = "#FFD166";
-    function refreshFxColors() {
-      const cs = getComputedStyle(document.body);
-      petalCol = cs.getPropertyValue("--petal-color").trim() || "#FF85A2";
-      starCol = cs.getPropertyValue("--star-color").trim() || "#FFD166";
-    }
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.floor(innerWidth * dpr); canvas.height = Math.floor(innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    addEventListener("resize", resize); resize();
-    addEventListener("pointerdown", (e) => {
-      for (let i = 0; i < 5; i++) {
-        const ang = (Math.PI * 2 * i) / 8 + Math.random() * 0.4, spd = 1.6 + Math.random() * 2.8;
-        pushSpark({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8, glyph: GLYPHS[i % GLYPHS.length], life: 1 });
-      }
-    });
-    let rafId = 0;
-    function loop() {
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      for (const p of petals) {
-        p.y += p.vy; p.x += Math.sin(p.y * 0.015) * 0.5;
-        if (p.y > innerHeight + 20) { p.y = -15; p.x = Math.random() * innerWidth; }
-        ctx.globalAlpha = 0.68; ctx.fillStyle = p.star ? starCol : petalCol; ctx.beginPath();
-        if (p.star) ctx.arc(p.x, p.y, p.r * 0.45, 0, Math.PI * 2);
-        else ctx.ellipse(p.x, p.y, p.r, p.r * 0.65, p.y * 0.02, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.life -= 0.032;
-        if (s.life <= 0) { sparks.splice(i, 1); continue; }
-        ctx.globalAlpha = Math.max(0, s.life); ctx.font = "16px sans-serif"; ctx.fillText(s.glyph, s.x - 8, s.y + 6);
-      }
-      ctx.globalAlpha = 1; rafId = requestAnimationFrame(loop);
-    }
-    document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(rafId); else rafId = requestAnimationFrame(loop); });
-    rafId = requestAnimationFrame(loop);
+    setInterval(updateDiaryHeader, 1000);
 
     function applyBg() {
       document.body.dataset.theme = state.theme || "sunny";
-      refreshFxColors();
       document.getElementById("themeSelect").value = state.theme || "sunny";
       const safeUrl = (state.bgUrl || "").replace(/"/g, "%22");
       document.documentElement.style.setProperty("--bg-custom-image", safeUrl ? `url("${safeUrl}")` : "none");
@@ -1147,70 +957,146 @@
       document.documentElement.style.setProperty("--bg-custom-dim", (state.bgDim || 0) / 100);
     }
 
-    function totalDeficit() { return Object.values(state.deficits || {}).reduce((a, b) => a + (Number(b) || 0), 0); }
+    function totalDeficit() {
+      return Object.values(state.deficits || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    }
     function getFastingDaysCount() {
       const calCount = Object.values(state.fastingDays || {}).filter(Boolean).length;
       return Math.max(0, calCount + (Number(state.fastingBonusDays) || 0));
     }
 
-    function renderFastingGacha() {
-      const days = getFastingDaysCount();
-      const hours = days * 24;
-      const goal = Math.max(1, Number(state.fastingGoal) || 20);
-      const unlocked = days >= 20;
-      document.getElementById("fastingDaysBig").textContent = `${days} дн.`;
-      document.getElementById("fastingHoursText").textContent = `${hours} ч`;
-      document.getElementById("fastingGoalLabel").textContent = goal;
-      const gInp = document.getElementById("fastingGoalInput");
-      if (gInp && document.activeElement !== gInp) gInp.value = goal;
-      document.getElementById("fastingGoalBar").style.width = `${Math.min(100, (days / goal) * 100)}%`;
-      document.getElementById("fastingCount").textContent = days;
-      document.getElementById("gachaMachine").classList.toggle("gacha-locked", !unlocked);
-      const spinBtn = document.getElementById("gachaSpinBtn");
-      spinBtn.disabled = true;
-      spinBtn.textContent = "🔒";
-      document.getElementById("gachaStatusSlot").textContent = "🔒 Гачапон заблокирован • Нажимание отключено";
-      const fixedPrize = state.gachaPrize || RB_SWEETS[0];
-      document.getElementById("gachaPrizeTitle").textContent = `🎀 ${fixedPrize}`;
-      document.getElementById("gachaPrizeSub").textContent = "Прокрутка и смена капсулы заблокированы.";
+    function renderAffirmations() {
+      const p = MIRROR_PHRASES[(Number(state.mirrorIdx) || 0) % MIRROR_PHRASES.length];
+      document.getElementById("affirmJp").textContent = p[0];
+      document.getElementById("affirmReading").textContent = `${p[1]} • ${p[2]}`;
+      document.getElementById("affirmRu").textContent = p[3];
+      document.getElementById("sweetQuoteBox").textContent = SWEET_QUOTES[(Number(state.quoteIdx) || 0) % SWEET_QUOTES.length];
     }
 
-    function setKittyMood(phrase) {
-      state.bubbleText = phrase; save();
-      const stage = document.getElementById("kittyStage"), burst = document.getElementById("heartsBurst");
-      document.getElementById("kittyBubble").textContent = phrase;
-      stage.classList.add("hop"); burst.classList.add("pop");
-      setTimeout(() => { stage.classList.remove("hop"); burst.classList.remove("pop"); }, 520);
+    function renderStickers() {
+      const box = document.getElementById("homeStickers"); box.innerHTML = "";
+      (state.stickers || ["", "", ""]).forEach((url, i) => {
+        const slot = document.createElement("div"); slot.className = "sticker-slot";
+        slot.innerHTML = url ? `<img src="${url}" alt="" />` : `<span>＋</span>`;
+        slot.onclick = () => {
+          const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+          inp.onchange = () => {
+            const f = inp.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = () => { state.stickers[i] = r.result; save(); renderStickers(); };
+            r.readAsDataURL(f);
+          };
+          inp.click();
+        };
+        box.appendChild(slot);
+      });
     }
 
-    function renderFastingGacha() {
-      const days = getFastingDaysCount();
-      const hours = days * 24;
-      const goal = Math.max(1, Number(state.fastingGoal) || 20);
-      const unlocked = days >= 20;
-      document.getElementById("fastingDaysBig").textContent = `${days} дн.`;
-      document.getElementById("fastingHoursText").textContent = `${hours} ч`;
-      document.getElementById("fastingGoalLabel").textContent = goal;
-      const gInp = document.getElementById("fastingGoalInput");
-      if (gInp && document.activeElement !== gInp) gInp.value = goal;
-      document.getElementById("fastingGoalBar").style.width = `${Math.min(100, (days / goal) * 100)}%`;
-      document.getElementById("fastingCount").textContent = days;
-      document.getElementById("gachaMachine").classList.toggle("gacha-locked", !unlocked);
-      document.getElementById("gachaStatusSlot").textContent = unlocked
-        ? (state.gachaPrize ? "🎀 Капсула открыта!" : "🎀 Нажми на ручку ↻!")
-        : `🔒 Откроется на 20 дне (осталось ${20 - days} дн.)`;
-      const prizeTitle = document.getElementById("gachaPrizeTitle");
-      const prizeSub = document.getElementById("gachaPrizeSub");
-      if (state.gachaPrize) {
-        prizeTitle.textContent = `🎀 ${state.gachaPrize}`;
-        prizeSub.textContent = "Твоя награда из магазина в РБ — можно повторить прокрут!";
-      } else if (unlocked) {
-        prizeTitle.textContent = "20 дней голодания пройдены! Крути гачапон ✨";
-        prizeSub.textContent = "Выпадет 1 случайная вкусняшка из списка (1–20).";
-      } else {
-        prizeTitle.textContent = `Отсиди 20 дней голодания (${days}/20 • ${hours} ч), чтобы открыть гачапон 🍓`;
-        prizeSub.textContent = "Внутри 20 сладостей из магазинов Беларуси.";
+    function getPeriodBounds() {
+      const now = new Date();
+      if (wStatMode === "week") {
+        const day = (now.getDay() + 6) % 7;
+        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day + wPeriodOffset * 7);
+        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 23, 59, 59);
+        return { start, end, label: `${start.toLocaleDateString("ru-RU", { day: "numeric", month: "short" })} — ${end.toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}` };
       }
+      const start = new Date(now.getFullYear(), now.getMonth() + wPeriodOffset, 1);
+      const end = new Date(start.getFullYear(), start.getMonth() + 1, 0, 23, 59, 59);
+      return { start, end, label: start.toLocaleDateString("ru-RU", { month: "long", year: "numeric" }) };
+    }
+
+    function toIso(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function renderWeightStats() {
+      const { start, end, label } = getPeriodBounds();
+      document.getElementById("wPeriodLabel").textContent = label;
+      let sum = 0, daysCount = 0;
+      const bars = [];
+      if (wStatMode === "week") {
+        const labels = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+          const v = Number((state.deficits || {})[toIso(d)] || 0);
+          sum += v; if (v > 0) daysCount++;
+          bars.push({ lbl: labels[i], val: v });
+        }
+      } else {
+        const totalDays = end.getDate();
+        for (let w = 0; w < 5; w++) {
+          let wSum = 0;
+          for (let dNum = w * 7 + 1; dNum <= Math.min(totalDays, (w + 1) * 7); dNum++) {
+            const iso = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(dNum).padStart(2, "0")}`;
+            const v = Number((state.deficits || {})[iso] || 0);
+            wSum += v; sum += v; if (v > 0) daysCount++;
+          }
+          bars.push({ lbl: `Нед.${w + 1}`, val: wSum });
+        }
+      }
+
+      const ms = [...(state.measures || [])].sort((a, b) => a.date.localeCompare(b.date));
+      const inPeriod = ms.filter((m) => {
+        const dt = new Date(m.date + "T12:00:00");
+        return dt >= start && dt <= end;
+      });
+      let scaleDelta = 0;
+      if (inPeriod.length >= 2 && inPeriod[0].weight && inPeriod[inPeriod.length - 1].weight) {
+        scaleDelta = Number((inPeriod[inPeriod.length - 1].weight - inPeriod[0].weight).toFixed(1));
+      }
+
+      document.getElementById("wStatDeficit").textContent = sum.toLocaleString("ru-RU");
+      document.getElementById("wStatEstKg").textContent = `${(sum / 7700).toFixed(2)} кг`;
+      document.getElementById("wStatScaleDelta").textContent = `${scaleDelta > 0 ? "+" : ""}${scaleDelta.toFixed(1)} кг`;
+      document.getElementById("wStatAvg").textContent = daysCount ? Math.round(sum / daysCount).toLocaleString("ru-RU") : "0";
+
+      const totalKg = totalDeficit() / 7700;
+      const remKg = totalKg % 1;
+      document.getElementById("wMilestoneText").textContent = `${remKg.toFixed(2)} / 1.00 кг`;
+      document.getElementById("wMilestoneBar").style.width = `${Math.min(100, remKg * 100)}%`;
+
+      const chart = document.getElementById("wChart");
+      chart.className = `bar-chart ${wStatMode === "month" ? "cols-5" : ""}`;
+      const maxVal = Math.max(1, ...bars.map((b) => b.val));
+      chart.innerHTML = bars.map((b) => {
+        const h = Math.max(6, Math.round((b.val / maxVal) * 90));
+        return `<div class="bar-col"><span class="bar-val">${b.val || ""}</span><div class="bar-fill" style="height:${h}px"></div><span class="bar-lbl">${b.lbl}</span></div>`;
+      }).join("");
+
+      const listSource = wShowAllMeasures ? [...ms].reverse() : [...inPeriod].reverse();
+      const listEl = document.getElementById("wMeasuresList");
+      if (!listSource.length) {
+        listEl.innerHTML = `<div class="muted" style="text-align:center;">Замеров за период пока нет</div>`;
+      } else {
+        listEl.innerHTML = listSource.map((m, idx) => {
+          const prev = listSource[idx + 1];
+          const delta = prev && m.weight && prev.weight ? ` (${(m.weight - prev.weight) > 0 ? "+" : ""}${(m.weight - prev.weight).toFixed(1)})` : "";
+          return `<div class="measure-row"><span>${m.date}</span><strong>${m.weight || "—"} кг${delta}</strong></div>`;
+        }).join("");
+      }
+    }
+
+    function renderDayFacts() {
+      const wdNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+      const totals = [0, 0, 0, 0, 0, 0, 0];
+      Object.entries(state.deficits || {}).forEach(([iso, val]) => {
+        const d = new Date(iso + "T12:00:00");
+        if (!Number.isNaN(d.getTime())) totals[d.getDay()] += Number(val) || 0;
+      });
+      const ordered = [1, 2, 3, 4, 5, 6, 0].map((idx) => ({ lbl: wdNames[idx], val: totals[idx] }));
+      const maxV = Math.max(...ordered.map((x) => x.val));
+      const positive = ordered.filter((x) => x.val > 0);
+      const best = positive.length ? [...positive].sort((a, b) => b.val - a.val)[0] : null;
+      const least = positive.length ? [...positive].sort((a, b) => a.val - b.val)[0] : null;
+      document.getElementById("dayFactsSummary").textContent = best
+        ? `Больше всего дефицит: ${best.lbl} (${best.val.toLocaleString("ru-RU")} ккал) • Меньше всего: ${least.lbl} (${least.val.toLocaleString("ru-RU")} ккал)`
+        : "Отмечай дефицит в календаре, чтобы увидеть фактики по дням недели.";
+      const bars = document.getElementById("dayFactsBars");
+      bars.className = "bar-chart";
+      bars.innerHTML = ordered.map((x) => {
+        const h = maxV > 0 ? Math.max(6, Math.round((x.val / maxV) * 86)) : 6;
+        return `<div class="bar-col"><span class="bar-val">${x.val || ""}</span><div class="bar-fill" style="height:${h}px"></div><span class="bar-lbl">${x.lbl}</span></div>`;
+      }).join("");
     }
 
     function renderCalendar() {
@@ -1218,43 +1104,48 @@
       document.getElementById("calTitle").textContent = new Date(y, m, 1).toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
       const offset = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
       const grid = document.getElementById("calGrid"); grid.innerHTML = "";
-      const monthKcal = Array.from({ length: days }, (_, idx) => Number(state.deficits[`${y}-${String(m + 1).padStart(2, "0")}-${String(idx + 1).padStart(2, "0")}`] || 0)).reduce((a, b) => a + b, 0);
-      document.getElementById("calMonthSummary").textContent = monthKcal > 0
-        ? `За месяц: −${monthKcal.toLocaleString("ru-RU")} ккал • сброшено ~${(monthKcal / 7700).toFixed(2)} кг`
-        : "Нажми на день в сетке, чтобы отметить минус ккал";
-      ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].forEach((label) => {
-        const h = document.createElement("div");
-        h.className = "cal-cell empty"; h.style.minHeight = "24px"; h.style.fontSize = "0.72rem"; h.style.fontWeight = "900"; h.style.color = "var(--muted)";
-        h.textContent = label; grid.appendChild(h);
+      let monthKcal = 0;
+      ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].forEach((lbl) => {
+        grid.innerHTML += `<div class="cal-cell empty" style="min-height:24px;font-size:0.72rem;color:var(--muted);">${lbl}</div>`;
       });
       for (let i = 0; i < offset; i++) grid.innerHTML += `<div class="cal-cell empty"></div>`;
       for (let d = 1; d <= days; d++) {
         const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        const v = Number(state.deficits[iso] || 0);
+        const v = Number((state.deficits || {})[iso] || 0);
+        monthKcal += v;
         const isFast = !!(state.fastingDays && state.fastingDays[iso]);
         const lossTag = v > 0 ? `−${(v / 7700).toFixed(2)} кг` : "";
         const el = document.createElement("div");
-        el.className = `cal-cell ${v > 0 ? "filled has-loss" : ""}`;
+        el.className = `cal-cell ${v > 0 ? "filled" : ""}`;
         el.innerHTML = `<span class="cal-day">${d}</span><span class="cal-kcal">${v > 0 ? `−${v}` : (isFast ? "🫧" : "")}</span><span class="cal-loss">${lossTag}</span>`;
         el.onclick = () => openDay(iso);
         grid.appendChild(el);
       }
+      document.getElementById("calMonthSummary").textContent = monthKcal > 0
+        ? `За месяц: −${monthKcal.toLocaleString("ru-RU")} ккал • оценка ~${(monthKcal / 7700).toFixed(2)} кг`
+        : "Нажми на день в сетке, чтобы отметить минус ккал";
     }
 
-    function renderStickers() {
-      ["homeStickers", "catStickers"].forEach((id) => {
-        const box = document.getElementById(id); box.innerHTML = "";
-        (state.stickers || ["", "", ""]).forEach((url, i) => {
-          const slot = document.createElement("div"); slot.className = "sticker-slot";
-          slot.innerHTML = url ? `<img src="${url}" alt="" onerror="this.remove()" />` : `<span>＋</span>`;
-          slot.onclick = () => {
-            const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
-            inp.onchange = () => { const f = inp.files[0]; if (!f) return; compressImageFile(f, (dataUrl) => { state.stickers[i] = dataUrl; save(); renderStickers(); }); };
-            inp.click();
-          };
-          box.appendChild(slot);
-        });
-      });
+    function canMeasure(iso) {
+      const t = new Date(iso + "T12:00:00").getTime();
+      for (const item of state.measures || []) {
+        const diff = Math.abs(t - new Date(item.date + "T12:00:00").getTime()) / 86400000;
+        if (diff < 7) return { ok: false, left: Math.max(1, Math.ceil(7 - diff)) };
+      }
+      return { ok: true, left: 0 };
+    }
+
+    function openDay(iso) {
+      state.selected = iso; save();
+      document.getElementById("modalTitle").textContent = iso;
+      const def = Number((state.deficits || {})[iso] || 0);
+      document.getElementById("modalDeficit").value = def || "";
+      document.getElementById("modalLossPreview").textContent = `Оценка: −${(def / 7700).toFixed(2)} кг`;
+      document.getElementById("modalFasting").checked = !!(state.fastingDays && state.fastingDays[iso]);
+      const c = canMeasure(iso);
+      ["modalWeight", "modalWaist", "modalHips"].forEach((id) => { const el = document.getElementById(id); el.value = ""; el.disabled = !c.ok; });
+      document.getElementById("lockMsg").textContent = c.ok ? "Замеры (раз в 7 дней):" : `Следующий замер через ${c.left} дн.`;
+      document.getElementById("dayModal").classList.add("open");
     }
 
     function renderWeight() {
@@ -1267,8 +1158,10 @@
       document.getElementById("pathPct").textContent = `${pct.toFixed(1)}%`;
       document.getElementById("stepLabel").textContent = step;
       document.getElementById("stepSlider").value = step;
+      const fDays = getFastingDaysCount();
+      document.getElementById("fastingCount").textContent = fDays;
+      document.getElementById("fastingHours").textContent = `${fDays * 24} ч`;
       document.getElementById("antiSlipNote").textContent = `Побед: ${state.antiSlip || 0}`;
-      renderFastingGacha();
 
       const now = Date.now();
       const week = Object.entries(state.deficits || {}).filter(([d]) => (now - new Date(d + "T12:00:00").getTime()) / 86400000 <= 7).reduce((a, [, b]) => a + (Number(b) || 0), 0);
@@ -1288,214 +1181,15 @@
       document.getElementById("weightDeltaText").textContent = wText;
       document.getElementById("waistPctText").textContent = waistText;
       document.getElementById("hipsPctText").textContent = hipsText;
-      renderCalendar(); renderStickers();
+
+      renderAffirmations();
+      renderStickers();
+      renderCalendar();
+      renderWeightStats();
+      renderDayFacts();
     }
 
-    function canMeasure(iso) {
-      const t = new Date(iso + "T12:00:00").getTime();
-      for (const item of state.measures || []) {
-        const diff = Math.abs(t - new Date(item.date + "T12:00:00").getTime()) / 86400000;
-        if (diff < 7) return { ok: false, left: Math.max(1, Math.ceil(7 - diff)) };
-      }
-      return { ok: true, left: 0 };
-    }
-
-    function openDay(iso) {
-      state.selected = iso; save();
-      document.getElementById("modalTitle").textContent = iso;
-      document.getElementById("modalDeficit").value = state.deficits[iso] || "";
-      document.getElementById("modalLossPreview").textContent = `Оценка: −${((Number(state.deficits[iso]) || 0) / 7700).toFixed(2)} кг`;
-      document.getElementById("modalFasting").checked = !!(state.fastingDays && state.fastingDays[iso]);
-      const c = canMeasure(iso);
-      ["modalWeight", "modalWaist", "modalHips"].forEach((id) => { const el = document.getElementById(id); el.value = ""; el.disabled = !c.ok; });
-      document.getElementById("lockMsg").textContent = c.ok ? "Замеры (раз в 7 дней):" : `Следующий замер через ${c.left} дн.`;
-      document.getElementById("dayModal").classList.add("open");
-    }
-
-    function renderMirror() {
-      const p = MIRROR_PHRASES[(Number(state.mirrorIdx) || 0) % MIRROR_PHRASES.length];
-      document.getElementById("mirrorJp").textContent = p[0];
-      document.getElementById("mirrorReading").textContent = `${p[1]} • ${p[2]}`;
-      document.getElementById("mirrorRu").textContent = p[3];
-      const sw = SWEET_WORDS[(Number(state.sweetWordIdx) || 0) % SWEET_WORDS.length];
-      const swEl = document.getElementById("sweetWordNote");
-      if (swEl) swEl.textContent = sw;
-    }
-
-    function renderCat() {
-      const lv = catLevel(), xp = Number(state.catXp) || 0, h = new Date().getHours();
-      const night = state.catMode === "night" ? true : state.catMode === "day" ? false : (h >= 18 || h < 6);
-      document.getElementById("nightCap").style.display = night ? "block" : "none";
-      document.getElementById("kittyItem").textContent = night ? "🌙⭐" : "🍓🥛";
-      document.getElementById("catModeText").textContent = night ? "🌙 Ночь" : "☀️ День";
-      document.getElementById("catLv").textContent = lv; document.getElementById("catXp").textContent = xp;
-      document.getElementById("catXpBar").style.width = `${xp % 100}%`;
-      document.getElementById("kittyBubble").textContent = state.bubbleText || "Гамбаттэ! Мы на пути к Токио, ня~ 🍓";
-      const eq = new Set(state.equipped || ["bow"]);
-      document.getElementById("accBow").style.display = eq.has("bow") ? "block" : "none";
-      document.getElementById("accSakura").style.display = eq.has("sakura") ? "block" : "none";
-      document.getElementById("accCrown").style.display = eq.has("crown") ? "block" : "none";
-      document.getElementById("accWand").style.display = eq.has("wand") ? "block" : "none";
-      document.getElementById("dressStrawberry").style.display = eq.has("strawberry") ? "block" : "none";
-      document.getElementById("dressBase").style.display = eq.has("strawberry") ? "none" : "block";
-
-      const wr = document.getElementById("wardrobeRow"); wr.innerHTML = "";
-      let unlockedStageLvl = 1;
-      KITTY_STAGES.forEach((s) => { if (xp >= s.reqXP) unlockedStageLvl = s.lvl; });
-      const curStageLvl = Math.min(unlockedStageLvl, Number(state.kittyStageLvl) || 1);
-      const activeStage = KITTY_STAGES.find((s) => s.lvl === curStageLvl) || KITTY_STAGES[0];
-      const stageEl = document.getElementById("kittyStage");
-      stageEl.classList.remove("loc-room", "loc-harajuku", "loc-asakusa", "loc-tokyo");
-      stageEl.classList.add(activeStage.locClass);
-      document.getElementById("kittyLocationBadge").textContent = activeStage.locName;
-
-      KITTY_STAGES.forEach((item) => {
-        const isUnlocked = xp >= item.reqXP;
-        const btn = document.createElement("button");
-        btn.className = `wardrobe-btn ${isUnlocked ? "" : "locked"} ${item.lvl === curStageLvl ? "active" : ""}`;
-        btn.textContent = isUnlocked ? `✨ ${item.name}` : `🔒 Ур.${item.lvl} (${item.reqXP} XP)`;
-        btn.onclick = () => {
-          if (!isUnlocked) return toast(`Нужно ${item.reqXP} XP для «${item.name}»`);
-          state.kittyStageLvl = item.lvl; save(); renderCat();
-        };
-        wr.appendChild(btn);
-      });
-
-      WARDROBE.forEach((item) => {
-        const unlocked = lv >= item.lv, active = eq.has(item.id), btn = document.createElement("button");
-        btn.className = `wardrobe-btn ${unlocked ? "" : "locked"} ${active ? "active" : ""}`;
-        btn.textContent = unlocked ? item.label : `🔒 Ур.${item.lv}`;
-        btn.onclick = () => {
-          if (!unlocked) return toast(`Откроется на уровне ${item.lv}`);
-          if (eq.has(item.id)) eq.delete(item.id); else eq.add(item.id);
-          state.equipped = [...eq]; save(); renderCat();
-        };
-        wr.appendChild(btn);
-      });
-
-      const done = totalDeficit(), unlockedCount = Math.floor((done / GOAL) * 10), nextIdx = Math.min(SOUVENIRS.length - 1, unlockedCount);
-      const leftForNext = Math.max(0, Math.round((nextIdx + 1) * (GOAL / 10) - done));
-      document.getElementById("nextRewardBanner").textContent = unlockedCount >= SOUVENIRS.length
-        ? "👑 Все 10 наград открыты! Токио ждёт!"
-        : `До «${SOUVENIRS[nextIdx][1]} ${SOUVENIRS[nextIdx][0]}» осталось ${leftForNext.toLocaleString("ru-RU")} ✨`;
-
-      const sg = document.getElementById("souvenirsGrid"); sg.innerHTML = "";
-      SOUVENIRS.forEach(([icon, name], i) => {
-        const open = i < unlockedCount, btn = document.createElement("button");
-        btn.className = `souvenir-card ${open ? "unlocked" : "locked"}`;
-        btn.textContent = `${open ? icon : "🔒"} ${name}`;
-        btn.onclick = () => { if (!open) return toast(`Откроется на ${(i + 1) * 10}%`); document.getElementById("kittyItem").textContent = icon; setKittyMood(`Смотри, ${name} ${icon}`); };
-        sg.appendChild(btn);
-      });
-      renderMirror();
-    }
-
-    function renderDailyQuote() {
-      const today = getTodayIso();
-      const textEl = document.getElementById("dailyQuoteText");
-      const authorEl = document.getElementById("dailyQuoteAuthor");
-      const sourceEl = document.getElementById("dailyQuoteSource");
-      const btnEl = document.getElementById("dailyQuoteBtn");
-      if (state.dailyQuoteDate === today && typeof state.dailyQuoteIdx === "number") {
-        const q = DAILY_QUOTES[state.dailyQuoteIdx % DAILY_QUOTES.length];
-        textEl.textContent = `«${q.text}»`; authorEl.textContent = `— ${q.author}`; sourceEl.textContent = q.source;
-        btnEl.textContent = "♡ Цитата на сегодня открыта ♡";
-      } else {
-        textEl.textContent = "Нажми на кнопку ниже, чтобы открыть цитату на сегодня 🌸";
-        authorEl.textContent = ""; sourceEl.textContent = ""; btnEl.textContent = "♡ Открыть цитату дня ♡";
-      }
-    }
-
-    function renderWordTapper() {
-      const t7 = Number(state.wordTap7) || 0, oz = Number(state.ozonTaps) || 0;
-      document.getElementById("wordSevenCounter").textContent = `Тап: ${t7} / 7`;
-      document.getElementById("ozonBonusLabel").textContent = `Антистресс-бонус: ${oz} / 100 тапов 🎁`;
-      document.getElementById("ozonBonusBar").style.width = `${Math.min(100, oz)}%`;
-    }
-
-    function renderGenki() {
-      const k = Number(state.kanji) || 0;
-      document.getElementById("kanjiVal").textContent = k;
-      document.getElementById("jlptLabel").textContent = `JLPT N5: ${Math.min(100, Math.round(k))}% • N4: ${Math.min(100, Math.round(k / 3))}%`;
-      document.getElementById("jlptBar").style.width = `${Math.min(100, Math.round(k / 3))}%`;
-      const w = WORDS[(Number(state.wordIdx) || 0) % WORDS.length];
-      document.querySelector("#wordBox .mochi-tap-icon").textContent = w.emoji || "🍡";
-      document.getElementById("wordJp").textContent = w.jp;
-      document.getElementById("wordSub").textContent = `${w.hira} • ${w.romaji}`;
-      document.getElementById("wordRu").textContent = w.ru;
-      renderWordTapper();
-      const hg = document.getElementById("heartsGrid"); hg.innerHTML = "";
-      for (let i = 1; i <= 24; i++) {
-        const done = (state.genki || []).includes(i), btn = document.createElement("button");
-        btn.className = `heart-pill ${done ? "done" : ""}`; btn.textContent = `${done ? "💖" : "♡"} ${i}`;
-        btn.onclick = () => {
-          state.genki = done ? state.genki.filter((x) => x !== i) : [...state.genki, i];
-          if (!done) { state.catXp = (state.catXp || 0) + 20; setKittyMood(`Урок ${i} выучен! Сугой~ 🌸`); }
-          save(); renderGenki(); renderCat();
-        };
-        hg.appendChild(btn);
-      }
-    }
-
-    let activeMoodIndex = 0;
-    function renderTicket(pct) {
-      const card = document.getElementById("ticketCard");
-      const statusEl = document.getElementById("ticketStatus");
-      document.getElementById("ticketPct").textContent = `${Math.round(pct)}%`;
-      document.getElementById("ticketPassengerName").textContent = state.passengerName || "Принцесса Сакуры 🌸";
-      card.classList.remove("tier-mid", "tier-gold");
-      if (pct >= 100) {
-        card.classList.add("tier-gold"); statusEl.textContent = "ОПЛАЧЕНО • СЧАСТЛИВОГО ПУТИ! 🇯🇵👑";
-        if (!state.ticketCelebrated) { state.ticketCelebrated = true; save(); launchTicketFireworks(); toast("Билет в Токио оплачен! 🎆"); }
-      } else if (pct >= 50) {
-        state.ticketCelebrated = false; card.classList.add("tier-mid"); statusEl.textContent = "ПОЧТИ В РУКАХ! ✨💖";
-      } else {
-        state.ticketCelebrated = false; statusEl.textContent = "БРОНИРОВАНИЕ МЕЧТЫ... ⏳";
-      }
-    }
-
-    function renderJapan() {
-      const s = Number(state.japanSaved) || 0, pct = Math.min(100, (s / JAPAN_GOAL) * 100);
-      document.getElementById("japanText").textContent = `${s.toLocaleString("ru-RU")} / 100 000 ₽ (${Math.round(pct)}%)`;
-      document.getElementById("metroFill").style.width = `${pct}%`;
-      document.getElementById("metroTrain").style.left = `${pct}%`;
-      const stBox = document.getElementById("metroStations"); stBox.innerHTML = "";
-      METRO_STATIONS.forEach((st, idx) => {
-        const reached = s >= st.amt, pos = idx % 2 === 0 ? "top" : "bottom";
-        const el = document.createElement("div");
-        el.className = `metro-station ${pos} ${reached ? "reached" : ""}`;
-        el.innerHTML = `<div class="metro-label">${st.name}<span class="metro-amt">${st.amt / 1000}к</span></div><div class="metro-dot">${reached ? "💖" : st.icon}</div>`;
-        stBox.appendChild(el);
-      });
-      renderTicket(pct);
-      state.mood = normalizeMood(state.mood);
-      const mg = document.getElementById("moodGrid"); mg.innerHTML = "";
-      state.mood.forEach((m, i) => {
-        const preset = MOOD_PRESETS[i] || MOOD_PRESETS[0], card = document.createElement("div");
-        card.className = "mood-card"; card.style.background = preset.grad;
-        card.innerHTML = `<div class="mood-sticker-bg">${preset.sticker}</div>${m.url ? `<img src="${m.url}" alt="${m.label}" onerror="this.remove()" />` : ""}${m.url ? `<button type="button" class="mood-clear" title="Удалить">×</button>` : ""}<div class="mood-cap">${m.label}</div>`;
-        const clr = card.querySelector(".mood-clear");
-        if (clr) clr.onclick = (ev) => { ev.stopPropagation(); state.mood[i].url = ""; save(); renderJapan(); toast("Удалено"); };
-        card.onclick = () => {
-          activeMoodIndex = i;
-          document.getElementById("moodModalTitle").textContent = `Мудборд • ${m.label}`;
-          document.getElementById("moodUrlInput").value = m.url && !m.url.startsWith("data:") ? m.url : "";
-          document.getElementById("moodModal").classList.add("open");
-        };
-        mg.appendChild(card);
-      });
-    }
-
-    const GP_DECK = [
-      { cat: "Лекции", text: "Лакшми Нараяна Дас (1 выпуск)" }, { cat: "Лекции", text: "Леонид Тугутов (1 выпуск)" },
-      { cat: "Лекции", text: "Вита Катарсис (1 видео/подкаст)" }, { cat: "YouTube", text: "Посмотреть интересное видео на YouTube" },
-      { cat: "Японский", text: "Прописывать кандзи (5–10 иероглифов)" }, { cat: "Японский", text: "Учить новую лексику (7–10 слов)" },
-      { cat: "Отдых", text: "Посмотреть сериал, фильм или аниме" }
-    ];
-    const GP_MENU_3 = ["🍓 Нежный творожный сырок с чаем", "🥄 Воздушный йогурт", "🍪 Хрустящее печенье", "🥐 Сочник"];
-    const GP_MENU_4 = ["☕️ Чашка тёплого какао с зефирками", "🥤 Молочный коктейль", "🍨 Шарик мороженого", "🥚💖 Киндер"];
-    const GP_MENU_5 = ["👑 Королевский дуэт: какао и сырок", "🎀 Сладкий каприз: мороженое", "🥐🥚💖 Сочник и Киндер"];
-
+    // Princess Gacha
     function gpRank(streak) {
       if (streak >= 14) return "Королева Чаепития";
       if (streak >= 7) return "Принцесса Будуара";
@@ -1512,189 +1206,277 @@
     function rollTreat(pity3) {
       let stars = 3;
       if (pity3 >= 4) stars = Math.random() < 0.65 ? 4 : 5;
-      else { const r = Math.random(); stars = r < 0.55 ? 3 : (r < 0.85 ? 4 : 5); }
+      else {
+        const r = Math.random();
+        stars = r < 0.55 ? 3 : (r < 0.85 ? 4 : 5);
+      }
       const pool = stars === 5 ? GP_MENU_5 : (stars === 4 ? GP_MENU_4 : GP_MENU_3);
       return { stars, name: pool[Math.floor(Math.random() * pool.length)] };
     }
+
     function renderPrincess() {
       const gp = state.princess;
-      if (!gp.walk) gp.walk = { steps: 8000, stars: 3, label: "8 000 шагов", rarity: "Прогулка 3★" };
-      if (!gp.boudoir) gp.boudoir = { cat: "Японский", text: "Прописывать кандзи (5–10 иероглифов)" };
-      document.getElementById("gpStreakTitle").textContent = `👑 ${gp.streak} дней подряд`;
-      document.getElementById("gpStreakRank").textContent = gpRank(gp.streak);
-      document.getElementById("gpWalkCard").classList.toggle("done", !!gp.walkDone);
-      document.getElementById("gpWalkBadge").textContent = gp.walk.rarity;
-      document.getElementById("gpWalkVal").textContent = gp.walk.label;
-      document.getElementById("gpWalkCheckBtn").textContent = gp.walkDone ? "💖 Выполнено 🩰" : "♡ Выполнено 🩰";
+      document.getElementById("gpStreakTitle").textContent = `👑 ${gp.streak || 0} дней подряд`;
+      document.getElementById("gpStreakRank").textContent = gpRank(gp.streak || 0);
+
+      const walkCard = document.getElementById("gpWalkCard");
+      walkCard.classList.toggle("done", !!gp.walkDone);
+      document.getElementById("gpWalkBadge").textContent = gp.walk ? gp.walk.rarity : "3★ / 4★ / 5★";
+      document.getElementById("gpWalkBadge").className = "gp-badge" + (gp.walk && gp.walk.stars === 5 ? " star5" : "");
+      document.getElementById("gpWalkVal").textContent = gp.walk ? gp.walk.label : "— шагов";
+      document.getElementById("gpWalkSub").textContent = gp.walk ? (gp.walk.steps === 0 ? "Королевский отдых" : "Слот шагов выкручен") : "Закрыто лентой — нажми крутить";
       document.getElementById("gpWalkCheckBtn").classList.toggle("checked", !!gp.walkDone);
-      document.getElementById("gpBoudoirCard").classList.toggle("done", !!gp.boudoirDone);
-      document.getElementById("gpBoudoirBadge").textContent = gp.boudoir.cat;
-      document.getElementById("gpBoudoirVal").textContent = gp.boudoir.text;
-      document.getElementById("gpBoudoirCheckBtn").textContent = gp.boudoirDone ? "💖 Выполнено 🌸" : "♡ Выполнено 🌸";
+      document.getElementById("gpWalkCheckBtn").textContent = gp.walkDone ? "💖 Выполнено 🩰" : "♡ Выполнено 🩰";
+
+      const bCard = document.getElementById("gpBoudoirCard");
+      bCard.classList.toggle("done", !!gp.boudoirDone);
+      document.getElementById("gpBoudoirBadge").textContent = gp.boudoir ? gp.boudoir.cat : "Будуар (11 дел)";
+      document.getElementById("gpBoudoirVal").textContent = gp.boudoir ? gp.boudoir.text : "—";
+      document.getElementById("gpBoudoirSub").textContent = gp.boudoir ? "Карточка дела открыта" : "Закрыто лентой — нажми крутить";
       document.getElementById("gpBoudoirCheckBtn").classList.toggle("checked", !!gp.boudoirDone);
-      document.getElementById("gpSpinWalkBtn").disabled = true;
-      document.getElementById("gpSpinBoudoirBtn").disabled = true;
-      document.getElementById("gpNewDayBtn").disabled = true;
+      document.getElementById("gpBoudoirCheckBtn").textContent = gp.boudoirDone ? "💖 Выполнено 🌸" : "♡ Выполнено 🌸";
+
       const bothReady = !!(gp.walk && gp.boudoir && gp.walkDone && gp.boudoirDone);
       const menuBtn = document.getElementById("gpOpenMenuBtn");
-      menuBtn.disabled = !!gp.treat || !bothReady;
-      menuBtn.textContent = gp.treat ? "👑 Шкатулка открыта на сегодня" : (bothReady ? "🍰 Открыть шкатулку угощений!" : "🔒 Запечатано лентой до выполнения дел");
-      document.getElementById("gpMenuResult").innerHTML = gp.treat
-        ? `<div style="padding:12px;border-radius:20px;border:2px solid #E2B67A;background:#FFF5F9;font-weight:900;">${"★".repeat(gp.treat.stars)} ${gp.treat.name}</div>`
-        : "";
+      const giftIcon = document.getElementById("secretGiftIcon");
+      const hint = document.getElementById("secretBoxHint");
+      const res = document.getElementById("gpMenuResult");
+
+      if (gp.treat) {
+        menuBtn.disabled = true;
+        menuBtn.textContent = "🔒 Шкатулка открыта и заблокирована до нового дня";
+        giftIcon.textContent = "🎀";
+        hint.textContent = "Сюрприз дня уже получен. Для нового броска нажми «Призвать задания нового дня».";
+        const gold = gp.treat.stars === 5 ? "border-color:#F4B41A;background:#FFF8DF;color:#7A4B00;" : "";
+        res.innerHTML = `<div style="padding:14px;border-radius:20px;border:2px solid #E2B67A;background:#FFF5F9;${gold}"><div style="font-size:0.82rem;font-weight:800;">${"★".repeat(gp.treat.stars)} СЕКРЕТНЫЙ СЮРПРИЗ</div><div style="font-size:1.08rem;font-weight:900;margin-top:4px;">${gp.treat.name}</div></div>`;
+      } else {
+        giftIcon.textContent = bothReady ? "✨🎁✨" : "🎁";
+        hint.textContent = bothReady ? "Оба дела выполнены! Нажми, чтобы распечатать секретный сюрприз." : "Секретный рандом: содержимое скрыто до открытия!";
+        menuBtn.disabled = !bothReady;
+        menuBtn.textContent = bothReady ? "🎁 Распечатать секретную шкатулку!" : "🔒 Запечатано лентой до выполнения дел";
+        res.innerHTML = "";
+      }
+
       const histBox = document.getElementById("gpHistoryList");
       histBox.style.display = gp.historyOpen ? "block" : "none";
       histBox.innerHTML = gp.history.length
-        ? gp.history.slice(0, 12).map((h) => `<div class="gp-history-item"><strong>${h.date}</strong> • ${"★".repeat(h.stars)} ${h.treat}</div>`).join("")
-        : `<div class="muted" style="text-align:center;">Пока нет открытых угощений</div>`;
+        ? gp.history.slice(0, 12).map((h) => `<div class="gp-history-item"><strong>${h.date}</strong> • ${"★".repeat(h.stars || 0)} ${h.treat}</div>`).join("")
+        : `<div class="muted" style="text-align:center;">Пока нет открытых сюрпризов</div>`;
     }
 
-    function openPrincessStats() {
-      const gp = state.princess, st = gp.stats;
-      document.getElementById("gpStatDays").textContent = st.closedDays || 0;
-      document.getElementById("gpStatSteps").textContent = (st.totalSteps || 0).toLocaleString("ru-RU");
-      document.getElementById("gpStatStars").textContent = `${st.s3 || 0} / ${st.s4 || 0} / ${st.s5 || 0}`;
-      const entries = Object.entries(st.counts || {}).sort((a, b) => b[1] - a[1]);
-      document.getElementById("gpStatTop").textContent = entries.length ? `${entries[0][0]} (${entries[0][1]})` : "—";
-      document.getElementById("gpDiaryFeed").innerHTML = gp.history.length
-        ? gp.history.map((h) => `<div class="gp-history-item"><div><strong>${h.date}</strong> — ${h.done ? "💖 Выполнено" : "⏳ Не завершено"}</div><div class="muted">🩰 ${h.walk || "—"} • 🌸 ${h.boudoir || "—"} • 🍰 ${h.treat || "—"}</div></div>`).join("")
-        : `<div class="muted" style="text-align:center;">Записей в дневнике пока нет</div>`;
-      document.getElementById("gpStatsModal").classList.add("open");
-    }
+    // Time Tab
+    function renderTimeTab() {
+      const sel = document.getElementById("timeCatSelect");
+      sel.innerHTML = state.timeCategories.map((c) => `<option value="${c}">${c}</option>`).join("");
 
-    function addKanji(n) {
-      state.kanji = (Number(state.kanji) || 0) + n; state.catXp = (Number(state.catXp) || 0) + n * 10;
-      setKittyMood(`+${n} кандзи! Умничка, ня~ ✨`); save(); renderGenki(); renderCat();
-    }
-
-    function parseMinutes(hhmm) {
-      if (!hhmm || typeof hhmm !== "string") return null;
-      const parts = hhmm.split(":");
-      if (parts.length < 2) return null;
-      const h = Number(parts[0]), m = Number(parts[1]);
-      if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 24 || m < 0 || m >= 60) return null;
-      return h * 60 + m;
-    }
-
-    function formatDuration(mins) {
-      const safe = Math.max(0, Math.round(mins));
-      const h = Math.floor(safe / 60), m = safe % 60;
-      return `${h} ч ${m} мин`;
-    }
-
-    function renderTimeTracker() {
-      const dateInput = document.getElementById("timeDateInput");
-      const activeDate = state.timeDate || getTodayIso();
-      if (dateInput && document.activeElement !== dateInput) dateInput.value = activeDate;
-
-      const dayLogs = (state.timeLogs || [])
-        .filter((item) => item.date === activeDate)
-        .sort((a, b) => a.startMin - b.startMin);
-
-      const scaleBar = document.getElementById("timeScaleBar");
-      const legend = document.getElementById("timeLegend");
-      const entriesList = document.getElementById("timeEntriesList");
-      const summaryEl = document.getElementById("timeDaySummary");
-
-      scaleBar.innerHTML = "";
-      legend.innerHTML = "";
-      entriesList.innerHTML = "";
-
-      let dayTotalMins = 0;
-      const usedCats = new Set();
-
-      dayLogs.forEach((item) => {
-        const dur = Math.max(0, item.endMin - item.startMin);
-        dayTotalMins += dur;
-        usedCats.add(item.category);
-        const leftPct = (item.startMin / 1440) * 100;
-        const widthPct = Math.max(0.4, (dur / 1440) * 100);
-        const seg = document.createElement("div");
-        seg.className = "time-seg";
-        seg.style.left = `${leftPct}%`;
-        seg.style.width = `${widthPct}%`;
-        seg.style.background = getCategoryColor(item.category);
-        seg.title = `${item.category} (${item.start}–${item.end})`;
-        scaleBar.appendChild(seg);
-
-        const row = document.createElement("div");
-        row.className = "time-entry-item";
-        row.innerHTML = `
-          <div>
-            <span class="time-swatch" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${getCategoryColor(item.category)};"></span>
-            <strong>${item.start}–${item.end}</strong> • <span>${item.category}</span>
-            ${item.note ? `<div class="muted">${item.note}</div>` : ""}
-          </div>
-          <button type="button" class="btn" style="padding:6px 10px;font-size:0.78rem;" data-del-id="${item.id}">✕</button>
-        `;
-        row.querySelector("[data-del-id]").onclick = () => {
-          state.timeLogs = (state.timeLogs || []).filter((x) => x.id !== item.id);
-          save();
-          renderTimeTracker();
-          toast("Запись удалена");
+      const chips = document.getElementById("timeCatChips");
+      chips.innerHTML = state.timeCategories.map((c) =>
+        `<button type="button" class="btn" style="padding:6px 10px;font-size:0.78rem;" data-del-time-cat="${c}">🌸 ${c} ✕</button>`
+      ).join("");
+      chips.querySelectorAll("[data-del-time-cat]").forEach((btn) => {
+        btn.onclick = () => {
+          if (state.timeCategories.length <= 1) return toast("Нужна хотя бы 1 категория");
+          state.timeCategories = state.timeCategories.filter((x) => x !== btn.dataset.delTimeCat);
+          save(); renderTimeTab();
         };
-        entriesList.appendChild(row);
       });
 
-      usedCats.forEach((cat) => {
-        const chip = document.createElement("span");
-        chip.className = "time-legend-item";
-        chip.innerHTML = `<span class="time-swatch" style="background:${getCategoryColor(cat)};"></span>${cat}`;
-        legend.appendChild(chip);
+      const hourMap = Array(24).fill("");
+      state.timeEntries.forEach((e) => {
+        for (let h = e.start; h < e.end && h < 24; h++) hourMap[h] = e.category;
+      });
+      document.getElementById("timelineGrid").innerHTML = hourMap.map((cat, h) =>
+        `<div class="hour-slot ${cat ? "filled" : ""}" title="${cat || "Свободно"}">${String(h).padStart(2, "0")}:00</div>`
+      ).join("");
+
+      document.getElementById("timeEntriesList").innerHTML = state.timeEntries.length
+        ? state.timeEntries.slice().reverse().map((e) =>
+            `<div class="measure-row"><span>${e.date} • <strong>${String(e.start).padStart(2, "0")}:00–${String(e.end).padStart(2, "0")}:00</strong> (${e.category})</span><button type="button" class="btn" style="padding:4px 8px;font-size:0.75rem;" data-del-entry="${e.id}">✕</button></div>`
+          ).join("")
+        : `<div class="muted" style="text-align:center;">Записей времени пока нет</div>`;
+
+      document.querySelectorAll("[data-del-entry]").forEach((btn) => {
+        btn.onclick = () => {
+          state.timeEntries = state.timeEntries.filter((x) => x.id !== btn.dataset.delEntry);
+          save(); renderTimeTab();
+        };
       });
 
-      summaryEl.textContent = dayLogs.length
-        ? `За ${activeDate}: записано ${formatDuration(dayTotalMins)} (${dayLogs.length} блоков)`
-        : `За ${activeDate} пока нет записей — добавь первый блок с 0:00 до 24:00`;
-
-      const y = Number.isFinite(state.timeYear) ? state.timeYear : new Date().getFullYear();
-      const m = Number.isFinite(state.timeMonth) ? state.timeMonth : new Date().getMonth();
-      const prefix = `${y}-${String(m + 1).padStart(2, "0")}-`;
-      document.getElementById("timeMonthTitle").textContent = new Date(y, m, 1).toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
-
-      const monthLogs = (state.timeLogs || []).filter((item) => item.date && item.date.startsWith(prefix));
-      const catTotals = {};
-      let monthTotal = 0;
-      monthLogs.forEach((item) => {
-        const dur = Math.max(0, item.endMin - item.startMin);
-        monthTotal += dur;
-        catTotals[item.category] = (catTotals[item.category] || 0) + dur;
+      const nowPrefix = getTodayIso().slice(0, 7);
+      const monthEntries = state.timeEntries.filter((e) => (e.date || "").startsWith(nowPrefix));
+      const catHours = {};
+      let totalH = 0;
+      monthEntries.forEach((e) => {
+        const dur = Math.max(0, (Number(e.end) || 0) - (Number(e.start) || 0));
+        catHours[e.category] = (catHours[e.category] || 0) + dur;
+        totalH += dur;
       });
+      const statsEl = document.getElementById("timeMonthStats");
+      if (!totalH) {
+        statsEl.innerHTML = `<div class="muted" style="text-align:center;">Добавь записи времени за текущий месяц для % статистики</div>`;
+      } else {
+        statsEl.innerHTML = Object.entries(catHours).sort((a, b) => b[1] - a[1]).map(([cat, h]) => {
+          const pct = Math.round((h / totalH) * 100);
+          return `<div class="measure-row" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;"><span>${cat}</span><strong>${h} ч (${pct}%)</strong></div><div class="progress-track" style="height:8px;margin:0;"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+        }).join("");
+      }
 
-      document.getElementById("timeMonthTotal").textContent = formatDuration(monthTotal);
-      const statsBox = document.getElementById("timeMonthStats");
-      statsBox.innerHTML = "";
+      const wdNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+      const wdHours = [0, 0, 0, 0, 0, 0, 0];
+      state.timeEntries.forEach((e) => {
+        const d = new Date((e.date || getTodayIso()) + "T12:00:00");
+        if (!Number.isNaN(d.getTime())) wdHours[d.getDay()] += Math.max(0, (Number(e.end) || 0) - (Number(e.start) || 0));
+      });
+      const ordered = [1, 2, 3, 4, 5, 6, 0].map((idx) => ({ lbl: wdNames[idx], val: wdHours[idx] }));
+      const maxH = Math.max(...ordered.map((x) => x.val));
+      const pos = ordered.filter((x) => x.val > 0);
+      document.getElementById("timeFactsSummary").textContent = pos.length
+        ? `Больше всего записей: ${[...pos].sort((a, b) => b.val - a.val)[0].lbl} • Меньше всего: ${[...pos].sort((a, b) => a.val - b.val)[0].lbl}`
+        : "Запиши часы в трекере, чтобы увидеть фактики по дням.";
+      const bars = document.getElementById("timeFactsBars");
+      bars.className = "bar-chart";
+      bars.innerHTML = ordered.map((x) => {
+        const h = maxH > 0 ? Math.max(6, Math.round((x.val / maxH) * 86)) : 6;
+        return `<div class="bar-col"><span class="bar-val">${x.val ? x.val + "ч" : ""}</span><div class="bar-fill" style="height:${h}px"></div><span class="bar-lbl">${x.lbl}</span></div>`;
+      }).join("");
+    }
 
-      const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-      if (!sortedCats.length) {
-        statsBox.innerHTML = `<div class="muted" style="text-align:center;">Нет данных за выбранный месяц</div>`;
+    // Japan Tab
+    function renderTripDonut() {
+      const svg = document.getElementById("tripDonutSvg");
+      const legend = document.getElementById("tripDonutLegend");
+      const palette = ["#FF7597", "#FFD166", "#77B28C", "#C084FC", "#60A5FA", "#FB7185"];
+      const totals = {};
+      state.tripCategories.forEach((c) => { totals[c] = 0; });
+      state.tripItems.forEach((it) => { totals[it.category] = (totals[it.category] || 0) + (Number(it.cost) || 0); });
+      const entries = Object.entries(totals);
+      const sum = entries.reduce((a, [, b]) => a + b, 0);
+
+      if (!sum) {
+        svg.innerHTML = `<circle cx="72" cy="72" r="50" fill="none" stroke="rgba(255,117,151,0.22)" stroke-width="20"/><text x="72" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#8C4E65">0 ₽</text>`;
+        legend.innerHTML = `<div class="muted">Добавь траты или покупки для диаграммы</div>`;
         return;
       }
 
-      sortedCats.forEach(([cat, mins]) => {
-        const pct = monthTotal > 0 ? (mins / monthTotal) * 100 : 0;
-        const wrap = document.createElement("div");
-        wrap.className = "time-stat-row";
-        wrap.innerHTML = `
-          <div class="time-stat-head">
-            <span><span class="time-swatch" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${getCategoryColor(cat)};"></span>${cat}</span>
-            <span>${pct.toFixed(1)}% (${formatDuration(mins)})</span>
-          </div>
-          <div class="progress-track" style="margin:0;">
-            <div class="progress-fill" style="width:${pct.toFixed(1)}%;background:${getCategoryColor(cat)};"></div>
-          </div>
-        `;
-        statsBox.appendChild(wrap);
+      const circ = 2 * Math.PI * 50;
+      let offset = 0;
+      svg.innerHTML = entries.map(([cat, val], i) => {
+        const frac = val / sum;
+        const dash = frac * circ;
+        const el = `<circle cx="72" cy="72" r="50" fill="none" stroke="${palette[i % palette.length]}" stroke-width="20" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 72 72)"/>`;
+        offset += dash;
+        return el;
+      }).join("") + `<text x="72" y="76" text-anchor="middle" font-size="12" font-weight="900" fill="#4A2433">${Math.round(sum / 1000)}к ₽</text>`;
+
+      legend.innerHTML = entries.map(([cat, val], i) => {
+        const pct = Math.round((val / sum) * 100);
+        return `<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.84rem;margin-bottom:4px;"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${palette[i % palette.length]};margin-right:6px;"></span>${cat}</span><strong>${val.toLocaleString("ru-RU")} ₽ (${pct}%)</strong></div>`;
+      }).join("");
+    }
+
+    function renderJapan() {
+      const s = Number(state.japanSaved) || 0, pct = Math.min(100, (s / JAPAN_GOAL) * 100);
+      document.getElementById("japanText").textContent = `${s.toLocaleString("ru-RU")} / 100 000 ₽ (${Math.round(pct)}%)`;
+      document.getElementById("metroFill").style.width = `${pct}%`;
+      document.getElementById("metroTrain").style.left = `${pct}%`;
+
+      const stBox = document.getElementById("metroStations"); stBox.innerHTML = "";
+      METRO_STATIONS.forEach((st, idx) => {
+        const reached = s >= st.amt, pos = idx % 2 === 0 ? "top" : "bottom";
+        stBox.innerHTML += `<div class="metro-station ${pos} ${reached ? "reached" : ""}"><div class="metro-label">${st.name}<span style="display:block;font-size:8px;color:var(--muted);">${st.amt / 1000}к</span></div><div class="metro-dot">${reached ? "💖" : st.icon}</div></div>`;
+      });
+
+      const tripSel = document.getElementById("tripCatSelect");
+      tripSel.innerHTML = state.tripCategories.map((c) => `<option value="${c}">${c}</option>`).join("");
+      const tripChips = document.getElementById("tripCatChips");
+      tripChips.innerHTML = state.tripCategories.map((c) =>
+        `<button type="button" class="btn" style="padding:6px 10px;font-size:0.78rem;" data-del-trip-cat="${c}">🇯🇵 ${c} ✕</button>`
+      ).join("");
+      tripChips.querySelectorAll("[data-del-trip-cat]").forEach((btn) => {
+        btn.onclick = () => {
+          if (state.tripCategories.length <= 1) return toast("Нужна хотя бы 1 категория");
+          state.tripCategories = state.tripCategories.filter((x) => x !== btn.dataset.delTripCat);
+          save(); renderJapan();
+        };
+      });
+
+      renderTripDonut();
+      document.getElementById("tripItemsList").innerHTML = state.tripItems.length
+        ? state.tripItems.map((it) =>
+            `<div class="measure-row"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;"><input type="checkbox" ${it.bought ? "checked" : ""} data-toggle-trip="${it.id}" style="width:auto;"/><span style="${it.bought ? "text-decoration:line-through;opacity:0.65;" : ""}">${it.name} <small class="muted">(${it.category})</small></span></label><span><strong>${Number(it.cost || 0).toLocaleString("ru-RU")} ₽</strong> <button type="button" class="btn" style="padding:2px 7px;font-size:0.74rem;" data-del-trip="${it.id}">✕</button></span></div>`
+          ).join("")
+        : `<div class="muted" style="text-align:center;">Список покупок и трат пуст</div>`;
+
+      document.querySelectorAll("[data-toggle-trip]").forEach((cb) => {
+        cb.onchange = () => {
+          const item = state.tripItems.find((x) => x.id === cb.dataset.toggleTrip);
+          if (item) { item.bought = cb.checked; save(); renderJapan(); }
+        };
+      });
+      document.querySelectorAll("[data-del-trip]").forEach((btn) => {
+        btn.onclick = () => {
+          state.tripItems = state.tripItems.filter((x) => x.id !== btn.dataset.delTrip);
+          save(); renderJapan();
+        };
+      });
+
+      const ticketCard = document.getElementById("ticketCard");
+      document.getElementById("ticketPct").textContent = `${Math.round(pct)}%`;
+      document.getElementById("ticketPassengerName").textContent = state.passengerName || "Принцесса Сакуры 🌸";
+      ticketCard.classList.remove("tier-mid", "tier-gold");
+      if (pct >= 100) { ticketCard.classList.add("tier-gold"); document.getElementById("ticketStatus").textContent = "ОПЛАЧЕНО • СЧАСТЛИВОГО ПУТИ! 🇯🇵👑"; }
+      else if (pct >= 50) { ticketCard.classList.add("tier-mid"); document.getElementById("ticketStatus").textContent = "ПОЧТИ В РУКАХ! ✨💖"; }
+      else { document.getElementById("ticketStatus").textContent = "БРОНИРОВАНИЕ МЕЧТЫ... ⏳"; }
+
+      state.mood = normalizeMood(state.mood);
+      const mg = document.getElementById("moodGrid"); mg.innerHTML = "";
+      state.mood.forEach((m, i) => {
+        const preset = MOOD_PRESETS[i] || MOOD_PRESETS[0];
+        const card = document.createElement("div");
+        card.className = "mood-card"; card.style.background = preset.grad;
+        card.innerHTML = `<div class="mood-sticker-bg">${preset.sticker}</div>${m.url ? `<img src="${m.url}" alt="${m.label}"/>` : ""}${m.url ? `<button type="button" class="mood-clear">×</button>` : ""}<div class="mood-cap">${m.label}</div>`;
+        const clr = card.querySelector(".mood-clear");
+        if (clr) clr.onclick = (ev) => { ev.stopPropagation(); state.mood[i].url = ""; save(); renderJapan(); };
+        card.onclick = () => {
+          activeMoodIndex = i;
+          document.getElementById("moodModalTitle").textContent = `Мудборд • ${m.label}`;
+          document.getElementById("moodUrlInput").value = m.url && !m.url.startsWith("data:") ? m.url : "";
+          document.getElementById("moodModal").classList.add("open");
+        };
+        mg.appendChild(card);
       });
     }
 
-    // Event bindings
+    // Sparkles canvas
+    const canvas = document.getElementById("fx-canvas"), ctx = canvas.getContext("2d");
+    const sparks = [];
+    function launchFireworks() {
+      const glyphs = ["✨", "⭐", "🌸", "💖", "🎀"];
+      for (let i = 0; i < 36; i++) {
+        const ang = (Math.PI * 2 * i) / 36, spd = 2 + Math.random() * 4;
+        sparks.push({ x: innerWidth * 0.5, y: innerHeight * 0.45, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, glyph: glyphs[i % glyphs.length], life: 1.2 });
+      }
+    }
+    function resizeFx() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener("resize", resizeFx); resizeFx();
+    (function loopFx() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.life -= 0.025;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, s.life); ctx.font = "18px sans-serif"; ctx.fillText(s.glyph, s.x, s.y);
+      }
+      requestAnimationFrame(loopFx);
+    })();
+
+    // Events
     document.querySelectorAll(".modal-backdrop").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); }));
     document.querySelectorAll(".tab-btn").forEach((b) => b.onclick = () => {
       document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
       document.querySelectorAll(".panel").forEach((x) => x.classList.remove("active"));
       b.classList.add("active"); document.getElementById(`tab-${b.dataset.tab}`).classList.add("active");
     });
+
     document.getElementById("themeSelect").onchange = (e) => { state.theme = e.target.value; save(); applyBg(); };
     document.getElementById("openBgBtn").onclick = () => {
       document.getElementById("bgUrlInput").value = state.bgUrl.startsWith("data:") ? "" : (state.bgUrl || "");
@@ -1704,14 +1486,31 @@
     };
     document.getElementById("bgBlurRange").oninput = (e) => { state.bgBlur = Number(e.target.value); document.getElementById("blurVal").textContent = state.bgBlur; applyBg(); };
     document.getElementById("bgDimRange").oninput = (e) => { state.bgDim = Number(e.target.value); document.getElementById("dimVal").textContent = state.bgDim; applyBg(); };
-    document.getElementById("bgFileInput").onchange = (e) => { const f = e.target.files[0]; if (!f) return; compressImageFile(f, (dataUrl) => { state.bgUrl = dataUrl; applyBg(); }); };
-    document.getElementById("bgSaveBtn").onclick = () => { const url = document.getElementById("bgUrlInput").value.trim(); if (url) state.bgUrl = url; save(); applyBg(); document.getElementById("bgModal").classList.remove("open"); toast("Фон сохранён"); };
+    document.getElementById("bgFileInput").onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { state.bgUrl = r.result; applyBg(); }; r.readAsDataURL(f);
+    };
+    document.getElementById("bgSaveBtn").onclick = () => { const u = document.getElementById("bgUrlInput").value.trim(); if (u) state.bgUrl = u; save(); applyBg(); document.getElementById("bgModal").classList.remove("open"); };
     document.getElementById("bgClearBtn").onclick = () => { state.bgUrl = ""; state.bgBlur = 0; state.bgDim = 0; save(); applyBg(); document.getElementById("bgModal").classList.remove("open"); };
     document.getElementById("bgCloseBtn").onclick = () => document.getElementById("bgModal").classList.remove("open");
 
+    document.getElementById("nextAffirmBtn").onclick = () => {
+      const g = document.getElementById("affirmGlass"); g.classList.add("sparkle");
+      state.mirrorIdx = (Number(state.mirrorIdx) || 0) + 1; save();
+      setTimeout(() => { renderAffirmations(); g.classList.remove("sparkle"); }, 180);
+    };
+    document.getElementById("nextSweetWordBtn").onclick = () => { state.quoteIdx = (Number(state.quoteIdx) || 0) + 1; save(); renderAffirmations(); };
+
     document.getElementById("stepSlider").oninput = (e) => { state.step = Number(e.target.value); save(); renderWeight(); };
+    document.getElementById("addFastingDayBtn").onclick = () => { state.fastingBonusDays = (Number(state.fastingBonusDays) || 0) + 1; save(); renderWeight(); toast("+1 день голодания 🫧"); };
+    document.getElementById("removeFastingDayBtn").onclick = () => {
+      if ((Number(state.fastingBonusDays) || 0) > 0) state.fastingBonusDays--;
+      else { const k = Object.keys(state.fastingDays || {}).find((x) => state.fastingDays[x]); if (k) state.fastingDays[k] = false; }
+      save(); renderWeight();
+    };
+    document.getElementById("antiSlipBtn").onclick = () => { state.antiSlip = (Number(state.antiSlip) || 0) + 1; save(); renderWeight(); toast("Победа засчитана! 💖"); };
     document.getElementById("weekPlanInput").onchange = (e) => { state.weekPlan = Math.max(500, Number(e.target.value) || 8400); save(); renderWeight(); };
-    document.getElementById("antiSlipBtn").onclick = () => { state.antiSlip = (state.antiSlip || 0) + 1; save(); renderWeight(); toast("Ня~ Победа засчитана 💖"); };
+
     document.getElementById("prevM").onclick = () => { if (state.calMonth === 0) { state.calMonth = 11; state.calYear--; } else state.calMonth--; save(); renderCalendar(); };
     document.getElementById("nextM").onclick = () => { if (state.calMonth === 11) { state.calMonth = 0; state.calYear++; } else state.calMonth++; save(); renderCalendar(); };
     document.getElementById("modalDeficit").addEventListener("input", (e) => {
@@ -1720,188 +1519,162 @@
     document.getElementById("modalClose").onclick = () => document.getElementById("dayModal").classList.remove("open");
     document.getElementById("modalSave").onclick = () => {
       const iso = state.selected, def = Number(document.getElementById("modalDeficit").value) || 0;
-      state.deficits[iso] = def; state.fastingDays = state.fastingDays || {}; state.fastingDays[iso] = !!document.getElementById("modalFasting").checked;
+      state.deficits[iso] = def; state.fastingDays[iso] = document.getElementById("modalFasting").checked;
       const c = canMeasure(iso), w = Number(document.getElementById("modalWeight").value) || 0, wa = Number(document.getElementById("modalWaist").value) || 0, h = Number(document.getElementById("modalHips").value) || 0;
       if (c.ok && (w || wa || h)) state.measures.push({ date: iso, weight: w, waist: wa, hips: h });
       save(); document.getElementById("dayModal").classList.remove("open"); renderWeight(); toast("Сохранено");
     };
 
-    document.getElementById("addFastingDayBtn").onclick = () => { state.fastingBonusDays = (Number(state.fastingBonusDays) || 0) + 1; save(); renderWeight(); toast("+1 день голодания 🫧"); };
-    document.getElementById("removeFastingDayBtn").onclick = () => {
-      const iso = state.selected;
-      if (state.fastingDays && state.fastingDays[iso]) state.fastingDays[iso] = false;
-      else if ((Number(state.fastingBonusDays) || 0) > 0) state.fastingBonusDays = Number(state.fastingBonusDays) - 1;
-      save(); renderWeight(); toast("−1 день голодания");
+    document.getElementById("wStatWeekBtn").onclick = () => { wStatMode = "week"; wPeriodOffset = 0; document.getElementById("wStatWeekBtn").classList.add("active"); document.getElementById("wStatMonthBtn").classList.remove("active"); renderWeightStats(); };
+    document.getElementById("wStatMonthBtn").onclick = () => { wStatMode = "month"; wPeriodOffset = 0; document.getElementById("wStatMonthBtn").classList.add("active"); document.getElementById("wStatWeekBtn").classList.remove("active"); renderWeightStats(); };
+    document.getElementById("wPeriodPrev").onclick = () => { wPeriodOffset--; renderWeightStats(); };
+    document.getElementById("wPeriodNext").onclick = () => { wPeriodOffset++; renderWeightStats(); };
+    document.getElementById("wToggleAllMeasures").onclick = () => { wShowAllMeasures = !wShowAllMeasures; document.getElementById("wToggleAllMeasures").textContent = wShowAllMeasures ? "Только период" : "Показать все"; renderWeightStats(); };
+
+    // Princess events
+    document.getElementById("gpSpinWalkBtn").onclick = () => {
+      if (state.princess.walk) return toast("Слот шагов уже выкручен на сегодня 🔒");
+      state.princess.walk = rollWalk(); save(); renderPrincess();
     };
-    document.getElementById("fastingGoalInput").onchange = (e) => { state.fastingGoal = Math.max(1, Math.min(60, Number(e.target.value) || 20)); save(); renderFastingGacha(); };
-    document.getElementById("gachaSpinBtn").onclick = (e) => {
-      e.preventDefault();
-      toast("Гачапон заблокирован • Нажимание отключено 🔒");
+    document.getElementById("gpSpinBoudoirBtn").onclick = () => {
+      if (state.princess.boudoir) return toast("Дело дня уже выбрано 🔒");
+      state.princess.boudoir = GP_DECK[Math.floor(Math.random() * GP_DECK.length)]; save(); renderPrincess();
+    };
+    document.getElementById("gpWalkCheckBtn").onclick = () => {
+      if (!state.princess.walk) return toast("Сначала крути шаги 🩰");
+      state.princess.walkDone = !state.princess.walkDone; save(); renderPrincess();
+    };
+    document.getElementById("gpBoudoirCheckBtn").onclick = () => {
+      if (!state.princess.boudoir) return toast("Сначала крути дело 🎀");
+      state.princess.boudoirDone = !state.princess.boudoirDone; save(); renderPrincess();
+    };
+    document.getElementById("gpOpenMenuBtn").onclick = () => {
+      const gp = state.princess;
+      if (gp.treat || !gp.walk || !gp.boudoir || !gp.walkDone || !gp.boudoirDone) return;
+      const giftIcon = document.getElementById("secretGiftIcon");
+      giftIcon.classList.add("shaking");
+      document.getElementById("gpOpenMenuBtn").disabled = true;
+      setTimeout(() => {
+        giftIcon.classList.remove("shaking");
+        const rolled = rollTreat(gp.pity3 || 0);
+        gp.treat = rolled;
+        gp.pity3 = rolled.stars === 3 ? (gp.pity3 || 0) + 1 : 0;
+        gp.streak = (gp.streak || 0) + 1;
+        gp.stats.closedDays = (gp.stats.closedDays || 0) + 1;
+        gp.stats.totalSteps = (gp.stats.totalSteps || 0) + (gp.walk.steps || 0);
+        if (rolled.stars === 5) gp.stats.s5++; else if (rolled.stars === 4) gp.stats.s4++; else gp.stats.s3++;
+        gp.stats.counts[rolled.name] = (gp.stats.counts[rolled.name] || 0) + 1;
+        gp.history.unshift({ date: getTodayIso(), done: true, walk: gp.walk.label, boudoir: gp.boudoir.text, treat: rolled.name, stars: rolled.stars });
+        launchFireworks();
+        save(); renderPrincess();
+        toast(`Секрет открыт: ${rolled.name} (${rolled.stars}★) 🎁`);
+      }, 650);
+    };
+    document.getElementById("gpNewDayBtn").onclick = () => {
+      const gp = state.princess;
+      if (!gp.treat) {
+        gp.streak = 0;
+        gp.history.unshift({ date: getTodayIso(), done: false, walk: gp.walk ? gp.walk.label : "—", boudoir: gp.boudoir ? gp.boudoir.text : "—", treat: "Не открыто", stars: 0 });
+      }
+      gp.date = getTodayIso(); gp.walk = null; gp.boudoir = null; gp.walkDone = false; gp.boudoirDone = false; gp.treat = null;
+      save(); renderPrincess(); toast("Новый день призван! 🎀");
+    };
+    document.getElementById("gpToggleHistoryBtn").onclick = () => { state.princess.historyOpen = !state.princess.historyOpen; save(); renderPrincess(); };
+    const openGpStats = () => {
+      const gp = state.princess, st = gp.stats;
+      document.getElementById("gpStatDays").textContent = st.closedDays || 0;
+      document.getElementById("gpStatSteps").textContent = (st.totalSteps || 0).toLocaleString("ru-RU");
+      document.getElementById("gpStatStars").textContent = `${st.s3 || 0} / ${st.s4 || 0} / ${st.s5 || 0}`;
+      const top = Object.entries(st.counts || {}).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById("gpStatTop").textContent = top ? `${top[0]} (${top[1]})` : "—";
+      document.getElementById("gpDiaryFeed").innerHTML = gp.history.length
+        ? gp.history.map((h) => `<div class="gp-history-item"><strong>${h.date}</strong> — ${h.done ? "💖" : "⏳"} ${h.treat}</div>`).join("")
+        : `<div class="muted" style="text-align:center;">Записей пока нет</div>`;
+      document.getElementById("gpStatsModal").classList.add("open");
+    };
+    document.getElementById("gpStreakBtn").onclick = openGpStats;
+    document.getElementById("gpOpenStatsBtn").onclick = openGpStats;
+    document.getElementById("gpStatsCloseBtn").onclick = () => document.getElementById("gpStatsModal").classList.remove("open");
+
+    // Time events
+    document.getElementById("addTimeCatBtn").onclick = () => {
+      const v = document.getElementById("newTimeCatInp").value.trim();
+      if (!v || state.timeCategories.includes(v)) return;
+      state.timeCategories.push(v); document.getElementById("newTimeCatInp").value = ""; save(); renderTimeTab();
+    };
+    document.getElementById("addTimeEntryBtn").onclick = () => {
+      const cat = document.getElementById("timeCatSelect").value;
+      const start = Math.max(0, Math.min(23, Number(document.getElementById("timeStartInp").value) || 0));
+      const end = Math.max(start + 1, Math.min(24, Number(document.getElementById("timeEndInp").value) || start + 1));
+      state.timeEntries.push({ id: String(Date.now()) + Math.random(), date: getTodayIso(), category: cat, start, end });
+      save(); renderTimeTab(); toast("Время записано 🕒");
     };
 
-    document.getElementById("mirrorBtn").onclick = () => {
-      const glass = document.getElementById("mirrorGlass"); glass.classList.add("sparkle");
-      state.mirrorIdx = (Number(state.mirrorIdx) || 0) + 1;
-      state.sweetWordIdx = (Number(state.sweetWordIdx) || 0) + 1;
-      save();
-      setTimeout(() => { renderMirror(); glass.classList.remove("sparkle"); }, 180);
-      toast("Новая аффирмация и милые слова ✨");
-    };
-
+    // Japan events
     document.getElementById("japanAddBtn").onclick = () => {
-      const add = Number(document.getElementById("japanInput").value) || 0; if (!add) return;
+      const add = Number(document.getElementById("japanInput").value) || 0;
+      if (!add) return;
       state.japanSaved = (Number(state.japanSaved) || 0) + add; document.getElementById("japanInput").value = "";
-      save(); renderJapan(); toast("Добавлено");
+      save(); renderJapan(); toast("Копилка пополнена 🚄");
+    };
+    document.getElementById("addTripCatBtn").onclick = () => {
+      const v = document.getElementById("newTripCatName").value.trim();
+      if (!v || state.tripCategories.includes(v)) return;
+      state.tripCategories.push(v); document.getElementById("newTripCatName").value = ""; save(); renderJapan();
+    };
+    document.getElementById("addTripItemBtn").onclick = () => {
+      const cat = document.getElementById("tripCatSelect").value;
+      const name = document.getElementById("tripItemName").value.trim();
+      const cost = Number(document.getElementById("tripItemCost").value) || 0;
+      if (!name) return toast("Введи название покупки");
+      state.tripItems.push({ id: String(Date.now()) + Math.random(), category: cat, name, cost, bought: false });
+      document.getElementById("tripItemName").value = ""; document.getElementById("tripItemCost").value = "";
+      save(); renderJapan();
     };
     document.getElementById("ticketPassengerBtn").onclick = () => {
-      document.getElementById("passengerInput").value = state.passengerName || "Принцесса Сакуры 🌸";
-      document.getElementById("passengerModal").classList.add("open");
+      const next = prompt("Имя пассажира:", state.passengerName || "Принцесса Сакуры 🌸");
+      if (next && next.trim()) { state.passengerName = next.trim(); save(); renderJapan(); }
     };
-    document.getElementById("passengerSaveBtn").onclick = () => {
-      const next = document.getElementById("passengerInput").value.trim();
-      if (next) { state.passengerName = next; save(); renderJapan(); toast("Имя пассажира обновлено 🎫"); }
-      document.getElementById("passengerModal").classList.remove("open");
-    };
-    document.getElementById("passengerCloseBtn").onclick = () => document.getElementById("passengerModal").classList.remove("open");
-    document.getElementById("ticketFireworkBtn").onclick = () => { launchTicketFireworks(); toast("Салют билета запущен! ✨"); };
-
+    document.getElementById("ticketFireworkBtn").onclick = () => { launchFireworks(); toast("Салют билета! ✨"); };
     document.getElementById("moodGalleryBtn").onclick = () => {
       const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
-      inp.onchange = () => { const f = inp.files[0]; if (!f) return; compressImageFile(f, (dataUrl) => { state.mood[activeMoodIndex].url = dataUrl; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); toast("Фото добавлено"); }); };
+      inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.mood[activeMoodIndex].url = r.result; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); }; r.readAsDataURL(f); };
       inp.click();
     };
-    document.getElementById("moodSaveBtn").onclick = () => { const url = document.getElementById("moodUrlInput").value.trim(); if (url) state.mood[activeMoodIndex].url = url; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); toast("Сохранено"); };
+    document.getElementById("moodSaveBtn").onclick = () => { const u = document.getElementById("moodUrlInput").value.trim(); if (u) state.mood[activeMoodIndex].url = u; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); };
     document.getElementById("moodCloseBtn").onclick = () => document.getElementById("moodModal").classList.remove("open");
 
     document.getElementById("exportBtn").onclick = () => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-      const a = document.createElement("a"); a.href = url; a.download = "kawaii_tokyo_tracker.json"; a.click();
+      const a = document.createElement("a"); a.href = url; a.download = "kawaii_tokyo_tracker_v17.json"; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
     const importFile = document.getElementById("importFile");
     document.getElementById("importBtn").onclick = () => importFile.click();
     importFile.onchange = (e) => {
-      const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
       r.onload = () => {
         try {
           const p = JSON.parse(r.result);
-          state = { ...defaultState(), ...p, mood: normalizeMood(p.mood) };
-          save(); applyBg(); renderWeight(); renderJapan(); renderPrincess(); toast("Загружено");
+          state = { ...defaultState(), ...p };
+          state.mood = normalizeMood(p.mood);
+          save(); applyBg(); renderWeight(); renderPrincess(); renderTimeTab(); renderJapan(); toast("Импортировано");
         } catch { toast("Ошибка JSON"); }
       };
       r.readAsText(f);
     };
 
-    document.getElementById("gpSpinWalkBtn").onclick = (e) => { e.preventDefault(); toast("Прокрутка шагов заблокирована 🔒"); };
-    document.getElementById("gpSpinBoudoirBtn").onclick = (e) => { e.preventDefault(); toast("Прокрутка дела заблокирована 🔒"); };
-    document.getElementById("gpWalkCheckBtn").onclick = () => { state.princess.walkDone = !state.princess.walkDone; save(); renderPrincess(); };
-    document.getElementById("gpBoudoirCheckBtn").onclick = () => { state.princess.boudoirDone = !state.princess.boudoirDone; save(); renderPrincess(); };
-    document.getElementById("gpOpenMenuBtn").onclick = () => {
-      const gp = state.princess;
-      if (gp.treat || !gp.walk || !gp.boudoir || !gp.walkDone || !gp.boudoirDone) return;
-      const rolled = rollTreat(gp.pity3 || 0); gp.treat = rolled;
-      gp.pity3 = rolled.stars === 3 ? (gp.pity3 || 0) + 1 : 0;
-      gp.streak = (gp.streak || 0) + 1;
-      gp.stats.closedDays = (gp.stats.closedDays || 0) + 1;
-      gp.stats.totalSteps = (gp.stats.totalSteps || 0) + (gp.walk.steps || 0);
-      if (rolled.stars === 5) gp.stats.s5 = (gp.stats.s5 || 0) + 1; else if (rolled.stars === 4) gp.stats.s4 = (gp.stats.s4 || 0) + 1; else gp.stats.s3 = (gp.stats.s3 || 0) + 1;
-      gp.stats.counts[rolled.name] = (gp.stats.counts[rolled.name] || 0) + 1;
-      gp.history.unshift({ date: getTodayIso(), done: true, walk: gp.walk.label, boudoir: gp.boudoir.text, treat: rolled.name, stars: rolled.stars });
-      launchTicketFireworks(); save(); renderPrincess(); toast(`Открыто: ${rolled.name} (${rolled.stars}★) 🍰`);
+    document.getElementById("openLetterBtn").onclick = () => {
+      const all = [...GP_MENU_3, ...GP_MENU_4, ...GP_MENU_5];
+      toast("💌 ୨୧ " + all[Math.floor(Math.random() * all.length)] + " ✧");
     };
-    document.getElementById("gpNewDayBtn").onclick = (e) => { e.preventDefault(); toast("Смена дня заблокирована 🔒"); };
-    document.getElementById("gpToggleHistoryBtn").onclick = () => { state.princess.historyOpen = !state.princess.historyOpen; save(); renderPrincess(); };
-    document.getElementById("gpStreakBtn").onclick = openPrincessStats;
-    document.getElementById("gpOpenStatsBtn").onclick = openPrincessStats;
-    document.getElementById("gpStatsCloseBtn").onclick = () => document.getElementById("gpStatsModal").classList.remove("open");
-
-    // Time Tracker bindings
-    const timeCatSel = document.getElementById("timeCategorySelect");
-    const timeCustomCatInp = document.getElementById("timeCustomCatInput");
-    timeCatSel.onchange = () => {
-      timeCustomCatInp.style.display = timeCatSel.value === "Своя категория" ? "block" : "none";
-    };
-    document.getElementById("timeDateInput").onchange = (e) => {
-      state.timeDate = e.target.value || getTodayIso();
-      save();
-      renderTimeTracker();
-    };
-    document.getElementById("timeAddBtn").onclick = () => {
-      const date = document.getElementById("timeDateInput").value || getTodayIso();
-      const startStr = document.getElementById("timeStartInput").value;
-      const endStr = document.getElementById("timeEndInput").value;
-      const startMin = parseMinutes(startStr);
-      const endMin = endStr === "00:00" ? 1440 : parseMinutes(endStr);
-      if (startMin === null || endMin === null || endMin <= startMin) {
-        return toast("Укажи корректный интервал (например, 09:00–10:30 или до 00:00)");
-      }
-      let category = timeCatSel.value;
-      if (category === "Своя категория") {
-        const custom = timeCustomCatInp.value.trim();
-        if (!custom) return toast("Введи название своей категории");
-        category = custom;
-      }
-      const note = document.getElementById("timeNoteInput").value.trim();
-      state.timeLogs = state.timeLogs || [];
-      state.timeLogs.push({
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        date,
-        start: startStr,
-        end: endStr,
-        startMin,
-        endMin,
-        category,
-        note
-      });
-      state.timeDate = date;
-      document.getElementById("timeNoteInput").value = "";
-      save();
-      renderTimeTracker();
-      toast("Блок времени сохранён 🕒");
-    };
-    document.getElementById("timePrevMonthBtn").onclick = () => {
-      if (state.timeMonth === 0) { state.timeMonth = 11; state.timeYear--; } else state.timeMonth--;
-      save();
-      renderTimeTracker();
-    };
-    document.getElementById("timeNextMonthBtn").onclick = () => {
-      if (state.timeMonth === 11) { state.timeMonth = 0; state.timeYear++; } else state.timeMonth++;
-      save();
-      renderTimeTracker();
-    };
-
-    // Sweet Letter modal
-    const letterBackdrop = document.getElementById("letterBackdrop");
-    let lastLetterIdx = -1;
-    document.getElementById("openLetterBtn").onclick = () => letterBackdrop.classList.add("open");
-    document.getElementById("closeLetterBtn").onclick = () => letterBackdrop.classList.remove("open");
-    letterBackdrop.onclick = (e) => { if (e.target === letterBackdrop) letterBackdrop.classList.remove("open"); };
-    document.getElementById("drawLetterBtn").onclick = () => {
-      let i; do { i = Math.floor(Math.random() * TREATS_LETTER.length); } while (i === lastLetterIdx);
-      lastLetterIdx = i; const t = TREATS_LETTER[i];
-      const med = document.getElementById("sweetMedallion"); med.classList.remove("flip"); void med.offsetWidth; med.classList.add("flip");
-      med.textContent = t.emoji;
-      document.getElementById("letterCategory").textContent = "✦ " + t.cat + " ✦";
-      document.getElementById("letterName").textContent = t.name;
-      document.getElementById("letterDesc").textContent = t.desc;
-      document.getElementById("drawLetterBtn").textContent = "Вытянуть другое письмо 💌";
-    };
-
-    // Twinkles
-    const starChars = ["✦", "✧", "⋆", "˚", "♡"];
-    setInterval(() => {
-      if (document.hidden) return;
-      const star = document.createElement("span"); star.className = "twinkle-star";
-      star.textContent = starChars[Math.floor(Math.random() * starChars.length)];
-      star.style.left = (5 + Math.random() * 90) + "vw"; star.style.top = (5 + Math.random() * 90) + "vh";
-      document.body.appendChild(star); setTimeout(() => star.remove(), 2200);
-    }, 700);
 
     try {
-      applyBg(); renderWeight(); renderJapan(); renderPrincess(); renderTimeTracker();
+      applyBg(); renderWeight(); renderPrincess(); renderTimeTab(); renderJapan();
     } catch (err) {
-      console.error("Init error:", err);
-      toast("Ошибка запуска приложения");
+      console.error("Render error:", err);
+      toast("Ошибка отображения: " + (err && err.message ? err.message : err));
     }
   </script>
 </body>
