@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -150,14 +150,26 @@
     .panel { display: none; }
     .panel.active { display: block; }
     .card {
-      position: relative; overflow: hidden;
-      background: linear-gradient(165deg, #FFFFFF 0%, #FFF8FA 68%, #FFF2F6 100%);
+      position: relative; overflow: hidden; background: linear-gradient(165deg, #FFFFFF 0%, #FFF8FA 68%, #FFF2F6 100%);
       border: 2px solid rgba(226, 182, 122, 0.72); outline: 2.5px dashed rgba(255, 165, 196, 0.72);
       outline-offset: -7px; border-radius: 28px; padding: 18px 16px; margin-bottom: 14px;
       box-shadow: 0 12px 28px rgba(212, 132, 160, 0.16), inset 0 0 0 1.5px rgba(255,255,255,0.95);
-      contain: layout style;
     }
-    .card-title { margin: 0 0 4px; text-align: center; font-family: "Great Vibes", "Parisienne", cursive; font-size: clamp(1.65rem, 6vw, 2.2rem); font-weight: 400; color: #D94E82; letter-spacing: 0.02em; }
+    body[data-theme="gothic"] .card {
+      background: linear-gradient(165deg, #2D182F 0%, #201122 100%);
+    }
+    .card::before, .card::after {
+      content: "✿ 🎀 ✿"; position: absolute; font-size: 0.62rem; letter-spacing: 2px;
+      color: rgba(214, 158, 92, 0.72); pointer-events: none;
+    }
+    .card::before { top: 6px; left: 14px; }
+    .card::after { bottom: 6px; right: 14px; content: "☕ ♡ ✿"; }
+    .card-title {
+      margin: 0 0 4px; text-align: center;
+      font-family: "Great Vibes", "Parisienne", cursive; font-size: clamp(1.65rem, 6vw, 2.2rem);
+      font-weight: 400; color: #D94E82; letter-spacing: 0.02em;
+    }
+    body[data-theme="gothic"] .card-title { color: #F7C568; }
     .fate-card {
       position: relative; overflow: hidden; background: var(--thread-grad);
       border: 2px solid rgba(226, 182, 122, 0.72); outline: 2.5px dashed rgba(255, 165, 196, 0.72);
@@ -196,18 +208,15 @@
     .cal-cell.filled { background: var(--cal-filled); font-weight: 900; }
     .cal-cell .cal-day { font-size: 0.78rem; font-weight: 900; line-height: 1.05; }
     .cal-cell .cal-kcal { font-size: 0.66rem; font-weight: 900; color: var(--accent-strong); line-height: 1.05; }
+    .cal-cell .cal-loss { font-size: 0.68rem; font-weight: 900; color: var(--accent-strong); line-height: 1.08; white-space: nowrap; }
     .cal-cell.has-loss { border-color: var(--accent-strong); box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.25); }
+
     .weekly-big { text-align: center; font-size: 1.9rem; font-weight: 900; color: var(--accent-strong); margin: 4px 0; }
     .measure-rows { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
     .measure-row { display: flex; align-items: center; justify-content: space-between; background: var(--bar-bg); border-radius: 14px; padding: 9px 12px; font-size: 0.9rem; font-weight: 800; }
     .speech-bubble { position: relative; display: inline-block; background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 22px; padding: 10px 16px; margin: 0 auto 10px; font-weight: 900; font-size: 0.94rem; box-shadow: var(--glow); }
     .kitty-stage { position: relative; display: inline-block; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .kitty-stage.hop { transform: translateY(-14px) scale(1.05); }
-    .kitty-stage.loc-room { background: linear-gradient(180deg, #fff0f6 0%, #ffe0ec 100%); border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
-    .kitty-stage.loc-harajuku { background: linear-gradient(135deg, #ffd6e7 0%, #e0c3fc 50%, #c2e9fb 100%); border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
-    .kitty-stage.loc-asakusa { background: linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%); border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
-    .kitty-stage.loc-tokyo { background: linear-gradient(180deg, #3a1c54 0%, #8e44ad 55%, #ff758c 100%); color: #fff; border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
-    .kitty-location-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.82); color: #5c2a42; margin-bottom: 8px; }
     .hearts-burst { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 1.25rem; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.55s ease; }
     .hearts-burst.pop { opacity: 1; transform: translate(-50%, -22px); }
     .wardrobe-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 7px; margin-top: 10px; }
@@ -217,11 +226,12 @@
     .next-reward-banner { margin-top: 10px; padding: 10px 14px; border-radius: 18px; background: var(--thread-grad); color: #3D1A2B; font-weight: 900; font-size: 0.88rem; box-shadow: var(--glow); }
     body[data-theme="gothic"] .next-reward-banner { color: #1A141A; }
     .mirror-card { background: linear-gradient(155deg, rgba(255, 224, 236, 0.92), rgba(255, 245, 250, 0.94)); }
+    body[data-theme="gothic"] .mirror-card { background: linear-gradient(155deg, rgba(64, 28, 62, 0.92), rgba(34, 20, 38, 0.94)); }
     .mirror-glass { background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 22px; padding: 16px 14px; text-align: center; margin-bottom: 10px; transition: opacity 0.25s ease, transform 0.25s ease; }
     .mirror-glass.sparkle { opacity: 0.45; transform: scale(0.98); }
     .mirror-jp { font-family: "M PLUS Rounded 1c", sans-serif; font-size: clamp(1.35rem, 5.2vw, 1.9rem); font-weight: 900; color: var(--accent-strong); }
     .hearts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 8px; }
-    .heart-pill { position: relative; border: 1.5px solid var(--card-border); background: var(--input-bg); color: var(--text); border-radius: 999px; padding: 8px 10px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.2s ease; }
+    .heart-pill { border: 1.5px solid var(--card-border); background: var(--input-bg); color: var(--text); border-radius: 999px; padding: 8px 10px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
     .heart-pill.done { background: var(--tab-active-bg); color: var(--tab-active-text); border-color: transparent; }
     .kanji-zero { font-family: "M PLUS Rounded 1c", "Nunito", sans-serif; font-size: clamp(3.2rem, 15vw, 4.8rem); font-weight: 900; text-align: center; color: var(--accent-strong); line-height: 1.05; }
     .word-box {
@@ -233,31 +243,153 @@
     .word-box.tap-squash { transform: scale(0.93, 1.04); }
     .word-box.tap-bounce { transform: scale(1.04, 0.96); }
     .word-box.flash-next { box-shadow: 0 0 28px rgba(255, 209, 102, 0.9), 0 0 16px rgba(255, 77, 109, 0.7); }
-    .mochi-tap-icon { display: inline-block; font-size: 2.2rem; line-height: 1; margin-bottom: 4px; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .word-jp { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 2rem; font-weight: 900; color: var(--accent-strong); }
-    .tap-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
-    .quote-card {
-      position: relative; overflow: hidden;
-      background: linear-gradient(165deg, #FFFFFF 0%, #FFF8FA 68%, #FFF2F6 100%);
-      border: 2px solid rgba(226, 182, 122, 0.72); border-radius: 28px;
-      padding: 22px 18px; margin: 16px auto; box-shadow: 0 10px 25px rgba(255, 111, 165, 0.15);
-      text-align: center; font-family: 'Comfortaa', 'Nunito', sans-serif; contain: layout style;
+    .mochi-tap-icon { display: inline-block; font-size: 2.2rem; line-height: 1; margin-bottom: 4px; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .word-box.tap-squash .mochi-tap-icon { transform: scale(0.84) rotate(-6deg); }
+    .tap-float {
+      position: fixed; pointer-events: none; z-index: 180; font-weight: 900; font-size: 0.98rem;
+      color: #FF2E93; text-shadow: 0 2px 8px rgba(255,255,255,0.9);
+      animation: tapFloatUp 0.78s ease-out forwards;
     }
+    @keyframes tapFloatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(1.18); }
+    }
+    .tap-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+
+    /* Yamanote staggered station labels */
+    .metro-wrap { position: relative; padding: 38px 2px 34px; margin: 4px 0 10px; }
+    .metro-track { position: relative; height: 8px; border-radius: 999px; background: var(--bar-bg); margin: 0 14px; }
+    .metro-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FF85A2, #FF2E93); transition: width 0.35s ease; }
+    .metro-train { position: absolute; top: -27px; left: 0%; transform: translateX(-50%); font-size: 1.35rem; transition: left 0.35s ease; pointer-events: none; }
+    .metro-stations {
+      position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      align-items: center; margin-top: -17px;
+    }
+    .metro-station { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .metro-dot {
+      width: 26px; height: 26px; border-radius: 999px; background: var(--input-bg);
+      border: 2.5px solid var(--card-border); display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; z-index: 2;
+    }
+    .metro-station.reached .metro-dot {
+      background: linear-gradient(135deg, #FF7597, #FF2E93); border-color: #FF2E93; color: #fff; box-shadow: var(--glow);
+    }
+    .metro-label { position: absolute; font-size: 9px; font-weight: 800; line-height: 1.1; white-space: nowrap; pointer-events: none; }
+    .metro-station.top .metro-label { bottom: 30px; }
+    .metro-station.bottom .metro-label { top: 30px; }
+    .metro-amt { display: block; font-size: 8px; color: var(--muted); }
+
+    /* Shinkansen Boarding Pass */
+    .ticket-card {
+      position: relative; border-radius: 24px; padding: 18px 18px 16px; margin-bottom: 14px;
+      border: 2px solid #FF85A2; background: linear-gradient(145deg, rgba(255, 232, 242, 0.78), rgba(255, 248, 252, 0.86));
+      opacity: 0.82; overflow: hidden; transition: all 0.35s ease; box-shadow: var(--glow);
+    }
+    .ticket-card::before, .ticket-card::after {
+      content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; border-radius: 999px; background: var(--card-bg); border: 2px dashed #FF7597;
+    }
+    .ticket-card::before { left: -12px; }
+    .ticket-card::after { right: -12px; }
+    .ticket-card.tier-mid {
+      opacity: 1; background: linear-gradient(145deg, #FF7597, #FF4D6D); color: #FFFFFF;
+      border-color: #FFD166; box-shadow: 0 0 24px rgba(255, 77, 109, 0.45);
+    }
+    .ticket-card.tier-gold {
+      opacity: 1; background: linear-gradient(135deg, #FF85A2 0%, #FFD166 50%, #FF4D6D 100%);
+      background-size: 200% 200%; animation: ticketGoldShift 4s ease infinite;
+      color: #2B1020; border-color: #FFD166; box-shadow: 0 0 32px rgba(255, 209, 102, 0.75);
+    }
+    @keyframes ticketGoldShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .ticket-sparkles { position: absolute; inset: 0; pointer-events: none; display: none; }
+    .ticket-card.tier-gold .ticket-sparkles { display: block; }
+    .ticket-sp { position: absolute; font-size: 1rem; animation: spFloat 1.8s ease-in-out infinite; }
+    @keyframes spFloat {
+      0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.7; }
+      50% { transform: translateY(-7px) scale(1.2); opacity: 1; }
+    }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 2px dashed rgba(255, 77, 109, 0.45); padding-bottom: 8px; }
+    .ticket-route { font-size: clamp(1rem, 4.2vw, 1.35rem); font-weight: 900; letter-spacing: 0.04em; margin: 10px 0 4px; text-align: center; }
+    .ticket-sub { text-align: center; font-size: 0.78rem; opacity: 0.85; }
+    .ticket-passenger {
+      display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55); color: #3D1A2B; font-weight: 900; cursor: pointer; border: none;
+    }
+    .ticket-barcode { text-align: center; letter-spacing: 0.25em; font-size: 0.92rem; margin: 10px 0 6px; opacity: 0.85; }
+    .ticket-status-box { text-align: center; font-size: 1.04rem; font-weight: 900; margin-top: 4px; }
+    .ticket-stamp {
+      position: absolute; right: 14px; bottom: 14px; width: 92px; height: 92px; border-radius: 999px;
+      border: 3px double #B45309; background: rgba(255, 243, 196, 0.92); color: #92400E;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; font-size: 0.62rem; font-weight: 900; transform: rotate(-14deg);
+      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.35); pointer-events: none;
+    }
+    .ticket-card.tier-gold .ticket-stamp { display: flex; }
+
+    .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 600px) { .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .mood-card { position: relative; min-height: 144px; border-radius: 22px; border: 2px solid var(--card-border); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--glow); }
+    .mood-sticker-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem; padding-bottom: 22px; }
+    .mood-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .mood-cap { position: relative; z-index: 2; background: rgba(34, 15, 27, 0.74); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 7px; text-align: center; }
+    .mood-clear { position: absolute; top: 8px; right: 8px; z-index: 3; width: 26px; height: 26px; border-radius: 999px; border: none; background: rgba(24, 10, 20, 0.78); color: #fff; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .souvenirs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .souvenir-card { border: 1.5px solid var(--card-border); background: var(--input-bg); border-radius: 16px; padding: 10px; font-size: 0.82rem; text-align: left; cursor: pointer; color: var(--text); }
+    .souvenir-card.locked { opacity: 0.5; }
+    .souvenir-card.unlocked { border-color: var(--accent-strong); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(24, 10, 20, 0.58); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 150; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 440px; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 26px; padding: 18px; }
+    .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px); background: #2C1324; color: #FFF5FA; padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 800; opacity: 0; pointer-events: none; z-index: 200; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .muted { font-size: 0.84rem; color: var(--muted); }
+
+    .quote-card {
+      position: relative; overflow: hidden; background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #ffc2d9; border-radius: 28px; padding: 22px 18px; margin: 16px auto;
+      box-shadow: 0 10px 25px rgba(255, 111, 165, 0.15); text-align: center;
+      font-family: 'Comfortaa', 'Nunito', sans-serif;
+    }
+    body[data-theme="gothic"] .quote-card { background: rgba(34, 22, 36, 0.92); border-color: rgba(255, 105, 180, 0.72); }
     .quote-header { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; position: relative; z-index: 2; }
     .quote-title { font-size: 18px; font-weight: 800; color: #5c2a42; }
-    .chibi-krishna { width: 48px; height: 48px; animation: gentleFloat 3s ease-in-out infinite; flex-shrink: 0; }
+    body[data-theme="gothic"] .quote-title { color: #FFE4F2; }
+    .chibi-krishna { width: 48px; height: 48px; animation: gentleFloat 3s ease-in-out infinite; filter: drop-shadow(0 3px 5px rgba(216, 58, 120, 0.2)); flex-shrink: 0; }
     @keyframes gentleFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
-    .quote-inner { position: relative; z-index: 2; background: rgba(255, 249, 252, 0.85); border: 2px dashed #ffb3d1; border-radius: 20px; padding: 16px 14px; margin-bottom: 16px; transition: transform 0.25s ease; }
+    .quote-inner { position: relative; z-index: 2; background: rgba(255, 249, 252, 0.85); border: 2px dashed #ffb3d1; border-radius: 20px; padding: 16px 14px; margin-bottom: 16px; transition: transform 0.25s ease, opacity 0.25s ease; }
+    body[data-theme="gothic"] .quote-inner { background: rgba(45, 28, 48, 0.88); border-color: rgba(255, 182, 222, 0.55); }
     .quote-inner.reveal-pop { transform: scale(1.02); }
     .quote-text { font-size: 14px; line-height: 1.5; color: #4a2536; font-weight: 700; margin-bottom: 10px; }
+    body[data-theme="gothic"] .quote-text { color: #FFE4F2; }
     .quote-author { font-size: 13px; font-weight: 800; color: #ff5292; }
     .quote-ref { font-size: 11px; color: #9e637e; margin-top: 2px; }
+    body[data-theme="gothic"] .quote-ref { color: #E0B2CC; }
+    .sakura-petal { position: absolute; top: -15px; background: linear-gradient(135deg, #ffc2d9, #ff85b3); border-radius: 15px 0 15px 0; opacity: 0.7; pointer-events: none; z-index: 1; animation: fallSakura linear infinite; }
+    @keyframes fallSakura {
+      0% { transform: translateY(-10px) rotate(0deg) translateX(0); opacity: 0; }
+      20% { opacity: 0.8; } 80% { opacity: 0.8; }
+      100% { transform: translateY(320px) rotate(360deg) translateX(25px); opacity: 0; }
+    }
+    .p1 { left: 10%; width: 12px; height: 12px; animation-duration: 5s; animation-delay: 0s; }
+    .p2 { left: 30%; width: 9px; height: 9px; animation-duration: 6.5s; animation-delay: 1.5s; }
+    .p3 { left: 55%; width: 14px; height: 14px; animation-duration: 5.5s; animation-delay: 0.7s; }
+    .p4 { left: 75%; width: 10px; height: 10px; animation-duration: 7s; animation-delay: 2.2s; }
+    .p5 { left: 90%; width: 11px; height: 11px; animation-duration: 4.8s; animation-delay: 1s; }
     .quote-btn { position: relative; z-index: 2; width: 100%; padding: 13px; border: none; border-radius: 50px; background: linear-gradient(180deg, #ff7eb3 0%, #ff5292 100%); color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 4px 0 #d6336c; cursor: pointer; }
+    .quote-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #d6336c; }
+
+    .fasting-card { position: relative; overflow: hidden; }
     .fasting-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .fasting-hours-pill { background: var(--bar-bg); border: 1.5px solid var(--card-border); border-radius: 999px; padding: 6px 12px; font-weight: 900; font-size: 0.9rem; color: var(--accent-strong); }
     .gacha-machine { margin: 12px auto 6px; max-width: 310px; background: linear-gradient(180deg, #FFF5F9 0%, #FFE0EC 100%); border: 3px solid #FF7597; border-radius: 34px 34px 26px 26px; padding: 14px 14px 18px; box-shadow: var(--glow); text-align: center; position: relative; }
-    .gacha-dome { position: relative; width: 176px; height: 150px; margin: 0 auto 10px; border-radius: 90px 90px 36px 36px; background: radial-gradient(circle at 30% 24%, rgba(255,255,255,0.92), rgba(255,220,238,0.42) 62%, rgba(255,133,162,0.28) 100%); border: 3px solid rgba(255,255,255,0.9); overflow: hidden; }
-    .gacha-cap { position: absolute; width: 34px; height: 34px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 900; }
+    body[data-theme="gothic"] .gacha-machine { background: linear-gradient(180deg, #3A1F3D 0%, #241328 100%); border-color: #FF69B4; }
+    .gacha-dome { position: relative; width: 176px; height: 150px; margin: 0 auto 10px; border-radius: 90px 90px 36px 36px; background: radial-gradient(circle at 30% 24%, rgba(255,255,255,0.92), rgba(255,220,238,0.42) 62%, rgba(255,133,162,0.28) 100%); border: 3px solid rgba(255,255,255,0.9); box-shadow: inset 0 8px 18px rgba(255,255,255,0.75); overflow: hidden; }
+    .gacha-cap { position: absolute; width: 34px; height: 34px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 900; box-shadow: 0 3px 8px rgba(0,0,0,0.12); transition: transform 0.35s ease; }
     .gacha-machine.spinning .gacha-cap { animation: gachaBounce 0.32s infinite alternate ease-in-out; }
     @keyframes gachaBounce { 0% { transform: translateY(0) rotate(-14deg); } 100% { transform: translateY(-28px) rotate(18deg); } }
     .gacha-base { background: linear-gradient(135deg, #FF85A2, #FF4D6D); border-radius: 20px; padding: 12px; color: #fff; border: 2px solid rgba(255,255,255,0.75); }
@@ -265,172 +397,69 @@
     .gacha-machine.spinning .gacha-knob { transform: rotate(360deg); }
     .gacha-slot { background: rgba(34, 15, 27, 0.72); border-radius: 14px; padding: 8px 10px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 0.88rem; font-weight: 900; color: #FFE4F2; }
     .gacha-capsule-reveal { margin-top: 10px; padding: 12px; border-radius: 20px; background: var(--input-bg); border: 2px dashed var(--accent-strong); text-align: center; }
-    .gacha-capsule-reveal.reveal-pop { animation: gachaRevealPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    @keyframes gachaRevealPop { 0% { transform: scale(0.84); box-shadow: 0 0 0 rgba(255, 209, 102, 0); } 55% { transform: scale(1.05); box-shadow: 0 0 28px rgba(255, 209, 102, 0.85); } 100% { transform: scale(1); } }
     .gacha-locked { opacity: 0.78; filter: grayscale(0.25); }
-    .metro-wrap { position: relative; padding: 38px 2px 34px; margin: 4px 0 10px; }
-    .metro-track { position: relative; height: 8px; border-radius: 999px; background: var(--bar-bg); margin: 0 14px; }
-    .metro-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FF85A2, #FF2E93); transition: width 0.35s ease; }
-    .metro-train { position: absolute; top: -27px; left: 0%; transform: translateX(-50%); font-size: 1.35rem; transition: left 0.35s ease; pointer-events: none; }
-    .metro-stations { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; margin-top: -17px; }
-    .metro-station { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .metro-dot { width: 26px; height: 26px; border-radius: 999px; background: var(--input-bg); border: 2.5px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; z-index: 2; }
-    .metro-station.reached .metro-dot { background: linear-gradient(135deg, #FF7597, #FF2E93); border-color: #FF2E93; color: #fff; box-shadow: var(--glow); }
-    .metro-label { position: absolute; font-size: 9px; font-weight: 800; line-height: 1.1; white-space: nowrap; pointer-events: none; }
-    .metro-station.top .metro-label { bottom: 30px; }
-    .metro-station.bottom .metro-label { top: 30px; }
-    .metro-amt { display: block; font-size: 8px; color: var(--muted); }
-    .ticket-card { position: relative; border-radius: 24px; padding: 18px 18px 16px; margin-bottom: 14px; border: 2px solid #FF85A2; background: linear-gradient(145deg, rgba(255, 232, 242, 0.78), rgba(255, 248, 252, 0.86)); opacity: 0.82; overflow: hidden; transition: all 0.35s ease; box-shadow: var(--glow); }
-    .ticket-card.tier-mid { opacity: 1; background: linear-gradient(145deg, #FF7597, #FF4D6D); color: #FFFFFF; border-color: #FFD166; }
-    .ticket-card.tier-gold { opacity: 1; background: linear-gradient(135deg, #FF85A2 0%, #FFD166 50%, #FF4D6D 100%); color: #2B1020; border-color: #FFD166; }
-    .ticket-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 2px dashed rgba(255, 77, 109, 0.45); padding-bottom: 8px; }
-    .ticket-route { font-size: clamp(1rem, 4.2vw, 1.35rem); font-weight: 900; letter-spacing: 0.04em; margin: 10px 0 4px; text-align: center; }
-    .ticket-sub { text-align: center; font-size: 0.78rem; opacity: 0.85; }
-    .ticket-passenger { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.55); color: #3D1A2B; font-weight: 900; cursor: pointer; border: none; }
-    .ticket-barcode { text-align: center; letter-spacing: 0.25em; font-size: 0.92rem; margin: 10px 0 6px; opacity: 0.85; }
-    .ticket-status-box { text-align: center; font-size: 1.04rem; font-weight: 900; margin-top: 4px; }
-    .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    @media (min-width: 600px) { .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .mood-card { position: relative; min-height: 158px; border-radius: 22px; border: 2px solid var(--card-border); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--glow); }
-    .mood-sticker-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem; padding-bottom: 28px; }
-    .mood-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .mood-cap { position: relative; z-index: 2; background: rgba(34, 15, 27, 0.78); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 7px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .mood-actions { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 3; display: flex; justify-content: space-between; pointer-events: none; }
-    .mood-mini-btn { pointer-events: auto; border: none; border-radius: 999px; background: rgba(24, 10, 20, 0.78); color: #fff; font-weight: 800; font-size: 0.72rem; padding: 4px 8px; cursor: pointer; }
-    .souvenirs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-    .souvenir-card { border: 1.5px solid var(--card-border); background: var(--input-bg); border-radius: 16px; padding: 10px; font-size: 0.82rem; text-align: left; cursor: pointer; color: var(--text); }
-    .souvenir-card.locked { opacity: 0.5; }
-    .souvenir-card.unlocked { border-color: var(--accent-strong); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(24, 10, 20, 0.58); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 150; }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 440px; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 26px; padding: 18px; font-family: "Cormorant Garamond", "Nunito", Georgia, serif; }
-    .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px); background: #2C1324; color: #FFF5FA; padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 800; opacity: 0; pointer-events: none; z-index: 200; transition: opacity 0.25s ease, transform 0.25s ease; }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .muted { font-size: 0.84rem; color: var(--muted); font-family: "Cormorant Garamond", "Nunito", Georgia, serif; }
-    .rainbow-arc-banner { position: relative; width: 100%; height: 62px; margin: 0 0 10px; border-radius: 999px 999px 28px 28px; background: linear-gradient(90deg, rgba(255, 138, 165, 0.42) 0%, rgba(255, 198, 115, 0.42) 20%, rgba(255, 240, 145, 0.45) 40%, rgba(154, 230, 180, 0.42) 60%, rgba(144, 205, 244, 0.44) 80%, rgba(214, 188, 250, 0.45) 100%); border: 2px solid rgba(255, 255, 255, 0.85); display: flex; align-items: center; justify-content: center; gap: 10px; overflow: hidden; }
-    .rainbow-arc-label { position: relative; z-index: 2; font-family: "Great Vibes", cursive; font-size: 1.55rem; color: #5C223A; text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95); }
-    .diary-hero { position: relative; background: linear-gradient(165deg, #FFFFFF 0%, #FFF6F9 68%, #FFF0F5 100%); border: 2px solid rgba(226, 182, 122, 0.72); outline: 3px dashed rgba(255, 165, 196, 0.75); outline-offset: -8px; border-radius: 34px; padding: 20px 16px 16px; margin: 10px 0 12px; text-align: center; box-shadow: 0 12px 30px rgba(214, 138, 164, 0.18); }
-    .diary-script { font-family: "Great Vibes", "Parisienne", cursive; font-size: clamp(2.1rem, 8.2vw, 3.1rem); color: #E25A8A; line-height: 1.05; margin: 0; }
-    .diary-subtitle { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(1.05rem, 3.8vw, 1.32rem); color: var(--muted); margin: 4px 0 12px; }
-    .diary-meta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; }
-    .diary-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(224, 172, 108, 0.65); color: var(--text); font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 0.98rem; }
-    .diary-letter-note { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.04rem; font-style: italic; color: var(--text); background: linear-gradient(90deg, rgba(255,244,248,0.9), rgba(255,249,235,0.9), rgba(255,244,248,0.9)); border: 1.5px dashed rgba(224, 172, 108, 0.72); border-radius: 20px; padding: 8px 14px; }
-    .hero-photo-slot {
-      margin-bottom: 12px;
-      border-radius: 26px;
-      border: 2px dashed rgba(226, 182, 122, 0.85);
-      background: rgba(255, 255, 255, 0.78);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    .hero-photo-preview {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 18px;
-      border: 2px solid #E2B67A;
-      display: none;
-    }
-    .hero-photo-preview.has-photo { display: block; }
-    .hero-photo-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .gp-crown-wrap { text-align: center; margin-bottom: 6px; font-size: 1.85rem; line-height: 1.1; }
-    .gp-streak-medallion { width: 100%; background: linear-gradient(155deg, #FFFFFF 0%, #FFF3F7 55%, #FFF8E6 100%); border: 2.5px solid #E2B67A; outline: 3px dashed rgba(255, 143, 171, 0.75); outline-offset: -7px; border-radius: 32px; padding: 18px 16px; text-align: center; cursor: pointer; box-shadow: 0 12px 28px rgba(226, 152, 178, 0.24); }
-    .gp-streak-title { font-family: "Great Vibes", cursive; font-size: clamp(2.1rem, 7.5vw, 2.9rem); color: #D94E82; line-height: 1.05; }
-    .gp-streak-rank { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.22rem; font-weight: 700; color: #7A4B5E; margin-top: 4px; }
-    .gp-quests-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0; }
-    @media (min-width: 640px) { .gp-quests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .gp-quest-card { position: relative; background: linear-gradient(165deg, #FFFFFF 0%, #FFF7FA 100%); border: 2px solid #E2B67A; border-radius: 26px; padding: 16px 14px; box-shadow: 0 10px 22px rgba(220, 145, 172, 0.16); contain: layout style; }
-    .gp-quest-card.done { background: linear-gradient(165deg, #F4FFF9 0%, #E7FBF0 100%); border-color: #68B892; }
-    .gp-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #FFE5EE; color: #B83A6B; border: 1px solid #E2B67A; }
-    .gp-badge.star5 { background: #FFF4CE; color: #9A6200; border-color: #F4B41A; }
-    .gp-check-btn { position: relative; width: 100%; margin-top: 12px; padding: 10px 14px; border-radius: 999px; border: 2px solid #E2B67A; background: #FFF9FB; color: #5C3244; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.08rem; font-weight: 700; cursor: pointer; transition: transform 0.2s ease, background 0.22s ease; }
-    .gp-check-btn.checked { background: linear-gradient(135deg, #FF85A2 0%, #FB6F92 100%); color: #FFFFFF; border-color: #F4B41A; }
-    .heart-burst-anim { animation: heartPulsePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    @keyframes heartPulsePop {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.14); }
-      70% { transform: scale(0.96); }
-      100% { transform: scale(1); }
-    }
-    .floating-heart-spark {
-      position: fixed;
-      pointer-events: none;
-      z-index: 190;
-      font-size: 1.15rem;
-      animation: heartFlyUp 0.85s ease-out forwards;
-    }
-    @keyframes heartFlyUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.75); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -64px) scale(1.25); }
-    }
-    .gp-cake-art { text-align: center; margin: 8px auto 12px; padding: 12px; border-radius: 24px; background: radial-gradient(circle at 50% 25%, #FFFFFF, #FFF0F6); border: 1.5px dashed #E2B67A; }
-    .gp-candy-btn { width: 100%; padding: 13px 16px; border-radius: 999px; border: 2px solid #E2B67A; outline: 2px solid rgba(255, 133, 171, 0.45); background: linear-gradient(180deg, #FF9AB8 0%, #FB6F92 100%); color: #FFFFFF; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.08rem; font-weight: 700; cursor: pointer; }
-    .gp-candy-btn:disabled { opacity: 0.72; background: linear-gradient(180deg, #F5DCE5 0%, #E7C8D4 100%); color: #6B4A58; cursor: not-allowed; }
-    .gp-bottom-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
-    @media (min-width: 560px) { .gp-bottom-row { grid-template-columns: 1fr 1fr; } }
-    .gp-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
-    .gp-history-item { background: rgba(255, 255, 255, 0.86); border: 1.5px solid #E2B67A; border-radius: 16px; padding: 9px 12px; margin-bottom: 8px; font-size: 0.96rem; }
-    body[data-theme="gothic"],
-    body[data-theme="gothic"] .card,
-    body[data-theme="gothic"] .fate-card,
-    body[data-theme="gothic"] .quote-card,
-    body[data-theme="gothic"] .diary-hero,
-    body[data-theme="gothic"] .hero-photo-slot,
-    body[data-theme="gothic"] .gp-quest-card,
-    body[data-theme="gothic"] .gp-streak-medallion,
-    body[data-theme="gothic"] .gp-cake-art,
-    body[data-theme="gothic"] .gp-history-item,
-    body[data-theme="gothic"] .modal-card { color: #FFF4FA; }
-    body[data-theme="gothic"] .card,
-    body[data-theme="gothic"] .quote-card,
-    body[data-theme="gothic"] .diary-hero,
-    body[data-theme="gothic"] .hero-photo-slot,
-    body[data-theme="gothic"] .gp-quest-card,
-    body[data-theme="gothic"] .gp-streak-medallion,
-    body[data-theme="gothic"] .gp-cake-art,
-    body[data-theme="gothic"] .gp-history-item,
-    body[data-theme="gothic"] .diary-pill,
-    body[data-theme="gothic"] .diary-letter-note,
-    body[data-theme="gothic"] .word-box,
-    body[data-theme="gothic"] .stat-box,
-    body[data-theme="gothic"] .measure-row,
-    body[data-theme="gothic"] .gp-check-btn,
-    body[data-theme="gothic"] .btn:not(.btn-primary):not(.gp-candy-btn) {
-      background: linear-gradient(165deg, #2E1832 0%, #1E1022 100%);
-      color: #FFF4FA;
-      border-color: rgba(247, 197, 104, 0.68);
-    }
-    body[data-theme="gothic"] .rainbow-arc-label { color: #FFF4FA; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); }
-    body[data-theme="gothic"] .muted,
-    body[data-theme="gothic"] .gp-streak-rank,
-    body[data-theme="gothic"] .diary-subtitle,
-    body[data-theme="gothic"] .stat-box span { color: #F2C9E0; }
-    body[data-theme="gothic"] .card-title,
-    body[data-theme="gothic"] .diary-script,
-    body[data-theme="gothic"] .gp-streak-title,
-    body[data-theme="gothic"] .gp-quest-card strong { color: #FFD166; }
-    body[data-theme="gothic"] .gp-check-btn.checked { background: linear-gradient(135deg, #FF69B4, #E09F3E); color: #1B0D1D; }
-    .kawaii-mascot { position: fixed; bottom: 14px; right: 14px; width: 64px; height: 64px; background: #fff; border: 3px solid #ff6fa5; border-radius: 50%; box-shadow: 0 6px 18px rgba(255, 111, 165, 0.35); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9990; animation: mascotBob 2.5s ease-in-out infinite; user-select: none; font-size: 1.8rem; }
+
+    .kawaii-mascot { position: fixed; bottom: 14px; right: 14px; width: 64px; height: 64px; background: #fff; border: 3px solid #ff6fa5; border-radius: 50%; box-shadow: 0 6px 18px rgba(255, 111, 165, 0.35); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9990; animation: mascotBob 2.5s ease-in-out infinite; user-select: none; }
+    .kawaii-mascot:active { transform: scale(0.88); }
     @keyframes mascotBob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
     .mascot-bubble { position: fixed; bottom: 92px; right: 18px; background: #fff9fc; border: 2px solid #ff6fa5; color: #5c2a42; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 18px 18px 4px 18px; box-shadow: 0 6px 15px rgba(216, 58, 120, 0.2); z-index: 9999; opacity: 0; transform: translateY(8px) scale(0.9); pointer-events: none; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 210px; text-align: center; }
     .mascot-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
     .twinkle-star { position: fixed; pointer-events: none; color: #ff85b3; font-size: 14px; z-index: 9990; animation: starTwinkle 2.2s ease-in-out forwards; }
     @keyframes starTwinkle { 0% { opacity: 0; transform: scale(0.3) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1.2) rotate(90deg); } 100% { opacity: 0; transform: scale(0.3) rotate(180deg); } }
-    .sweet-letter-fab { position: fixed; bottom: 14px; left: 14px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #fff5f9 0%, #ffd6e7 100%); border: 2.5px solid #ff6fa5; box-shadow: 0 6px 18px rgba(255, 111, 165, 0.28); font-size: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9990; }
+
+    .kitty-stage.loc-room { background: linear-gradient(180deg, #fff0f6 0%, #ffe0ec 100%); border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
+    .kitty-stage.loc-harajuku { background: linear-gradient(135deg, #ffd6e7 0%, #e0c3fc 50%, #c2e9fb 100%); border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
+    .kitty-stage.loc-asakusa { background: linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%); border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
+    .kitty-stage.loc-tokyo { background: linear-gradient(180deg, #3a1c54 0%, #8e44ad 55%, #ff758c 100%); color: #fff; border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
+    .kitty-location-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.82); color: #5c2a42; margin-bottom: 8px; }
+
+    .diary-hero { position: relative; background: linear-gradient(165deg, #FFFFFF 0%, #FFF6F9 68%, #FFF0F5 100%); border: 2px solid rgba(226, 182, 122, 0.72); outline: 3px dashed rgba(255, 165, 196, 0.75); outline-offset: -8px; border-radius: 34px; padding: 20px 16px 16px; margin: 10px 0 12px; text-align: center; box-shadow: 0 12px 30px rgba(214, 138, 164, 0.18), inset 0 0 0 1px rgba(255,255,255,0.9); }
+    body[data-theme="gothic"] .diary-hero { background: linear-gradient(165deg, #2C172D 0%, #1E1020 100%); }
+    .diary-script { font-family: "Great Vibes", "Parisienne", cursive; font-size: clamp(2.1rem, 8.2vw, 3.1rem); color: #E25A8A; line-height: 1.05; margin: 0; text-shadow: 0 2px 10px rgba(255, 133, 179, 0.22); }
+    .diary-subtitle { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(1.05rem, 3.8vw, 1.32rem); color: var(--muted); margin: 4px 0 12px; letter-spacing: 0.02em; }
+    .diary-meta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; }
+    .diary-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(224, 172, 108, 0.65); color: var(--text); font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 0.98rem; box-shadow: 0 4px 12px rgba(235, 150, 180, 0.14); }
+    body[data-theme="gothic"] .diary-pill { background: rgba(45, 25, 48, 0.9); }
+    .diary-letter-note { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.04rem; font-style: italic; color: var(--text); background: linear-gradient(90deg, rgba(255,244,248,0.9), rgba(255,249,235,0.9), rgba(255,244,248,0.9)); border: 1.5px dashed rgba(224, 172, 108, 0.72); border-radius: 20px; padding: 8px 14px; }
+    body[data-theme="gothic"] .diary-letter-note { background: rgba(52, 28, 56, 0.78); }
+
+    .gp-crown-wrap { text-align: center; margin-bottom: 6px; font-size: 1.85rem; line-height: 1.1; filter: drop-shadow(0 4px 10px rgba(226, 172, 92, 0.35)); }
+    .gp-streak-medallion { width: 100%; background: linear-gradient(155deg, #FFFFFF 0%, #FFF3F7 55%, #FFF8E6 100%); border: 2.5px solid #E2B67A; outline: 3px dashed rgba(255, 143, 171, 0.75); outline-offset: -7px; border-radius: 32px; padding: 18px 16px; text-align: center; cursor: pointer; box-shadow: 0 12px 28px rgba(226, 152, 178, 0.24); transition: transform 0.2s ease; }
+    .gp-streak-medallion:active { transform: scale(0.97); }
+    .gp-streak-title { font-family: "Great Vibes", cursive; font-size: clamp(2.1rem, 7.5vw, 2.9rem); color: #D94E82; line-height: 1.05; }
+    .gp-streak-rank { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.22rem; font-weight: 700; color: #7A4B5E; margin-top: 4px; }
+    .gp-quests-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0; }
+    @media (min-width: 640px) { .gp-quests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .gp-quest-card { position: relative; background: linear-gradient(165deg, #FFFFFF 0%, #FFF7FA 100%); border: 2px solid #E2B67A; border-radius: 26px; padding: 16px 14px; box-shadow: 0 10px 22px rgba(220, 145, 172, 0.16); transition: background 0.28s ease, transform 0.2s ease; }
+    .gp-quest-card.done { background: linear-gradient(165deg, #F4FFF9 0%, #E7FBF0 100%); border-color: #68B892; }
+    .gp-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #FFE5EE; color: #B83A6B; border: 1px solid #E2B67A; }
+    .gp-badge.star5 { background: #FFF4CE; color: #9A6200; border-color: #F4B41A; }
+    .gp-check-btn { width: 100%; margin-top: 12px; padding: 10px 14px; border-radius: 999px; border: 2px solid #E2B67A; background: #FFF9FB; color: #5C3244; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.08rem; font-weight: 700; cursor: pointer; transition: all 0.22s ease; }
+    .gp-check-btn.checked { background: linear-gradient(135deg, #FF85A2 0%, #FB6F92 100%); color: #FFFFFF; border-color: #F4B41A; box-shadow: 0 0 18px rgba(244, 180, 26, 0.45); }
+    .gp-cake-art { text-align: center; margin: 8px auto 12px; padding: 12px; border-radius: 24px; background: radial-gradient(circle at 50% 25%, #FFFFFF, #FFF0F6); border: 1.5px dashed #E2B67A; }
+    .gp-candy-btn { width: 100%; padding: 13px 16px; border-radius: 999px; border: 2px solid #E2B67A; outline: 2px solid rgba(255, 133, 171, 0.45); background: linear-gradient(180deg, #FF9AB8 0%, #FB6F92 100%); color: #FFFFFF; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.08rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(251, 111, 146, 0.28); transition: transform 0.16s ease; }
+    .gp-candy-btn:active { transform: scale(0.97); }
+    .gp-candy-btn:disabled { opacity: 0.72; background: linear-gradient(180deg, #F5DCE5 0%, #E7C8D4 100%); color: #6B4A58; cursor: not-allowed; }
+    .gp-bottom-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+    @media (min-width: 560px) { .gp-bottom-row { grid-template-columns: 1fr 1fr; } }
+    .gp-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+    .gp-history-item { background: rgba(255, 255, 255, 0.86); border: 1.5px solid #E2B67A; border-radius: 16px; padding: 9px 12px; margin-bottom: 8px; font-size: 0.96rem; }
+
+    .sweet-letter-fab { position: fixed; bottom: 14px; left: 14px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #fff5f9 0%, #ffd6e7 100%); border: 2.5px solid #ff6fa5; box-shadow: 0 6px 18px rgba(255, 111, 165, 0.28); font-size: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9990; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .sweet-letter-fab:active { transform: scale(0.88); }
     .letter-backdrop { position: fixed; inset: 0; background: rgba(74, 37, 54, 0.45); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10000; }
     .letter-backdrop.open { display: flex; }
-    .letter-card { background: linear-gradient(180deg, #ffffff 0%, #fff5f9 100%); border: 2px solid #ffb3d1; border-radius: 32px; max-width: 340px; width: 100%; padding: 28px 22px 24px; text-align: center; position: relative; box-shadow: 0 20px 45px rgba(216, 58, 120, 0.22); }
+    .letter-card { background: linear-gradient(180deg, #ffffff 0%, #fff5f9 100%); border: 2px solid #ffb3d1; border-radius: 32px; max-width: 340px; width: 100%; padding: 28px 22px 24px; text-align: center; position: relative; box-shadow: 0 20px 45px rgba(216, 58, 120, 0.22); animation: cardFloatIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes cardFloatIn { from { opacity: 0; transform: translateY(20px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .letter-close { position: absolute; top: 14px; right: 16px; background: transparent; border: none; color: #c97a9b; font-size: 18px; cursor: pointer; }
     .letter-lace { font-size: 13px; color: #ff85b3; letter-spacing: 3px; margin-bottom: 10px; }
-    .sweet-medallion { width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffffff, #ffe0ec); border: 2px dashed #ff85b3; display: flex; align-items: center; justify-content: center; font-size: 46px; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .sweet-medallion { width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffffff, #ffe0ec); border: 2px dashed #ff85b3; display: flex; align-items: center; justify-content: center; font-size: 46px; box-shadow: inset 0 0 15px rgba(255, 133, 179, 0.25), 0 8px 20px rgba(255, 111, 165, 0.15); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .sweet-medallion.flip { transform: rotateY(360deg) scale(1.08); }
     .letter-category { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #d83a78; font-weight: 800; margin-bottom: 6px; }
     .letter-name { font-size: 18px; font-weight: 800; color: #4a2536; line-height: 1.35; margin-bottom: 8px; }
     .letter-desc { font-size: 13px; color: #8c5870; line-height: 1.45; margin-bottom: 20px; padding: 0 6px; }
-    .letter-btn { width: 100%; padding: 14px 20px; border: none; border-radius: 50px; background: linear-gradient(90deg, #ff85b3 0%, #ff5c97 100%); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .letter-btn { width: 100%; padding: 14px 20px; border: none; border-radius: 50px; background: linear-gradient(90deg, #ff85b3 0%, #ff5c97 100%); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 8px 20px rgba(255, 92, 151, 0.3); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .letter-btn:active { transform: scale(0.96); box-shadow: 0 4px 10px rgba(255, 92, 151, 0.25); }
   </style>
 </head>
 <body data-theme="sunny">
@@ -439,53 +468,39 @@
   <canvas id="fx-canvas"></canvas>
 
   <div class="app-shell">
-    <div class="rainbow-arc-banner">
-      <span>🌈</span>
-      <span class="rainbow-arc-label">Rainbow Dream &amp; Princess Diary</span>
-      <span>☁️✨</span>
-    </div>
-
     <header class="topbar">
       <h1 class="brand-title">ฅ^•ﻌ•^ฅ Kawaii Tokyo Tracker</h1>
       <div class="top-controls">
         <select id="themeSelect" class="theme-select" aria-label="Тема">
           <option value="sunny">🎀 Sweet Lolita</option>
-          <option value="matcha">🍵 Sakura Matcha</option>
+          <option value="matcha">🍵 Розово-зелёная (Sakura Matcha)</option>
           <option value="mochi">🍡 Черничный Моти</option>
           <option value="gothic">🖤 Dark Lolita</option>
         </select>
-        <button id="openBgBtn" class="btn shimmer" type="button">🖼️ Свой фон / GIF</button>
+        <button id="openBgBtn" class="btn shimmer">🖼️ Свой фон / GIF</button>
       </div>
     </header>
 
     <div class="divider-line">୨୧ ‧₊˚ ⋅ ☆ ⋅ ˚₊‧ ୨୧</div>
 
     <div class="diary-hero">
-      <div class="hero-photo-slot" id="heroPhotoSlot">
-        <img id="heroPhotoPreview" class="hero-photo-preview" alt="Фото дня из галереи" />
-        <div class="hero-photo-controls">
-          <button id="heroGalleryBtn" class="btn btn-primary" type="button">📷 Фото из галереи</button>
-          <button id="heroUrlBtn" class="btn" type="button">🔗 URL</button>
-          <button id="heroClearBtn" class="btn" type="button" style="display:none;">✕ Удалить</button>
-        </div>
-        <div class="muted" id="heroPhotoHint">Первая карточка страницы: добавь любимое фото или гифку</div>
-      </div>
+      <div style="font-size:1.35rem;margin-bottom:2px;">🎀 ✿ 🎀</div>
       <h2 class="diary-script">Welcome to my little world ♡</h2>
       <div class="diary-subtitle">Маленький мир больших мечтаний</div>
       <div class="diary-meta-row">
         <span class="diary-pill" id="diaryGreeting">🌸 Добрый день, принцесса</span>
         <span class="diary-pill" id="diaryDatePill">📅 —</span>
-        <span class="diary-pill" id="tokyoClockPill">🗼 Токио: --:--</span>
+        <span class="diary-pill" id="tokyoClockPill">🗼 Токио: --:-- JST</span>
       </div>
       <div class="diary-letter-note">✦ Ежедневное послание: пусть каждый маленький шаг приближает тебя к Токио и сиянию ✦</div>
     </div>
 
     <nav class="tabs">
-      <button class="tab-btn shimmer active" data-tab="weight" type="button">🍓 Похудение</button>
-      <button class="tab-btn shimmer" data-tab="cat" type="button">🎀 Кошечка</button>
-      <button class="tab-btn shimmer" data-tab="genki" type="button">🌸 Genki</button>
-      <button class="tab-btn shimmer" data-tab="japan" type="button">✨ Япония</button>
-      <button class="tab-btn shimmer" data-tab="princess" type="button" style="grid-column: 1 / -1;">👑 Гача-принцесса</button>
+      <button class="tab-btn shimmer active" data-tab="weight">🍓 Похудение</button>
+      <button class="tab-btn shimmer" data-tab="cat">🎀 Кошечка</button>
+      <button class="tab-btn shimmer" data-tab="genki">🌸 Genki</button>
+      <button class="tab-btn shimmer" data-tab="japan">✨ Япония</button>
+      <button class="tab-btn shimmer" data-tab="princess" style="grid-column: 1 / -1;">👑 Гача-принцесса</button>
     </nav>
 
     <section id="tab-weight" class="panel active">
@@ -504,24 +519,28 @@
             <div class="stat-box"><strong id="fastingCount">0</strong><span>ДНЕЙ ГОЛОДАНИЯ</span></div>
           </div>
           <input id="stepSlider" type="range" min="250" max="1500" step="50" value="600" />
-          <button id="antiSlipBtn" class="btn btn-primary shimmer" type="button" style="width:100%; margin-top:8px;">🛡️ Я удержалась от срыва (+50 XP)</button>
+          <button id="antiSlipBtn" class="btn btn-primary shimmer" style="width:100%; margin-top:8px;">
+            🛡️ Я удержалась от срыва (+50 XP)
+          </button>
           <div id="antiSlipNote" class="muted" style="text-align:center; margin-top:8px;">Побед: 0</div>
         </div>
       </div>
 
       <div class="card">
         <h2 class="card-title">Календарь</h2>
+        <div class="divider-line">｡ﾟ•┈୨♡୧┈•ﾟ｡</div>
         <div class="cal-head">
-          <button id="prevM" class="btn" type="button">◀</button>
+          <button id="prevM" class="btn">◀</button>
           <strong id="calTitle"></strong>
-          <button id="nextM" class="btn" type="button">▶</button>
+          <button id="nextM" class="btn">▶</button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div id="calMonthSummary" class="muted" style="text-align:center;margin-top:8px;font-weight:800;"></div>
       </div>
 
       <div class="card fasting-card" id="fastingGachaCard">
-        <h2 class="card-title">🫧 Голодание &amp; Hello Kitty Gachapon 🔮</h2>
+        <h2 class="card-title">🫧 Голодание & Hello Kitty Gachapon 🔮</h2>
+        <div class="divider-line">୨୧ ‧₊˚ ⋅ 🎀 ⋅ ˚₊‧ ୨୧</div>
         <div class="fasting-top">
           <div>
             <strong id="fastingDaysBig" style="font-size:1.35rem;color:var(--accent-strong);">0 дн.</strong>
@@ -531,10 +550,11 @@
         </div>
         <div class="progress-track"><div id="fastingGoalBar" class="progress-fill"></div></div>
         <div class="row-grid" style="align-items:center;">
-          <button id="addFastingDayBtn" class="btn btn-primary shimmer" type="button">+1 день голодания</button>
-          <button id="removeFastingDayBtn" class="btn" type="button">−1 день</button>
+          <button id="addFastingDayBtn" class="btn btn-primary shimmer">+1 день голодания</button>
+          <button id="removeFastingDayBtn" class="btn">−1 день</button>
           <input id="fastingGoalInput" type="number" min="1" max="60" value="20" aria-label="Цель дней голодания" />
         </div>
+
         <div id="gachaMachine" class="gacha-machine gacha-locked">
           <div style="font-size:0.78rem;font-weight:900;color:#FF4D6D;margin-bottom:6px;">🎀 HELLO KITTY GACHA • РБ EDITION 🎀</div>
           <div class="gacha-dome" id="gachaDome">
@@ -551,6 +571,7 @@
             <div id="gachaStatusSlot" class="gacha-slot">🔒 Откроется на 20 дне голодания</div>
           </div>
         </div>
+
         <div id="gachaRevealBox" class="gacha-capsule-reveal">
           <div class="muted" style="font-size:0.78rem;">КАПСУЛА С БАНТИКОМ</div>
           <div id="gachaPrizeTitle" style="font-weight:900;font-size:1rem;margin-top:4px;">Отсиди 20 дней голодания, чтобы открыть 1 из 20 вкусняшек из РБ 🍓</div>
@@ -597,7 +618,8 @@
               <path d="M78 58 L126 10 L160 54 Z" fill="#C084FC" stroke="#FF4D6D" stroke-width="3.5" />
               <circle cx="126" cy="10" r="8" fill="#FFD166" />
             </g>
-            <path d="M49 110 C49 66 71 60 83 44 C91 34 103 42 106 54 Q120 51 134 54 C137 42 149 34 157 44 C169 60 191 66 191 110 C191 148 159 166 120 166 C81 166 49 148 49 110 Z" fill="#FFF5F9" stroke="#FF4D6D" stroke-width="4.5" />
+            <path d="M49 110 C49 66 71 60 83 44 C91 34 103 42 106 54 Q120 51 134 54 C137 42 149 34 157 44 C169 60 191 66 191 110 C191 148 159 166 120 166 C81 166 49 148 49 110 Z"
+                  fill="#FFF5F9" stroke="#FF4D6D" stroke-width="4.5" />
             <ellipse cx="75" cy="123" rx="10" ry="6" fill="#FF85A2" opacity="0.65" />
             <ellipse cx="165" cy="123" rx="10" ry="6" fill="#FF85A2" opacity="0.65" />
             <ellipse cx="91" cy="111" rx="6.5" ry="9" fill="#3B1D2A" /><ellipse cx="149" cy="111" rx="6.5" ry="9" fill="#3B1D2A" />
@@ -620,9 +642,9 @@
         <div class="wardrobe-row" id="wardrobeRow"></div>
         <div id="nextRewardBanner" class="next-reward-banner"></div>
         <div class="row-grid">
-          <button id="petBtn" class="btn btn-primary shimmer" type="button">♡ Погладить</button>
-          <button id="mochiBtn" class="btn shimmer" type="button">🍡 Моти</button>
-          <button id="toggleDayNightBtn" class="btn" type="button">🌙 День/Ночь</button>
+          <button id="petBtn" class="btn btn-primary shimmer">♡ Погладить</button>
+          <button id="mochiBtn" class="btn shimmer">🍡 Моти</button>
+          <button id="toggleDayNightBtn" class="btn">🌙 День/Ночь</button>
         </div>
       </div>
 
@@ -633,30 +655,51 @@
           <div id="mirrorReading" class="muted" style="margin-top:4px;">わたしはかわいい • Watashi wa kawaii</div>
           <div id="mirrorRu" style="font-weight:900; margin-top:6px;">Я очаровательна и мила</div>
         </div>
-        <button id="mirrorBtn" class="btn btn-primary shimmer" type="button" style="width:100%;">Посмотреть в волшебное зеркальце ✨ (+10 XP)</button>
+        <button id="mirrorBtn" class="btn btn-primary shimmer" style="width:100%;">Посмотреть в волшебное зеркальце ✨ (+10 XP)</button>
       </div>
 
       <div class="quote-card">
+        <div class="sakura-petal p1"></div>
+        <div class="sakura-petal p2"></div>
+        <div class="sakura-petal p3"></div>
+        <div class="sakura-petal p4"></div>
+        <div class="sakura-petal p5"></div>
+
         <div class="quote-header">
           <svg class="chibi-krishna" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="52" cy="16" rx="10" ry="14" fill="#2ecc71" transform="rotate(-15 52 16)"/>
+            <circle cx="52" cy="15" r="5" fill="#3498db"/>
+            <circle cx="52" cy="15" r="2.5" fill="#1a252f"/>
+            <circle cx="30" cy="42" r="12" fill="#2c2c54"/>
+            <circle cx="70" cy="42" r="12" fill="#2c2c54"/>
+            <circle cx="50" cy="34" r="22" fill="#2c2c54"/>
             <circle cx="50" cy="52" r="20" fill="#a2d9ff"/>
-            <circle cx="42" cy="50" r="3" fill="#2c2c54"/><circle cx="58" cy="50" r="3" fill="#2c2c54"/>
+            <ellipse cx="38" cy="56" rx="4" ry="2.5" fill="#ff7eb3" opacity="0.7"/>
+            <ellipse cx="62" cy="56" rx="4" ry="2.5" fill="#ff7eb3" opacity="0.7"/>
+            <circle cx="42" cy="50" r="3" fill="#2c2c54"/>
+            <circle cx="41" cy="49" r="1" fill="#fff"/>
+            <circle cx="58" cy="50" r="3" fill="#2c2c54"/>
+            <circle cx="57" cy="49" r="1" fill="#fff"/>
+            <path d="M48 39 L50 45 L52 39" stroke="#fff" stroke-width="2" fill="none"/>
             <path d="M46 58 Q50 62 54 58" stroke="#2c2c54" stroke-width="2" fill="none" stroke-linecap="round"/>
             <path d="M35 72 Q50 68 65 72 L70 92 L30 92 Z" fill="#ffd32a"/>
+            <rect x="25" y="64" width="52" height="4" rx="2" fill="#e1b12c" transform="rotate(-8 50 65)"/>
           </svg>
           <div class="quote-title">୨୧ Цитата дня ୨୧</div>
         </div>
+
         <div id="dailyQuoteBox" class="quote-inner">
           <div id="dailyQuoteText" class="quote-text">Нажми на кнопку ниже, чтобы открыть цитату на сегодня 🌸</div>
           <div id="dailyQuoteAuthor" class="quote-author"></div>
           <div id="dailyQuoteSource" class="quote-ref"></div>
         </div>
-        <button id="dailyQuoteBtn" class="quote-btn" type="button">♡ Открыть цитату дня ♡</button>
+
+        <button id="dailyQuoteBtn" class="quote-btn">♡ Открыть цитату дня ♡</button>
       </div>
 
       <div class="card">
         <h2 class="card-title">Коллекция (10 наград)</h2>
+        <div class="divider-line">୨୧ ‧₊˚ ⋅ ☆ ⋅ ˚₊‧ ୨୧</div>
         <div id="souvenirsGrid" class="souvenirs-grid"></div>
       </div>
     </section>
@@ -666,9 +709,9 @@
         <div class="muted">Кандзи</div>
         <div id="kanjiVal" class="kanji-zero">0</div>
         <div class="row-grid" style="max-width:340px; margin:8px auto 0;">
-          <button class="btn btn-primary shimmer" type="button" onclick="addKanji(1)">+1</button>
-          <button class="btn" type="button" onclick="addKanji(5)">+5</button>
-          <button class="btn" type="button" onclick="addKanji(10)">+10</button>
+          <button class="btn btn-primary shimmer" onclick="addKanji(1)">+1</button>
+          <button class="btn" onclick="addKanji(5)">+5</button>
+          <button class="btn" onclick="addKanji(10)">+10</button>
         </div>
         <div id="jlptLabel" class="muted" style="margin-top:10px;">JLPT N5: 0% • N4: 0%</div>
         <div class="progress-track"><div id="jlptBar" class="progress-fill"></div></div>
@@ -687,14 +730,17 @@
           </div>
         </div>
         <div style="margin-top:10px;">
-          <div class="tap-meta" style="margin-bottom:4px;"><span id="ozonBonusLabel">Антистресс-бонус: 0 / 100 тапов 🎁</span></div>
+          <div class="tap-meta" style="margin-bottom:4px;">
+            <span id="ozonBonusLabel">Антистресс-бонус: 0 / 100 тапов 🎁</span>
+          </div>
           <div class="progress-track"><div id="ozonBonusBar" class="progress-fill"></div></div>
         </div>
-        <button id="nextWordBtn" class="btn btn-primary shimmer" type="button" style="width:100%; margin-top:10px;">Следующее ✨</button>
+        <button id="nextWordBtn" class="btn btn-primary shimmer" style="width:100%; margin-top:10px;">Следующее ✨</button>
       </div>
 
       <div class="card">
         <h2 class="card-title">Genki (24 урока)</h2>
+        <div class="divider-line">｡ﾟ•┈୨♡୧┈•ﾟ｡</div>
         <div id="heartsGrid" class="hearts-grid"></div>
       </div>
     </section>
@@ -704,41 +750,63 @@
         <h2 class="card-title">Копилка (100 000 ₽) • Яманотэ 🚄🇯🇵</h2>
         <div id="japanText" class="muted" style="text-align:center;">0 / 100 000 ₽ (0%)</div>
         <div class="metro-wrap">
-          <div class="metro-track"><div id="metroFill" class="metro-fill"></div><div id="metroTrain" class="metro-train">🚄</div></div>
+          <div class="metro-track">
+            <div id="metroFill" class="metro-fill"></div>
+            <div id="metroTrain" class="metro-train">🚄</div>
+          </div>
           <div id="metroStations" class="metro-stations"></div>
         </div>
         <div class="row-grid">
           <input id="japanInput" type="number" placeholder="Сумма, ₽" min="0" />
-          <button id="japanAddBtn" class="btn btn-primary shimmer" type="button">Добавить</button>
+          <button id="japanAddBtn" class="btn btn-primary shimmer">Добавить</button>
         </div>
       </div>
 
       <div class="card">
         <h2 class="card-title">Посадочный талон на Синкансэн 🎫🚄</h2>
         <div id="ticketCard" class="ticket-card">
-          <div class="ticket-top"><span>🎀 SHINKANSEN PASS</span><span id="ticketPct">0%</span></div>
+          <div class="ticket-sparkles">
+            <span class="ticket-sp" style="top:8%;left:8%;">✨</span>
+            <span class="ticket-sp" style="top:14%;right:14%;animation-delay:0.4s;">⭐</span>
+            <span class="ticket-sp" style="bottom:18%;left:12%;animation-delay:0.8s;">🌸</span>
+            <span class="ticket-sp" style="bottom:12%;right:24%;animation-delay:1.2s;">✨</span>
+          </div>
+          <div class="ticket-top">
+            <span>🎀 SHINKANSEN PASS</span>
+            <span id="ticketPct">0%</span>
+          </div>
           <div class="ticket-route">MINSK ➔ TOKYO</div>
           <div class="ticket-sub">SHINKANSEN NOZOMI • CAR 07 • SEAT 1A</div>
           <div style="text-align:center;">
-            <button type="button" id="ticketPassengerBtn" class="ticket-passenger">Пассажир: <span id="ticketPassengerName">Принцесса Сакуры 🌸</span></button>
+            <button type="button" id="ticketPassengerBtn" class="ticket-passenger" title="Нажми, чтобы изменить имя">
+              Пассажир: <span id="ticketPassengerName">Принцесса Сакуры 🌸</span>
+            </button>
           </div>
           <div class="ticket-barcode">♡ ✦ ♡ ⋆ ♡ ✦ ♡</div>
           <div class="muted" style="text-align:center; font-size:0.72rem;">СТАТУС БИЛЕТА</div>
           <div id="ticketStatus" class="ticket-status-box">БРОНИРОВАНИЕ МЕЧТЫ... ⏳</div>
+          <div class="ticket-stamp">
+            <span>ОПЛАЧЕНО</span>
+            <span>СЧАСТЛИВОГО ПУТИ!</span>
+            <span>🇯🇵👑</span>
+          </div>
         </div>
-        <button id="ticketFireworkBtn" class="btn btn-primary shimmer" type="button" style="width:100%;">Запустить салют билета ✨</button>
+        <button id="ticketFireworkBtn" class="btn btn-primary shimmer" style="width:100%;">
+          Проверить салют билета ✨
+        </button>
       </div>
 
       <div class="card">
-        <h2 class="card-title">Мудборд (фото из галереи или URL)</h2>
+        <h2 class="card-title">Мудборд</h2>
+        <div class="divider-line">୨୧ ‧₊˚ ⋅ ☆ ⋅ ˚₊‧ ୨୧</div>
         <div id="moodGrid" class="mood-grid"></div>
       </div>
 
       <div class="card">
         <h2 class="card-title">JSON</h2>
         <div class="row-grid">
-          <button id="exportBtn" class="btn" type="button">Скачать</button>
-          <button id="importBtn" class="btn" type="button">Загрузить</button>
+          <button id="exportBtn" class="btn">Скачать</button>
+          <button id="importBtn" class="btn">Загрузить</button>
         </div>
         <input id="importFile" type="file" accept="application/json" style="display:none;" />
       </div>
@@ -746,10 +814,11 @@
 
     <section id="tab-princess" class="panel">
       <div class="gp-crown-wrap">🎀 👑 🎀</div>
-      <button type="button" id="gpStreakBtn" class="gp-streak-medallion">
+      <button type="button" id="gpStreakBtn" class="gp-streak-medallion" title="Открыть статистику и дневник">
         <div id="gpStreakTitle" class="gp-streak-title">👑 0 дней подряд</div>
         <div id="gpStreakRank" class="gp-streak-rank">Фарфоровая куколка</div>
       </button>
+
       <div class="gp-quests-grid">
         <div id="gpWalkCard" class="gp-quest-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -761,6 +830,7 @@
           <button type="button" id="gpSpinWalkBtn" class="gp-candy-btn" style="margin-top:10px;">🩰 Крутить шаги</button>
           <button type="button" id="gpWalkCheckBtn" class="gp-check-btn">♡ Выполнено 🩰</button>
         </div>
+
         <div id="gpBoudoirCard" class="gp-quest-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
             <strong style="font-family:'Great Vibes',cursive;font-size:1.65rem;color:#D94E82;">Будуар</strong>
@@ -772,19 +842,34 @@
           <button type="button" id="gpBoudoirCheckBtn" class="gp-check-btn">♡ Выполнено 🌸</button>
         </div>
       </div>
+
       <div class="card" id="gpMenuBoxCard">
         <h2 class="card-title">Главная Гача-Шкатулка</h2>
         <div class="gp-cake-art">
-          <div style="font-size:2.4rem;">🍓🎂✨</div>
+          <svg width="118" height="96" viewBox="0 0 140 112" xmlns="http://www.w3.org/2000/svg" aria-label="Клубничный тортик">
+            <ellipse cx="70" cy="100" rx="54" ry="8" fill="#FFE2EC" stroke="#E2B67A" stroke-width="2"/>
+            <rect x="28" y="66" width="84" height="30" rx="12" fill="#FFF5F8" stroke="#E2B67A" stroke-width="2.5"/>
+            <path d="M28 74 Q42 86 56 74 Q70 88 84 74 Q98 86 112 74 L112 66 L28 66 Z" fill="#FF8FAB"/>
+            <rect x="40" y="38" width="60" height="28" rx="10" fill="#FFFFFF" stroke="#E2B67A" stroke-width="2.2"/>
+            <path d="M40 45 Q55 56 70 45 Q85 56 100 45 L100 38 L40 38 Z" fill="#FFB3C6"/>
+            <circle cx="56" cy="31" r="7" fill="#FF4D6D"/>
+            <circle cx="84" cy="31" r="7" fill="#FF4D6D"/>
+            <circle cx="70" cy="24" r="8" fill="#FF2E63"/>
+            <path d="M70 16 Q76 8 83 12" stroke="#55946D" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <text x="16" y="32" font-size="14">✨</text>
+            <text x="112" y="32" font-size="14">✨</text>
+          </svg>
           <div style="font-style:italic;color:#7A4B5E;font-size:1.05rem;">Награда за старания: открой королевский десерт!</div>
         </div>
         <button type="button" id="gpOpenMenuBtn" class="gp-candy-btn" disabled>🔒 Запечатано лентой до выполнения дел</button>
         <div id="gpMenuResult" style="margin-top:12px;text-align:center;"></div>
       </div>
+
       <div class="gp-bottom-row">
         <button type="button" id="gpNewDayBtn" class="gp-candy-btn">🎀 Призвать задания нового дня</button>
         <button type="button" id="gpOpenStatsBtn" class="gp-candy-btn">🎀 Статистика и Дневник</button>
       </div>
+
       <div class="card" style="margin-top:14px;">
         <button type="button" id="gpToggleHistoryBtn" class="btn" style="width:100%;">▾ История открытых вкусняшек</button>
         <div id="gpHistoryList" style="margin-top:10px;"></div>
@@ -792,17 +877,25 @@
     </section>
   </div>
 
+  <!-- Modals -->
   <div id="dayModal" class="modal-backdrop">
     <div class="modal-card">
       <h3 id="modalTitle" class="card-title">Дата</h3>
       <input id="modalDeficit" type="number" min="0" max="5000" placeholder="Дефицит ккал" />
+      <div id="modalLossPreview" class="muted" style="margin-top:6px;font-weight:900;color:var(--accent-strong);">Оценка: −0.00 кг</div>
       <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:0.9rem;cursor:pointer;">
         <input id="modalFasting" type="checkbox" style="width:auto;" />
-        <span>🫧 День голодания</span>
+        <span>🫧 День голодания (отмечать в календаре и счётчике)</span>
       </label>
+      <div id="lockMsg" class="muted" style="margin:10px 0 6px;"></div>
+      <div class="row-grid">
+        <input id="modalWeight" type="number" step="0.1" placeholder="Вес" />
+        <input id="modalWaist" type="number" step="0.5" placeholder="Талия" />
+        <input id="modalHips" type="number" step="0.5" placeholder="Бёдра" />
+      </div>
       <div class="row-grid" style="margin-top:12px;">
-        <button id="modalSave" class="btn btn-primary" type="button">Сохранить</button>
-        <button id="modalClose" class="btn" type="button">Закрыть</button>
+        <button id="modalSave" class="btn btn-primary">Сохранить</button>
+        <button id="modalClose" class="btn">Закрыть</button>
       </div>
     </div>
   </div>
@@ -817,9 +910,9 @@
       <label class="muted" style="display:block; margin-top:6px;">Затемнение: <span id="dimVal">0</span>%</label>
       <input id="bgDimRange" type="range" min="0" max="70" value="0" />
       <div class="row-grid" style="margin-top:12px;">
-        <button id="bgSaveBtn" class="btn btn-primary" type="button">Сохранить</button>
-        <button id="bgClearBtn" class="btn" type="button">Сброс</button>
-        <button id="bgCloseBtn" class="btn" type="button">Закрыть</button>
+        <button id="bgSaveBtn" class="btn btn-primary">Сохранить</button>
+        <button id="bgClearBtn" class="btn">Сброс</button>
+        <button id="bgCloseBtn" class="btn">Закрыть</button>
       </div>
     </div>
   </div>
@@ -827,11 +920,22 @@
   <div id="moodModal" class="modal-backdrop">
     <div class="modal-card">
       <h3 id="moodModalTitle" class="card-title">Карточка мудборда</h3>
-      <button id="moodGalleryBtn" class="btn btn-primary" type="button" style="width:100%;">🖼️ Выбрать из галереи</button>
+      <button id="moodGalleryBtn" class="btn btn-primary" style="width:100%;">🖼️ Выбрать из галереи</button>
       <input id="moodUrlInput" type="text" placeholder="Или вставь ссылку на фото / GIF" style="margin-top:10px;" />
       <div class="row-grid" style="margin-top:12px;">
-        <button id="moodSaveBtn" class="btn btn-primary" type="button">Сохранить</button>
-        <button id="moodCloseBtn" class="btn" type="button">Закрыть</button>
+        <button id="moodSaveBtn" class="btn btn-primary">Сохранить</button>
+        <button id="moodCloseBtn" class="btn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="passengerModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="card-title">Имя пассажира</h3>
+      <input id="passengerInput" type="text" placeholder="Принцесса Сакуры 🌸" />
+      <div class="row-grid" style="margin-top:12px;">
+        <button id="passengerSaveBtn" class="btn btn-primary">Сохранить</button>
+        <button id="passengerCloseBtn" class="btn">Закрыть</button>
       </div>
     </div>
   </div>
@@ -850,46 +954,88 @@
     </div>
   </div>
 
-  <button class="sweet-letter-fab" id="openLetterBtn" type="button" title="Послание дня">💌</button>
+  <button class="sweet-letter-fab" id="openLetterBtn" title="Послание дня">💌</button>
   <div class="letter-backdrop" id="letterBackdrop">
     <div class="letter-card">
-      <button class="letter-close" id="closeLetterBtn" type="button">✕</button>
+      <button class="letter-close" id="closeLetterBtn">✕</button>
       <div class="letter-lace">୨୧ ˚ ⋆ ˚ ୨୧</div>
       <div class="sweet-medallion" id="sweetMedallion">💌</div>
       <div class="letter-category" id="letterCategory">Сладкое предсказание</div>
       <div class="letter-name" id="letterName">Открой конверт дня</div>
       <div class="letter-desc" id="letterDesc">Нажми на кнопку ниже, чтобы узнать, какая милая вкусняшка подойдёт под твоё настроение</div>
-      <button class="letter-btn" id="drawLetterBtn" type="button">Распечатать конверт ✨</button>
+      <button class="letter-btn" id="drawLetterBtn">Распечатать конверт ✨</button>
     </div>
   </div>
 
   <div class="mascot-bubble" id="mascotBubble">Ты сегодня супер милая! ♡</div>
-  <div class="kawaii-mascot" id="kawaiiMascot" title="Нажми на меня!">🎀</div>
+  <div class="kawaii-mascot" id="kawaiiMascot" title="Нажми на меня!">
+    <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="20,42 26,14 45,32" fill="#fff" stroke="#5c2a42" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="80,42 74,14 55,32" fill="#fff" stroke="#5c2a42" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="56" rx="36" ry="28" fill="#fff" stroke="#5c2a42" stroke-width="4"/>
+      <ellipse cx="36" cy="56" rx="3.5" ry="5" fill="#5c2a42"/>
+      <ellipse cx="64" cy="56" rx="3.5" ry="5" fill="#5c2a42"/>
+      <ellipse cx="50" cy="63" rx="4" ry="2.8" fill="#ffd166" stroke="#5c2a42" stroke-width="2"/>
+      <line x1="12" y1="52" x2="24" y2="54" stroke="#5c2a42" stroke-width="3" stroke-linecap="round"/>
+      <line x1="10" y1="60" x2="23" y2="60" stroke="#5c2a42" stroke-width="3" stroke-linecap="round"/>
+      <line x1="88" y1="52" x2="76" y2="54" stroke="#5c2a42" stroke-width="3" stroke-linecap="round"/>
+      <line x1="90" y1="60" x2="77" y2="60" stroke="#5c2a42" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="72" cy="30" r="8" fill="#ff4d8d" stroke="#5c2a42" stroke-width="3"/>
+      <circle cx="85" cy="36" r="8" fill="#ff4d8d" stroke="#5c2a42" stroke-width="3"/>
+      <circle cx="78" cy="33" r="4.5" fill="#ff85b3" stroke="#5c2a42" stroke-width="2.5"/>
+    </svg>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
-    const GOAL = 115500, JAPAN_GOAL = 100000, KEY = "kawaii_tokyo_tracker_v9";
+    const GOAL = 115500;
+    const JAPAN_GOAL = 100000;
+    const KEY = "kawaii_tokyo_tracker_v8";
+
     const RB_SWEETS = [
-      "Шоколад Milka MMMAX", "Десерт «Савушкин ТОП»", "Палочки Pocky", "Глазированный сырок",
-      "Зефир «Красный пищевик»", "Коктейль «Савушкин ТОП»", "Печенье Milka ChocoMoo", "Мармелад Bon Pari",
-      "Батончик Kinder Bueno", "Пончик с розовой глазурью", "Мороженое «28 копеек»", "Венские вафли",
-      "Шоколад «Коммунарка»", "Конфеты Raffaello", "Круассан 7Days", "Сырок в молочном шоколаде",
-      "Розовый маршмеллоу", "Шоколад Ritter Sport", "Пирожное «Медвежонок Барни»", "Пирожное Моти"
+      "1. Шоколад Milka MMMAX (карамель / Oreo)", "2. Десерт «Савушкин ТОП» (карамель / фундук)",
+      "3. Палочки Pocky (клубника / шоколад)", "4. Глазированный сырок со сгущёнкой",
+      "5. Зефир «Красный пищевик» (ваниль / клюква)", "6. Коктейль «Савушкин ТОП» (карамель / клубника)",
+      "7. Печенье Milka ChocoMoo", "8. Жевательный мармелад Bon Pari / Trolli",
+      "9. Батончик Kinder Bueno", "10. Пончик с розовой глазурью",
+      "11. Мороженое «28 копеек» или пломбир в стаканчике", "12. Мягкие венские вафли со сливками",
+      "13. Шоколад «Коммунарка» с солёной карамелью или нугой", "14. Конфеты Raffaello или батончик Bounty",
+      "15. Круассан 7Days с варёнкой или какао", "16. Сырок «Ростагроэкспорт» в молочном шоколаде",
+      "17. Воздушный розовый маршмеллоу", "18. Шоколад Ritter Sport (клубника-йогурт / печенье)",
+      "19. Пирожное «Медвежонок Барни»", "20. Пирожное Моти (манго / клубника)"
     ];
+
     const SOUVENIRS = [
       ["🍡", "Моти с матча"], ["💄", "Блеск с бантом"], ["🏮", "Асакуса"], ["🍢", "Данго"], ["🌸", "Палетка сакуры"],
       ["🗼", "Токийская башня"], ["🐟", "Тайяки"], ["💖", "Румяна-сердце"], ["🛍️", "Харадзюку"], ["👑", "Фудзи и корона"]
     ];
+
+    const KITTY_STAGES = [
+      { lvl: 1, reqXP: 0,    name: "Бантик",          locClass: "loc-room",     locName: "🏠 Розовая комната" },
+      { lvl: 2, reqXP: 150,  name: "Сейлор-фуку",     locClass: "loc-harajuku", locName: "🏫 Школа в Токио" },
+      { lvl: 3, reqXP: 400,  name: "Sweet Lolita",    locClass: "loc-harajuku", locName: "🍭 Харадзюку" },
+      { lvl: 4, reqXP: 800,  name: "Кимоно Сакуры",   locClass: "loc-asakusa",  locName: "⛩️ Храм Асакуса" },
+      { lvl: 5, reqXP: 1500, name: "Принцесса Токио", locClass: "loc-tokyo",    locName: "🗼 Ночной Токио" }
+    ];
+
     const WARDROBE = [
-      { id: "bow", lv: 1, label: "🎀 Бантик" }, { id: "sakura", lv: 2, label: "🌸 Венок" },
-      { id: "crown", lv: 3, label: "👑 Корона" }, { id: "wand", lv: 4, label: "✨ Палочка" },
+      { id: "bow", lv: 1, label: "🎀 Бантик" },
+      { id: "sakura", lv: 2, label: "🌸 Венок" },
+      { id: "crown", lv: 3, label: "👑 Корона" },
+      { id: "wand", lv: 4, label: "✨ Палочка" },
       { id: "strawberry", lv: 5, label: "🍓 Платье" }
     ];
+
     const METRO_STATIONS = [
-      { amt: 0, name: "Нарита", icon: "✈️" }, { amt: 20000, name: "Сибуя", icon: "🛍️" },
-      { amt: 40000, name: "Харадзюку", icon: "🎀" }, { amt: 60000, name: "Синдзюку", icon: "🌃" },
-      { amt: 80000, name: "Акихабара", icon: "🎮" }, { amt: 100000, name: "Токио", icon: "🌸" }
+      { amt: 0, name: "Нарита", icon: "✈️" },
+      { amt: 20000, name: "Сибуя", icon: "🛍️" },
+      { amt: 40000, name: "Харадзюку", icon: "🎀" },
+      { amt: 60000, name: "Синдзюку", icon: "🌃" },
+      { amt: 80000, name: "Акихабара", icon: "🎮" },
+      { amt: 100000, name: "Токио", icon: "🌸" }
     ];
+
     const MOOD_PRESETS = [
       { label: "Токио", sticker: "🗼✨", grad: "linear-gradient(135deg,#FFD6E7,#FFC2D9)" },
       { label: "Сакура", sticker: "🌸🍡", grad: "linear-gradient(135deg,#FFE4EC,#FFF0F5)" },
@@ -898,56 +1044,78 @@
       { label: "Поезд", sticker: "🚄💨", grad: "linear-gradient(135deg,#D5F2E1,#E0F2FE)" },
       { label: "Мечта", sticker: "⛩️🌅", grad: "linear-gradient(135deg,#FDE68A,#FBCFE8)" }
     ];
+
     const MIRROR_PHRASES = [
       ["私はかわいい", "わたしはかわいい", "Watashi wa kawaii", "Я очаровательна и мила"],
       ["私はできる", "わたしはできる", "Watashi wa dekiru", "Я всё смогу, у меня всё получится"],
-      ["毎日きれいになる", "まいにちきれいになる", "Mainichi kirei ni naru", "С каждым днём я становлюсь прекраснее"],
+      ["毎日きれいになる", "まいにちきれいになる", "Mainichi kirei ni naru", "С каждым днём я становлюсь всё прекраснее"],
+      ["私は光り輝いている", "わたしはひかりかがやいている", "Watashi wa hikari kagayaite iru", "Я сияю, как яркая звёздочка"],
+      ["夢は必ず叶う", "ゆめはかならずかなう", "Yume wa kanarazu kanau", "Моя мечта обязательно сбудется"],
+      ["私は自分を愛している", "わたしはじぶんをあいしている", "Watashi wa jibun o aishite iru", "Я люблю и берегу себя"],
+      ["今日も最高の一日", "きょうもさいこうのいちにち", "Kyō mo saikō no ichinichi", "Сегодня снова самый лучший день"],
       ["東京が私を待っている", "とうきょうがわたしをまっている", "Tōkyō ga watashi o matte iru", "Токио уже ждёт меня"],
-      ["桜のように美しい", "さくらのようにうつくしい", "Sakura no yō ni utsukushii", "Я прекрасна, как цветущая сакура"]
+      ["私は世界一幸せ", "わたしはせかいいちしあわせ", "Watashi wa sekaiichi shiawase", "Я самая счастливая девушка на свете"]
     ];
-    const ALL_WORDS = [
-      { jp: "お餅", hira: "おもち", romaji: "omochi", ru: "моти", emoji: "🍡" },
-      { jp: "桜", hira: "さくら", romaji: "sakura", ru: "сакура", emoji: "🌸" },
-      { jp: "幽玄", hira: "ゆうげん", romaji: "yūgen", ru: "глубокая красота", emoji: "🌙" },
-      { jp: "苺大福", hira: "いちごだいふく", romaji: "ichigo daifuku", ru: "клубничный дайфуку", emoji: "🍓" }
-    ];
-    const DAILY_QUOTES = [
-      { text: "На этом пути ни одно усилие не пропадает даром.", author: "Шри Кришна", source: "БГ 2.40" },
-      { text: "Кто сам себя победил, тот сам себе друг.", author: "Шри Кришна", source: "БГ 6.6" }
-    ];
-    const GP_DECK = [
-      { cat: "Лекции", text: "Лакшми Нараяна Дас (1 выпуск)" },
-      { cat: "YouTube", text: "Посмотреть интересное видео" },
-      { cat: "Японский", text: "Прописать кандзи (5–10 иероглифов)" },
-      { cat: "Отдых", text: "Посмотреть аниме или сериал" }
-    ];
-    const GP_MENU_3 = ["🍓 Нежный творожный сырок", "🥄 Воздушный йогурт", "🍪 Хрустящее печенье"];
-    const GP_MENU_4 = ["☕️ Тёплое какао с зефирками", "🥤 Сладкий коктейль", "🍨 Шарик мороженого"];
-    const GP_MENU_5 = ["👑 Королевский дуэт: какао и сырок", "✨ Голодай принцесса"];
 
-    function getTodayIso() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
+    const WORDS = [
+      { jp: "お餅", hira: "おもち", romaji: "omochi", ru: "моти (рисовый десерт)", emoji: "🍡" },
+      { jp: "苺大福", hira: "いちごだいふく", romaji: "ichigo daifuku", ru: "клубничный дайфуку", emoji: "🍓" },
+      { jp: "団子", hira: "だんご", romaji: "dango", ru: "данго на шпажке", emoji: "🍢" },
+      { jp: "抹茶", hira: "まっちゃ", romaji: "matcha", ru: "матча (зелёный чай)", emoji: "🍵" },
+      { jp: "桜", hira: "さくら", romaji: "sakura", ru: "сакура", emoji: "🌸" }
+    ];
+
+    const DAILY_QUOTES = [
+      { text: "На этом пути ни одно усилие не пропадает даром, и ни один шаг не бывает напрасным.", source: "БГ 2.40", author: "Шри Кришна" },
+      { text: "Кто сам себя победил, тот сам себе друг.", source: "БГ 6.6", author: "Шри Кришна" },
+      { text: "Тот, кто умерен в еде, сне, труде и отдыхе, может избавиться от всех страданий.", source: "БГ 6.17", author: "Шри Кришна" },
+      { text: "Невозможно — фраза из словаря дураков.", source: "Утренняя прогулка, 1975", author: "Шрила Прабхупада" }
+    ];
+
+    const TREATS_LETTER = [
+      { emoji: "🍓", cat: "Японский вайб", name: "Клубничные палочки Pocky", desc: "Нежно-розовая пачка для красивого перерыва" },
+      { emoji: "🍡", cat: "Японский вайб", name: "Пирожное Моти", desc: "Мягкое японское облачко с ягодами" },
+      { emoji: "🍩", cat: "Японский вайб", name: "Пончик с розовой глазурью", desc: "Как из кофейни в Токио" },
+      { emoji: "☁️", cat: "Уют в домике", name: "Розовый маршмеллоу", desc: "Идеально к тёплому какао" },
+      { emoji: "🍦", cat: "Маленькая роскошь", name: "Сливочный пломбир", desc: "Маленькая радость в солнечный день" }
+    ];
+
     function defaultPrincess() {
-      return { streak: 0, pity3: 0, walk: null, boudoir: null, walkDone: false, boudoirDone: false, treat: null, historyOpen: true, stats: { closedDays: 0, totalSteps: 0, s3: 0, s4: 0, s5: 0, counts: {} }, history: [] };
-    }
-    function defaultState() {
-      const now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
       return {
-        theme: "sunny", heroPhoto: "", bgUrl: "", bgBlur: 0, bgDim: 0, stickers: ["", "", ""], step: 600, weekPlan: 8400,
-        calYear: y, calMonth: m, selected: `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
-        deficits: {}, fastingDays: {}, fastingBonusDays: 0, fastingGoal: 20, gachaPrize: null, measures: [], antiSlip: 0,
-        catXp: 0, catMode: "auto", equipped: ["bow"], bubbleText: "Гамбаттэ! Мы на пути к Токио, ня~ 🍓",
-        mirrorIdx: 0, kanji: 0, genki: [], wordIdx: 0, japanSaved: 0, wordTap7: 0, ozonTaps: 0,
-        passengerName: "Принцесса Сакуры 🌸", mood: MOOD_PRESETS.map((p) => ({ label: p.label, url: "" })),
+        streak: 0, pity3: 0, walk: null, boudoir: null, walkDone: false, boudoirDone: false,
+        treat: null, historyOpen: true,
+        stats: { closedDays: 0, totalSteps: 0, s3: 0, s4: 0, s5: 0, counts: {} },
+        history: []
+      };
+    }
+
+    function defaultState() {
+      const now = new Date();
+      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+      return {
+        theme: "sunny", bgUrl: "", bgBlur: 0, bgDim: 0, stickers: ["", "", ""],
+        step: 600, weekPlan: 8400, calYear: y, calMonth: m,
+        selected: `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+        deficits: {}, fastingDays: {}, fastingBonusDays: 0, fastingGoal: 20, gachaPrize: null,
+        measures: [], antiSlip: 0, catXp: 0, catMode: "auto", equipped: ["bow"], kittyStageLvl: 1,
+        bubbleText: "Гамбаттэ! Мы на пути к Токио, ня~ 🍓", mirrorIdx: 0, kanji: 0, genki: [], wordIdx: 0,
+        japanSaved: 0, wordTap7: 0, ozonTaps: 0, passengerName: "Принцесса Сакуры 🌸", ticketCelebrated: false,
+        mood: MOOD_PRESETS.map((p) => ({ label: p.label, url: "" })),
         princess: defaultPrincess()
       };
     }
+
     function normalizeMood(raw) {
       const base = MOOD_PRESETS.map((p) => ({ label: p.label, url: "" }));
       if (!Array.isArray(raw)) return base;
-      return base.map((item, i) => ({ label: raw[i] && raw[i].label ? raw[i].label : item.label, url: raw[i] && raw[i].url ? raw[i].url : "" }));
+      return base.map((item, i) => {
+        const entry = raw[i];
+        if (!entry || typeof entry !== "object") return item;
+        return {
+          label: typeof entry.label === "string" && entry.label.trim() ? entry.label : item.label,
+          url: typeof entry.url === "string" ? entry.url : ""
+        };
+      });
     }
 
     let state = (() => {
@@ -955,27 +1123,70 @@
         const parsed = JSON.parse(localStorage.getItem(KEY) || "{}");
         const merged = { ...defaultState(), ...parsed };
         merged.mood = normalizeMood(parsed.mood);
-        merged.princess = { ...defaultPrincess(), ...(parsed.princess || {}), stats: { ...defaultPrincess().stats, ...((parsed.princess && parsed.princess.stats) || {}) } };
+        if (!Array.isArray(merged.stickers) || merged.stickers.length !== 3) merged.stickers = ["", "", ""];
+        merged.princess = {
+          ...defaultPrincess(),
+          ...(parsed.princess || {}),
+          stats: { ...defaultPrincess().stats, ...((parsed.princess && parsed.princess.stats) || {}) }
+        };
         return merged;
-      } catch { return defaultState(); }
+      } catch {
+        return defaultState();
+      }
     })();
 
     function save() {
       try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
-      catch { toast("Не хватило памяти localStorage"); return false; }
+      catch { toast("Не хватило памяти браузера"); return false; }
     }
     window.addEventListener("beforeunload", () => { try { save(); } catch {} });
-    setInterval(() => { try { if (!document.hidden) save(); } catch {} }, 30000);
+    setInterval(() => { try { save(); } catch {} }, 15000);
 
     function toast(m) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = m; el.classList.add("show");
       clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
+    function getTodayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatTokyoClock(now) {
+      try {
+        return new Intl.DateTimeFormat("ru-RU", {
+          timeZone: "Asia/Tokyo",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(now);
+      } catch {
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const jst = new Date(utcMs + 9 * 3600000);
+        const hh = String(jst.getUTCHours()).padStart(2, "0");
+        const mm = String(jst.getUTCMinutes()).padStart(2, "0");
+        return `${hh}:${mm}`;
+      }
+    }
+
+    function updateDiaryHeader() {
+      const now = new Date();
+      const h = now.getHours();
+      const greet = document.getElementById("diaryGreeting");
+      const datePill = document.getElementById("diaryDatePill");
+      const tokyoPill = document.getElementById("tokyoClockPill");
+      if (greet) greet.textContent = h < 12 ? "☀️ Доброе утро, принцесса" : (h < 18 ? "🌸 Добрый день, принцесса" : "🌙 Добрый вечер, принцесса");
+      if (datePill) datePill.textContent = "📅 " + now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+      if (tokyoPill) tokyoPill.textContent = "🗼 Токио: " + formatTokyoClock(now) + " JST";
+    }
+    updateDiaryHeader();
+    setInterval(updateDiaryHeader, 30000);
+
     function compressImageFile(file, callback) {
       if (!file) return;
-      if (file.type === "image/gif" && file.size <= 850 * 1024) {
+      if (file.type === "image/gif" && file.size <= 900 * 1024) {
         const r = new FileReader(); r.onload = () => callback(r.result); r.readAsDataURL(file); return;
       }
       const img = new Image(), url = URL.createObjectURL(file);
@@ -990,152 +1201,119 @@
         c.getContext("2d").drawImage(img, 0, 0, w, h);
         callback(c.toDataURL("image/jpeg", 0.82));
       };
-      img.onerror = () => { URL.revokeObjectURL(url); toast("Не удалось прочитать фото"); };
+      img.onerror = () => { URL.revokeObjectURL(url); toast("Не удалось прочитать изображение"); };
       img.src = url;
     }
 
-    function pickGalleryImage(onDone) {
-      const inp = document.createElement("input");
-      inp.type = "file"; inp.accept = "image/*";
-      inp.onchange = () => { const f = inp.files && inp.files[0]; if (f) compressImageFile(f, onDone); };
-      inp.click();
-    }
-
-    // Heart burst animation helper
-    function triggerHeartBurst(targetEl, x, y) {
-      if (targetEl) {
-        targetEl.classList.remove("heart-burst-anim");
-        void targetEl.offsetWidth;
-        targetEl.classList.add("heart-burst-anim");
-      }
-      const rect = targetEl ? targetEl.getBoundingClientRect() : null;
-      const cx = typeof x === "number" ? x : (rect ? rect.left + rect.width / 2 : innerWidth / 2);
-      const cy = typeof y === "number" ? y : (rect ? rect.top + rect.height / 2 : innerHeight / 2);
-      const icons = ["💖", "💕", "✨", "💗"];
-      for (let i = 0; i < 6; i++) {
-        const sp = document.createElement("span");
-        sp.className = "floating-heart-spark";
-        sp.textContent = icons[i % icons.length];
-        sp.style.left = `${cx}px`;
-        sp.style.top = `${cy}px`;
-        sp.style.setProperty("--dx", `${(i - 2.5) * 26}px`);
-        document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 860);
-      }
-      launchFireworks(cx, cy, 12);
-    }
-
-    // Canvas fireworks & ambient petals (capped, paused when hidden)
     const canvas = document.getElementById("fx-canvas"), ctx = canvas.getContext("2d");
-    const GLYPHS = ["✨", "💖", "⭐", "🌸", "✦"];
-    const petals = Array.from({ length: 8 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 4 + Math.random() * 5, vy: 0.65 + Math.random() * 1.1, star: Math.random() > 0.55 }));
+    const GLYPHS = ["✨", "✦", "♡", "🌸"];
+    const petals = Array.from({ length: 12 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 4 + Math.random() * 5, vy: 0.65 + Math.random() * 1.1, star: Math.random() > 0.55 }));
     const sparks = [];
-    const MAX_SPARKS = 140;
-    function pushSpark(sp) {
-      if (sparks.length >= MAX_SPARKS) sparks.splice(0, sparks.length - MAX_SPARKS + 1);
-      sparks.push(sp);
-    }
-    function launchFireworks(cx = innerWidth * 0.5, cy = innerHeight * 0.35, count = 24) {
-      for (let i = 0; i < count; i++) {
-        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        const spd = 2.2 + Math.random() * 4.4;
-        pushSpark({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2, glyph: GLYPHS[i % GLYPHS.length], life: 1.35 });
+    function pushSpark(sp) { if (sparks.length > 140) sparks.splice(0, sparks.length - 140); sparks.push(sp); }
+    function launchTicketFireworks() {
+      const glyphs = ["✨", "⭐", "🌸", "💖", "✦"];
+      for (let b = 0; b < 3; b++) {
+        setTimeout(() => {
+          const cx = innerWidth * (0.2 + b * 0.3), cy = innerHeight * (0.25 + (b % 2) * 0.22);
+          for (let i = 0; i < 20; i++) {
+            const ang = (Math.PI * 2 * i) / 20 + Math.random() * 0.25, spd = 2.6 + Math.random() * 4.2;
+            pushSpark({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2, glyph: glyphs[i % glyphs.length], life: 1.35 });
+          }
+        }, b * 220);
       }
     }
-    function launchGachaSalvo() {
-      launchFireworks(innerWidth * 0.28, innerHeight * 0.32, 22);
-      setTimeout(() => launchFireworks(innerWidth * 0.72, innerHeight * 0.28, 22), 180);
-      setTimeout(() => launchFireworks(innerWidth * 0.5, innerHeight * 0.42, 26), 360);
-    }
-    function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 1.25); canvas.width = Math.floor(innerWidth * dpr); canvas.height = Math.floor(innerHeight * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    addEventListener("resize", resize); resize();
     let petalCol = "#FF85A2", starCol = "#FFD166";
     function refreshFxColors() {
       const cs = getComputedStyle(document.body);
       petalCol = cs.getPropertyValue("--petal-color").trim() || "#FF85A2";
       starCol = cs.getPropertyValue("--star-color").trim() || "#FFD166";
     }
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(innerWidth * dpr); canvas.height = Math.floor(innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    addEventListener("resize", resize); resize();
+    addEventListener("pointerdown", (e) => {
+      for (let i = 0; i < 5; i++) {
+        const ang = (Math.PI * 2 * i) / 8 + Math.random() * 0.4, spd = 1.6 + Math.random() * 2.8;
+        pushSpark({ x: e.clientX, y: e.clientY, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8, glyph: GLYPHS[i % GLYPHS.length], life: 1 });
+      }
+    });
     let rafId = 0;
     function loop() {
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       for (const p of petals) {
         p.y += p.vy; p.x += Math.sin(p.y * 0.015) * 0.5;
         if (p.y > innerHeight + 20) { p.y = -15; p.x = Math.random() * innerWidth; }
-        ctx.globalAlpha = 0.65; ctx.fillStyle = p.star ? starCol : petalCol; ctx.beginPath();
+        ctx.globalAlpha = 0.68; ctx.fillStyle = p.star ? starCol : petalCol; ctx.beginPath();
         if (p.star) ctx.arc(p.x, p.y, p.r * 0.45, 0, Math.PI * 2);
         else ctx.ellipse(p.x, p.y, p.r, p.r * 0.65, p.y * 0.02, 0, Math.PI * 2);
         ctx.fill();
       }
       for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.065; s.life -= 0.03;
+        const s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.life -= 0.032;
         if (s.life <= 0) { sparks.splice(i, 1); continue; }
         ctx.globalAlpha = Math.max(0, s.life); ctx.font = "16px sans-serif"; ctx.fillText(s.glyph, s.x - 8, s.y + 6);
       }
-      ctx.globalAlpha = 1;
-      if (!document.hidden) rafId = requestAnimationFrame(loop);
+      ctx.globalAlpha = 1; rafId = requestAnimationFrame(loop);
     }
-    document.addEventListener("visibilitychange", () => { cancelAnimationFrame(rafId); if (!document.hidden) rafId = requestAnimationFrame(loop); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(rafId); else rafId = requestAnimationFrame(loop); });
     rafId = requestAnimationFrame(loop);
-
-    function renderHeroPhoto() {
-      const img = document.getElementById("heroPhotoPreview");
-      const clearBtn = document.getElementById("heroClearBtn");
-      const hint = document.getElementById("heroPhotoHint");
-      if (state.heroPhoto) {
-        img.src = state.heroPhoto;
-        img.classList.add("has-photo");
-        clearBtn.style.display = "inline-flex";
-        hint.textContent = "Фото дня сохранено ✨";
-      } else {
-        img.removeAttribute("src");
-        img.classList.remove("has-photo");
-        clearBtn.style.display = "none";
-        hint.textContent = "Первая карточка страницы: добавь любимое фото или гифку";
-      }
-    }
 
     function applyBg() {
       document.body.dataset.theme = state.theme || "sunny";
+      refreshFxColors();
       document.getElementById("themeSelect").value = state.theme || "sunny";
       const safeUrl = (state.bgUrl || "").replace(/"/g, "%22");
       document.documentElement.style.setProperty("--bg-custom-image", safeUrl ? `url("${safeUrl}")` : "none");
       document.documentElement.style.setProperty("--bg-custom-blur", `${state.bgBlur || 0}px`);
       document.documentElement.style.setProperty("--bg-custom-dim", (state.bgDim || 0) / 100);
-      refreshFxColors();
     }
 
     function totalDeficit() { return Object.values(state.deficits || {}).reduce((a, b) => a + (Number(b) || 0), 0); }
     function catLevel() { return Math.floor((Number(state.catXp) || 0) / 100) + 1; }
-    function getFastingDaysCount() { return Math.max(0, Object.values(state.fastingDays || {}).filter(Boolean).length + (Number(state.fastingBonusDays) || 0)); }
+    function getFastingDaysCount() {
+      const calCount = Object.values(state.fastingDays || {}).filter(Boolean).length;
+      return Math.max(0, calCount + (Number(state.fastingBonusDays) || 0));
+    }
+
+    function setKittyMood(phrase) {
+      state.bubbleText = phrase; save();
+      const stage = document.getElementById("kittyStage"), burst = document.getElementById("heartsBurst");
+      document.getElementById("kittyBubble").textContent = phrase;
+      stage.classList.add("hop"); burst.classList.add("pop");
+      setTimeout(() => { stage.classList.remove("hop"); burst.classList.remove("pop"); }, 520);
+    }
 
     function renderFastingGacha() {
-      const days = getFastingDaysCount(), hours = days * 24, goal = Math.max(1, Number(state.fastingGoal) || 20), unlocked = days >= 20;
+      const days = getFastingDaysCount();
+      const hours = days * 24;
+      const goal = Math.max(1, Number(state.fastingGoal) || 20);
+      const unlocked = days >= 20;
       document.getElementById("fastingDaysBig").textContent = `${days} дн.`;
       document.getElementById("fastingHoursText").textContent = `${hours} ч`;
       document.getElementById("fastingGoalLabel").textContent = goal;
+      const gInp = document.getElementById("fastingGoalInput");
+      if (gInp && document.activeElement !== gInp) gInp.value = goal;
       document.getElementById("fastingGoalBar").style.width = `${Math.min(100, (days / goal) * 100)}%`;
       document.getElementById("fastingCount").textContent = days;
       document.getElementById("gachaMachine").classList.toggle("gacha-locked", !unlocked);
-      document.getElementById("gachaStatusSlot").textContent = unlocked ? (state.gachaPrize ? "🎀 Капсула открыта!" : "🎀 Нажми ↻!") : `🔒 Откроется на 20 дне (${days}/20)`;
-      document.getElementById("gachaPrizeTitle").textContent = state.gachaPrize ? `🎀 ${state.gachaPrize}` : (unlocked ? "20 дней пройдены! Крути гачапон ✨" : `Отсиди 20 дней голодания (${days}/20 • ${hours} ч) 🍓`);
-    }
-
-    function renderWeight() {
-      const done = totalDeficit(), left = Math.max(0, GOAL - done), pct = Math.min(100, (done / GOAL) * 100);
-      const step = Math.max(250, Number(state.step) || 600), days = Math.ceil(left / step);
-      document.getElementById("countdownNum").textContent = left.toLocaleString("ru-RU");
-      document.getElementById("targetDateText").textContent = new Date(Date.now() + days * 86400000).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }).toUpperCase();
-      document.getElementById("pathBar").style.width = `${pct}%`;
-      document.getElementById("pathPct").textContent = `${pct.toFixed(1)}%`;
-      document.getElementById("stepLabel").textContent = step;
-      document.getElementById("antiSlipNote").textContent = `Побед: ${state.antiSlip || 0}`;
-      renderFastingGacha();
-      const week = Object.entries(state.deficits || {}).filter(([d]) => (Date.now() - new Date(d + "T12:00:00").getTime()) / 86400000 <= 7).reduce((a, [, b]) => a + (Number(b) || 0), 0);
-      const weekPlan = Math.max(500, Number(state.weekPlan) || 8400);
-      document.getElementById("weekDeficitBig").textContent = `${week > 0 ? "-" : ""}${week.toLocaleString("ru-RU")} ккал`;
-      document.getElementById("weekPlanBar").style.width = `${Math.min(100, (week / weekPlan) * 100)}%`;
-      document.getElementById("weekPlanInput").value = weekPlan;
-      renderCalendar();
+      document.getElementById("gachaStatusSlot").textContent = unlocked
+        ? (state.gachaPrize ? "🎀 Капсула открыта!" : "🎀 Нажми на ручку ↻!")
+        : `🔒 Откроется на 20 дне (осталось ${20 - days} дн.)`;
+      const prizeTitle = document.getElementById("gachaPrizeTitle");
+      const prizeSub = document.getElementById("gachaPrizeSub");
+      if (state.gachaPrize) {
+        prizeTitle.textContent = `🎀 ${state.gachaPrize}`;
+        prizeSub.textContent = "Твоя награда из магазина в РБ — можно повторить прокрут!";
+      } else if (unlocked) {
+        prizeTitle.textContent = "20 дней голодания пройдены! Крути гачапон ✨";
+        prizeSub.textContent = "Выпадет 1 случайная вкусняшка из списка (1–20).";
+      } else {
+        prizeTitle.textContent = `Отсиди 20 дней голодания (${days}/20 • ${hours} ч), чтобы открыть гачапон 🍓`;
+        prizeSub.textContent = "Внутри 20 сладостей из магазинов Беларуси.";
+      }
     }
 
     function renderCalendar() {
@@ -1143,82 +1321,239 @@
       document.getElementById("calTitle").textContent = new Date(y, m, 1).toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
       const offset = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
       const grid = document.getElementById("calGrid"); grid.innerHTML = "";
+      const monthKcal = Array.from({ length: days }, (_, idx) => Number(state.deficits[`${y}-${String(m + 1).padStart(2, "0")}-${String(idx + 1).padStart(2, "0")}`] || 0)).reduce((a, b) => a + b, 0);
+      document.getElementById("calMonthSummary").textContent = monthKcal > 0
+        ? `За месяц: −${monthKcal.toLocaleString("ru-RU")} ккал • сброшено ~${(monthKcal / 7700).toFixed(2)} кг`
+        : "Нажми на день в сетке, чтобы отметить минус ккал";
+      ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].forEach((label) => {
+        const h = document.createElement("div");
+        h.className = "cal-cell empty"; h.style.minHeight = "24px"; h.style.fontSize = "0.72rem"; h.style.fontWeight = "900"; h.style.color = "var(--muted)";
+        h.textContent = label; grid.appendChild(h);
+      });
       for (let i = 0; i < offset; i++) grid.innerHTML += `<div class="cal-cell empty"></div>`;
       for (let d = 1; d <= days; d++) {
         const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        const v = Number(state.deficits[iso] || 0), isFast = !!(state.fastingDays && state.fastingDays[iso]);
+        const v = Number(state.deficits[iso] || 0);
+        const isFast = !!(state.fastingDays && state.fastingDays[iso]);
+        const lossTag = v > 0 ? `−${(v / 7700).toFixed(2)} кг` : "";
         const el = document.createElement("div");
         el.className = `cal-cell ${v > 0 ? "filled has-loss" : ""}`;
-        el.innerHTML = `<span class="cal-day">${d}</span><span class="cal-kcal">${v > 0 ? `−${v}` : (isFast ? "🫧" : "")}</span>`;
-        el.onclick = () => { state.selected = iso; document.getElementById("modalTitle").textContent = iso; document.getElementById("modalDeficit").value = v || ""; document.getElementById("modalFasting").checked = isFast; document.getElementById("dayModal").classList.add("open"); };
+        el.innerHTML = `<span class="cal-day">${d}</span><span class="cal-kcal">${v > 0 ? `−${v}` : (isFast ? "🫧" : "")}</span><span class="cal-loss">${lossTag}</span>`;
+        el.onclick = () => openDay(iso);
         grid.appendChild(el);
       }
     }
 
-    function renderCat() {
-      const lv = catLevel(), xp = Number(state.catXp) || 0;
-      document.getElementById("catLv").textContent = lv; document.getElementById("catXp").textContent = xp;
-      document.getElementById("catXpBar").style.width = `${xp % 100}%`;
-      const wr = document.getElementById("wardrobeRow"); wr.innerHTML = "";
-      WARDROBE.forEach((item) => {
-        const unlocked = lv >= item.lv, active = (state.equipped || []).includes(item.id);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `wardrobe-btn ${unlocked ? "" : "locked"} ${active ? "active" : ""}`;
-        btn.textContent = unlocked ? item.label : `🔒 Ур.${item.lv}`;
-        btn.onclick = () => {
-          if (!unlocked) return toast(`Откроется на уровне ${item.lv}`);
-          const set = new Set(state.equipped || []);
-          if (set.has(item.id)) set.delete(item.id); else set.add(item.id);
-          state.equipped = [...set]; save(); renderCat();
-        };
-        wr.appendChild(btn);
+    function renderStickers() {
+      ["homeStickers", "catStickers"].forEach((id) => {
+        const box = document.getElementById(id); box.innerHTML = "";
+        (state.stickers || ["", "", ""]).forEach((url, i) => {
+          const slot = document.createElement("div"); slot.className = "sticker-slot";
+          slot.innerHTML = url ? `<img src="${url}" alt="" onerror="this.remove()" />` : `<span>＋</span>`;
+          slot.onclick = () => {
+            const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+            inp.onchange = () => { const f = inp.files[0]; if (!f) return; compressImageFile(f, (dataUrl) => { state.stickers[i] = dataUrl; save(); renderStickers(); }); };
+            inp.click();
+          };
+          box.appendChild(slot);
+        });
       });
-      const done = totalDeficit(), unlockedCount = Math.floor((done / GOAL) * 10);
-      document.getElementById("nextRewardBanner").textContent = `Открыто наград: ${unlockedCount} / 10`;
-      const sg = document.getElementById("souvenirsGrid"); sg.innerHTML = "";
-      SOUVENIRS.forEach(([icon, name], i) => {
-        const open = i < unlockedCount, btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `souvenir-card ${open ? "unlocked" : "locked"}`;
-        btn.textContent = `${open ? icon : "🔒"} ${name}`;
-        sg.appendChild(btn);
-      });
+    }
+
+    function renderWeight() {
+      const done = totalDeficit(), left = Math.max(0, GOAL - done), pct = Math.min(100, (done / GOAL) * 100);
+      const step = Math.max(250, Number(state.step) || 600), days = Math.ceil(left / step);
+      const dt = new Date(Date.now() + days * 86400000).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("countdownNum").textContent = left.toLocaleString("ru-RU");
+      document.getElementById("targetDateText").textContent = left === 0 ? "0 — ЦЕЛЬ ✨" : dt.toUpperCase();
+      document.getElementById("pathBar").style.width = `${pct}%`;
+      document.getElementById("pathPct").textContent = `${pct.toFixed(1)}%`;
+      document.getElementById("stepLabel").textContent = step;
+      document.getElementById("stepSlider").value = step;
+      document.getElementById("antiSlipNote").textContent = `Побед: ${state.antiSlip || 0}`;
+      renderFastingGacha();
+
+      const now = Date.now();
+      const week = Object.entries(state.deficits || {}).filter(([d]) => (now - new Date(d + "T12:00:00").getTime()) / 86400000 <= 7).reduce((a, [, b]) => a + (Number(b) || 0), 0);
+      const weekPlan = Math.max(500, Number(state.weekPlan) || 8400);
+      document.getElementById("weekDeficitBig").textContent = `${week > 0 ? "-" : ""}${week.toLocaleString("ru-RU")} ккал`;
+      document.getElementById("weekPlanBar").style.width = `${Math.min(100, (week / weekPlan) * 100)}%`;
+      document.getElementById("weekPlanInput").value = weekPlan;
+
+      const ms = [...(state.measures || [])].sort((a, b) => a.date.localeCompare(b.date));
+      let wText = "0 кг", waistText = "0%", hipsText = "0%";
+      if (ms.length >= 2) {
+        const prev = ms[ms.length - 2], curr = ms[ms.length - 1];
+        if (prev.weight && curr.weight) { const dw = (curr.weight - prev.weight).toFixed(1); wText = `${dw > 0 ? "+" : ""}${dw} кг`; }
+        if (prev.waist && curr.waist) { const dp = (((curr.waist - prev.waist) / prev.waist) * 100).toFixed(1); waistText = `${dp > 0 ? "+" : ""}${dp}%`; }
+        if (prev.hips && curr.hips) { const dp = (((curr.hips - prev.hips) / prev.hips) * 100).toFixed(1); hipsText = `${dp > 0 ? "+" : ""}${dp}%`; }
+      }
+      document.getElementById("weightDeltaText").textContent = wText;
+      document.getElementById("waistPctText").textContent = waistText;
+      document.getElementById("hipsPctText").textContent = hipsText;
+      renderCalendar(); renderStickers();
+    }
+
+    function canMeasure(iso) {
+      const t = new Date(iso + "T12:00:00").getTime();
+      for (const item of state.measures || []) {
+        const diff = Math.abs(t - new Date(item.date + "T12:00:00").getTime()) / 86400000;
+        if (diff < 7) return { ok: false, left: Math.max(1, Math.ceil(7 - diff)) };
+      }
+      return { ok: true, left: 0 };
+    }
+
+    function openDay(iso) {
+      state.selected = iso; save();
+      document.getElementById("modalTitle").textContent = iso;
+      document.getElementById("modalDeficit").value = state.deficits[iso] || "";
+      document.getElementById("modalLossPreview").textContent = `Оценка: −${((Number(state.deficits[iso]) || 0) / 7700).toFixed(2)} кг`;
+      document.getElementById("modalFasting").checked = !!(state.fastingDays && state.fastingDays[iso]);
+      const c = canMeasure(iso);
+      ["modalWeight", "modalWaist", "modalHips"].forEach((id) => { const el = document.getElementById(id); el.value = ""; el.disabled = !c.ok; });
+      document.getElementById("lockMsg").textContent = c.ok ? "Замеры (раз в 7 дней):" : `Следующий замер через ${c.left} дн.`;
+      document.getElementById("dayModal").classList.add("open");
+    }
+
+    function renderMirror() {
       const p = MIRROR_PHRASES[(Number(state.mirrorIdx) || 0) % MIRROR_PHRASES.length];
       document.getElementById("mirrorJp").textContent = p[0];
       document.getElementById("mirrorReading").textContent = `${p[1]} • ${p[2]}`;
       document.getElementById("mirrorRu").textContent = p[3];
     }
 
-    function addKanji(n) { state.kanji = (Number(state.kanji) || 0) + n; state.catXp = (Number(state.catXp) || 0) + n * 10; save(); renderGenki(); renderCat(); }
+    function renderCat() {
+      const lv = catLevel(), xp = Number(state.catXp) || 0, h = new Date().getHours();
+      const night = state.catMode === "night" ? true : state.catMode === "day" ? false : (h >= 18 || h < 6);
+      document.getElementById("nightCap").style.display = night ? "block" : "none";
+      document.getElementById("kittyItem").textContent = night ? "🌙⭐" : "🍓🥛";
+      document.getElementById("catModeText").textContent = night ? "🌙 Ночь" : "☀️ День";
+      document.getElementById("catLv").textContent = lv; document.getElementById("catXp").textContent = xp;
+      document.getElementById("catXpBar").style.width = `${xp % 100}%`;
+      document.getElementById("kittyBubble").textContent = state.bubbleText || "Гамбаттэ! Мы на пути к Токио, ня~ 🍓";
+      const eq = new Set(state.equipped || ["bow"]);
+      document.getElementById("accBow").style.display = eq.has("bow") ? "block" : "none";
+      document.getElementById("accSakura").style.display = eq.has("sakura") ? "block" : "none";
+      document.getElementById("accCrown").style.display = eq.has("crown") ? "block" : "none";
+      document.getElementById("accWand").style.display = eq.has("wand") ? "block" : "none";
+      document.getElementById("dressStrawberry").style.display = eq.has("strawberry") ? "block" : "none";
+      document.getElementById("dressBase").style.display = eq.has("strawberry") ? "none" : "block";
+
+      const wr = document.getElementById("wardrobeRow"); wr.innerHTML = "";
+      let unlockedStageLvl = 1;
+      KITTY_STAGES.forEach((s) => { if (xp >= s.reqXP) unlockedStageLvl = s.lvl; });
+      const curStageLvl = Math.min(unlockedStageLvl, Number(state.kittyStageLvl) || 1);
+      const activeStage = KITTY_STAGES.find((s) => s.lvl === curStageLvl) || KITTY_STAGES[0];
+      const stageEl = document.getElementById("kittyStage");
+      stageEl.classList.remove("loc-room", "loc-harajuku", "loc-asakusa", "loc-tokyo");
+      stageEl.classList.add(activeStage.locClass);
+      document.getElementById("kittyLocationBadge").textContent = activeStage.locName;
+
+      KITTY_STAGES.forEach((item) => {
+        const isUnlocked = xp >= item.reqXP;
+        const btn = document.createElement("button");
+        btn.className = `wardrobe-btn ${isUnlocked ? "" : "locked"} ${item.lvl === curStageLvl ? "active" : ""}`;
+        btn.textContent = isUnlocked ? `✨ ${item.name}` : `🔒 Ур.${item.lvl} (${item.reqXP} XP)`;
+        btn.onclick = () => {
+          if (!isUnlocked) return toast(`Нужно ${item.reqXP} XP для «${item.name}»`);
+          state.kittyStageLvl = item.lvl; save(); renderCat();
+        };
+        wr.appendChild(btn);
+      });
+
+      WARDROBE.forEach((item) => {
+        const unlocked = lv >= item.lv, active = eq.has(item.id), btn = document.createElement("button");
+        btn.className = `wardrobe-btn ${unlocked ? "" : "locked"} ${active ? "active" : ""}`;
+        btn.textContent = unlocked ? item.label : `🔒 Ур.${item.lv}`;
+        btn.onclick = () => {
+          if (!unlocked) return toast(`Откроется на уровне ${item.lv}`);
+          if (eq.has(item.id)) eq.delete(item.id); else eq.add(item.id);
+          state.equipped = [...eq]; save(); renderCat();
+        };
+        wr.appendChild(btn);
+      });
+
+      const done = totalDeficit(), unlockedCount = Math.floor((done / GOAL) * 10), nextIdx = Math.min(SOUVENIRS.length - 1, unlockedCount);
+      const leftForNext = Math.max(0, Math.round((nextIdx + 1) * (GOAL / 10) - done));
+      document.getElementById("nextRewardBanner").textContent = unlockedCount >= SOUVENIRS.length
+        ? "👑 Все 10 наград открыты! Токио ждёт!"
+        : `До «${SOUVENIRS[nextIdx][1]} ${SOUVENIRS[nextIdx][0]}» осталось ${leftForNext.toLocaleString("ru-RU")} ✨`;
+
+      const sg = document.getElementById("souvenirsGrid"); sg.innerHTML = "";
+      SOUVENIRS.forEach(([icon, name], i) => {
+        const open = i < unlockedCount, btn = document.createElement("button");
+        btn.className = `souvenir-card ${open ? "unlocked" : "locked"}`;
+        btn.textContent = `${open ? icon : "🔒"} ${name}`;
+        btn.onclick = () => { if (!open) return toast(`Откроется на ${(i + 1) * 10}%`); document.getElementById("kittyItem").textContent = icon; setKittyMood(`Смотри, ${name} ${icon}`); };
+        sg.appendChild(btn);
+      });
+      renderMirror();
+    }
+
+    function renderDailyQuote() {
+      const today = getTodayIso();
+      const textEl = document.getElementById("dailyQuoteText");
+      const authorEl = document.getElementById("dailyQuoteAuthor");
+      const sourceEl = document.getElementById("dailyQuoteSource");
+      const btnEl = document.getElementById("dailyQuoteBtn");
+      if (state.dailyQuoteDate === today && typeof state.dailyQuoteIdx === "number") {
+        const q = DAILY_QUOTES[state.dailyQuoteIdx % DAILY_QUOTES.length];
+        textEl.textContent = `«${q.text}»`; authorEl.textContent = `— ${q.author}`; sourceEl.textContent = q.source;
+        btnEl.textContent = "♡ Цитата на сегодня открыта ♡";
+      } else {
+        textEl.textContent = "Нажми на кнопку ниже, чтобы открыть цитату на сегодня 🌸";
+        authorEl.textContent = ""; sourceEl.textContent = ""; btnEl.textContent = "♡ Открыть цитату дня ♡";
+      }
+    }
+
+    function renderWordTapper() {
+      const t7 = Number(state.wordTap7) || 0, oz = Number(state.ozonTaps) || 0;
+      document.getElementById("wordSevenCounter").textContent = `Тап: ${t7} / 7`;
+      document.getElementById("ozonBonusLabel").textContent = `Антистресс-бонус: ${oz} / 100 тапов 🎁`;
+      document.getElementById("ozonBonusBar").style.width = `${Math.min(100, oz)}%`;
+    }
+
     function renderGenki() {
       const k = Number(state.kanji) || 0;
       document.getElementById("kanjiVal").textContent = k;
+      document.getElementById("jlptLabel").textContent = `JLPT N5: ${Math.min(100, Math.round(k))}% • N4: ${Math.min(100, Math.round(k / 3))}%`;
       document.getElementById("jlptBar").style.width = `${Math.min(100, Math.round(k / 3))}%`;
-      const w = ALL_WORDS[(Number(state.wordIdx) || 0) % ALL_WORDS.length];
+      const w = WORDS[(Number(state.wordIdx) || 0) % WORDS.length];
+      document.querySelector("#wordBox .mochi-tap-icon").textContent = w.emoji || "🍡";
       document.getElementById("wordJp").textContent = w.jp;
       document.getElementById("wordSub").textContent = `${w.hira} • ${w.romaji}`;
       document.getElementById("wordRu").textContent = w.ru;
-      document.getElementById("wordSevenCounter").textContent = `Тап: ${state.wordTap7 || 0} / 7`;
-      document.getElementById("ozonBonusLabel").textContent = `Антистресс-бонус: ${state.ozonTaps || 0} / 100 тапов 🎁`;
-      document.getElementById("ozonBonusBar").style.width = `${Math.min(100, state.ozonTaps || 0)}%`;
+      renderWordTapper();
       const hg = document.getElementById("heartsGrid"); hg.innerHTML = "";
       for (let i = 1; i <= 24; i++) {
         const done = (state.genki || []).includes(i), btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `heart-pill ${done ? "done" : ""}`;
-        btn.textContent = `${done ? "💖" : "♡"} ${i}`;
-        btn.onclick = (e) => {
-          const willComplete = !done;
+        btn.className = `heart-pill ${done ? "done" : ""}`; btn.textContent = `${done ? "💖" : "♡"} ${i}`;
+        btn.onclick = () => {
           state.genki = done ? state.genki.filter((x) => x !== i) : [...state.genki, i];
-          save(); renderGenki();
-          if (willComplete) triggerHeartBurst(hg.children[i - 1], e.clientX, e.clientY);
+          if (!done) { state.catXp = (state.catXp || 0) + 20; setKittyMood(`Урок ${i} выучен! Сугой~ 🌸`); }
+          save(); renderGenki(); renderCat();
         };
         hg.appendChild(btn);
       }
     }
 
     let activeMoodIndex = 0;
+    function renderTicket(pct) {
+      const card = document.getElementById("ticketCard");
+      const statusEl = document.getElementById("ticketStatus");
+      document.getElementById("ticketPct").textContent = `${Math.round(pct)}%`;
+      document.getElementById("ticketPassengerName").textContent = state.passengerName || "Принцесса Сакуры 🌸";
+      card.classList.remove("tier-mid", "tier-gold");
+      if (pct >= 100) {
+        card.classList.add("tier-gold"); statusEl.textContent = "ОПЛАЧЕНО • СЧАСТЛИВОГО ПУТИ! 🇯🇵👑";
+        if (!state.ticketCelebrated) { state.ticketCelebrated = true; save(); launchTicketFireworks(); toast("Билет в Токио оплачен! 🎆"); }
+      } else if (pct >= 50) {
+        state.ticketCelebrated = false; card.classList.add("tier-mid"); statusEl.textContent = "ПОЧТИ В РУКАХ! ✨💖";
+      } else {
+        state.ticketCelebrated = false; statusEl.textContent = "БРОНИРОВАНИЕ МЕЧТЫ... ⏳";
+      }
+    }
+
     function renderJapan() {
       const s = Number(state.japanSaved) || 0, pct = Math.min(100, (s / JAPAN_GOAL) * 100);
       document.getElementById("japanText").textContent = `${s.toLocaleString("ru-RU")} / 100 000 ₽ (${Math.round(pct)}%)`;
@@ -1226,238 +1561,308 @@
       document.getElementById("metroTrain").style.left = `${pct}%`;
       const stBox = document.getElementById("metroStations"); stBox.innerHTML = "";
       METRO_STATIONS.forEach((st, idx) => {
-        const reached = s >= st.amt;
-        stBox.innerHTML += `<div class="metro-station ${idx % 2 === 0 ? "top" : "bottom"} ${reached ? "reached" : ""}"><div class="metro-label">${st.name}<span class="metro-amt">${st.amt / 1000}к</span></div><div class="metro-dot">${reached ? "💖" : st.icon}</div></div>`;
+        const reached = s >= st.amt, pos = idx % 2 === 0 ? "top" : "bottom";
+        const el = document.createElement("div");
+        el.className = `metro-station ${pos} ${reached ? "reached" : ""}`;
+        el.innerHTML = `<div class="metro-label">${st.name}<span class="metro-amt">${st.amt / 1000}к</span></div><div class="metro-dot">${reached ? "💖" : st.icon}</div>`;
+        stBox.appendChild(el);
       });
-      document.getElementById("ticketPct").textContent = `${Math.round(pct)}%`;
-      document.getElementById("ticketPassengerName").textContent = state.passengerName || "Принцесса Сакуры 🌸";
-      const card = document.getElementById("ticketCard");
-      card.classList.remove("tier-mid", "tier-gold");
-      if (pct >= 100) card.classList.add("tier-gold"); else if (pct >= 50) card.classList.add("tier-mid");
-
+      renderTicket(pct);
+      state.mood = normalizeMood(state.mood);
       const mg = document.getElementById("moodGrid"); mg.innerHTML = "";
       state.mood.forEach((m, i) => {
-        const preset = MOOD_PRESETS[i] || MOOD_PRESETS[0], c = document.createElement("div");
-        c.className = "mood-card"; c.style.background = preset.grad;
-        c.innerHTML = `
-          <div class="mood-sticker-bg">${preset.sticker}</div>
-          ${m.url ? `<img src="${m.url}" alt="${m.label}" onerror="this.remove()" />` : ""}
-          <div class="mood-actions">
-            <button type="button" class="mood-mini-btn mood-pick">📷 Галерея</button>
-            ${m.url ? `<button type="button" class="mood-mini-btn mood-del">✕</button>` : `<span></span>`}
-          </div>
-          <div class="mood-cap"><span>${m.label}</span><span>${m.url ? "✓" : "+"}</span></div>
-        `;
-        c.querySelector(".mood-pick").onclick = (ev) => {
-          ev.stopPropagation();
-          pickGalleryImage((dataUrl) => { state.mood[i].url = dataUrl; save(); renderJapan(); toast("Фото добавлено в мудборд ✨"); });
-        };
-        const delBtn = c.querySelector(".mood-del");
-        if (delBtn) delBtn.onclick = (ev) => { ev.stopPropagation(); state.mood[i].url = ""; save(); renderJapan(); toast("Фото удалено"); };
-        c.onclick = () => {
+        const preset = MOOD_PRESETS[i] || MOOD_PRESETS[0], card = document.createElement("div");
+        card.className = "mood-card"; card.style.background = preset.grad;
+        card.innerHTML = `<div class="mood-sticker-bg">${preset.sticker}</div>${m.url ? `<img src="${m.url}" alt="${m.label}" onerror="this.remove()" />` : ""}${m.url ? `<button type="button" class="mood-clear" title="Удалить">×</button>` : ""}<div class="mood-cap">${m.label}</div>`;
+        const clr = card.querySelector(".mood-clear");
+        if (clr) clr.onclick = (ev) => { ev.stopPropagation(); state.mood[i].url = ""; save(); renderJapan(); toast("Удалено"); };
+        card.onclick = () => {
           activeMoodIndex = i;
           document.getElementById("moodModalTitle").textContent = `Мудборд • ${m.label}`;
           document.getElementById("moodUrlInput").value = m.url && !m.url.startsWith("data:") ? m.url : "";
           document.getElementById("moodModal").classList.add("open");
         };
-        mg.appendChild(c);
+        mg.appendChild(card);
       });
     }
 
+    const GP_DECK = [
+      { cat: "Лекции", text: "Лакшми Нараяна Дас (1 выпуск)" }, { cat: "Лекции", text: "Леонид Тугутов (1 выпуск)" },
+      { cat: "Лекции", text: "Вита Катарсис (1 видео/подкаст)" }, { cat: "YouTube", text: "Посмотреть интересное видео на YouTube" },
+      { cat: "Японский", text: "Прописывать кандзи (5–10 иероглифов)" }, { cat: "Японский", text: "Учить новую лексику (7–10 слов)" },
+      { cat: "Отдых", text: "Посмотреть сериал, фильм или аниме" }
+    ];
+    const GP_MENU_3 = ["🍓 Нежный творожный сырок с чаем", "🥄 Воздушный йогурт", "🍪 Хрустящее печенье"];
+    const GP_MENU_4 = ["☕️ Чашка тёплого какао с зефирками", "🥤 Молочный коктейль", "🍨 Шарик мороженого"];
+    const GP_MENU_5 = ["👑 Королевский дуэт: какао и сырок", "🎀 Сладкий каприз: мороженое"];
+
+    function gpRank(streak) {
+      if (streak >= 14) return "Королева Чаепития";
+      if (streak >= 7) return "Принцесса Будуара";
+      if (streak >= 3) return "Милая Лолита";
+      return "Фарфоровая куколка";
+    }
+    function rollWalk() {
+      const steps = Math.floor(Math.random() * 31) * 500;
+      if (steps === 0) return { steps: 0, stars: 5, label: "День в кроватке! 🛏", rarity: "Легендарно 5★" };
+      if (steps <= 8500) return { steps, stars: 3, label: `${steps.toLocaleString("ru-RU")} шагов`, rarity: "Прогулка 3★" };
+      if (steps <= 13000) return { steps, stars: 4, label: `${steps.toLocaleString("ru-RU")} шагов`, rarity: "Редко 4★" };
+      return { steps, stars: 5, label: `${steps.toLocaleString("ru-RU")} шагов`, rarity: "Легендарно 5★" };
+    }
+    function rollTreat(pity3) {
+      let stars = 3;
+      if (pity3 >= 4) stars = Math.random() < 0.65 ? 4 : 5;
+      else { const r = Math.random(); stars = r < 0.55 ? 3 : (r < 0.85 ? 4 : 5); }
+      const pool = stars === 5 ? GP_MENU_5 : (stars === 4 ? GP_MENU_4 : GP_MENU_3);
+      return { stars, name: pool[Math.floor(Math.random() * pool.length)] };
+    }
     function renderPrincess() {
       const gp = state.princess;
       document.getElementById("gpStreakTitle").textContent = `👑 ${gp.streak} дней подряд`;
-      document.getElementById("gpWalkVal").textContent = gp.walk ? gp.walk.label : "— шагов";
-      document.getElementById("gpBoudoirVal").textContent = gp.boudoir ? gp.boudoir.text : "—";
+      document.getElementById("gpStreakRank").textContent = gpRank(gp.streak);
       document.getElementById("gpWalkCard").classList.toggle("done", !!gp.walkDone);
+      document.getElementById("gpWalkBadge").textContent = gp.walk ? gp.walk.rarity : "3★ / 4★ / 5★";
+      document.getElementById("gpWalkVal").textContent = gp.walk ? gp.walk.label : "— шагов";
+      document.getElementById("gpWalkCheckBtn").textContent = gp.walkDone ? "💖 Выполнено 🩰" : "♡ Выполнено 🩰";
+      document.getElementById("gpWalkCheckBtn").classList.toggle("checked", !!gp.walkDone);
       document.getElementById("gpBoudoirCard").classList.toggle("done", !!gp.boudoirDone);
-      const walkBtn = document.getElementById("gpWalkCheckBtn");
-      const bBtn = document.getElementById("gpBoudoirCheckBtn");
-      walkBtn.classList.toggle("checked", !!gp.walkDone);
-      walkBtn.textContent = gp.walkDone ? "💖 Выполнено 🩰" : "♡ Выполнено 🩰";
-      bBtn.classList.toggle("checked", !!gp.boudoirDone);
-      bBtn.textContent = gp.boudoirDone ? "💖 Выполнено 🌸" : "♡ Выполнено 🌸";
-      const ready = !!(gp.walk && gp.boudoir && gp.walkDone && gp.boudoirDone && !gp.treat);
-      document.getElementById("gpOpenMenuBtn").disabled = !ready;
-      document.getElementById("gpMenuResult").innerHTML = gp.treat ? `<strong>${"★".repeat(gp.treat.stars)} ${gp.treat.name}</strong>` : "";
+      document.getElementById("gpBoudoirBadge").textContent = gp.boudoir ? gp.boudoir.cat : "Будуар";
+      document.getElementById("gpBoudoirVal").textContent = gp.boudoir ? gp.boudoir.text : "—";
+      document.getElementById("gpBoudoirCheckBtn").textContent = gp.boudoirDone ? "💖 Выполнено 🌸" : "♡ Выполнено 🌸";
+      document.getElementById("gpBoudoirCheckBtn").classList.toggle("checked", !!gp.boudoirDone);
+      const bothReady = !!(gp.walk && gp.boudoir && gp.walkDone && gp.boudoirDone);
+      const menuBtn = document.getElementById("gpOpenMenuBtn");
+      menuBtn.disabled = !!gp.treat || !bothReady;
+      menuBtn.textContent = gp.treat ? "👑 Шкатулка открыта на сегодня" : (bothReady ? "🍰 Открыть шкатулку угощений!" : "🔒 Запечатано лентой до выполнения дел");
+      document.getElementById("gpMenuResult").innerHTML = gp.treat
+        ? `<div style="padding:12px;border-radius:20px;border:2px solid #E2B67A;background:#FFF5F9;font-weight:900;">${"★".repeat(gp.treat.stars)} ${gp.treat.name}</div>`
+        : "";
       const histBox = document.getElementById("gpHistoryList");
       histBox.style.display = gp.historyOpen ? "block" : "none";
-      histBox.innerHTML = gp.history.length ? gp.history.slice(0, 8).map((h) => `<div class="gp-history-item">${h.date}: ${h.treat}</div>`).join("") : `<div class="muted" style="text-align:center;">Пока пусто</div>`;
+      histBox.innerHTML = gp.history.length
+        ? gp.history.slice(0, 12).map((h) => `<div class="gp-history-item"><strong>${h.date}</strong> • ${"★".repeat(h.stars)} ${h.treat}</div>`).join("")
+        : `<div class="muted" style="text-align:center;">Пока нет открытых угощений</div>`;
     }
 
-    function updateDiaryHeader() {
-      const now = new Date(), h = now.getHours();
-      document.getElementById("diaryGreeting").textContent = h < 12 ? "☀️ Доброе утро, принцесса" : (h < 18 ? "🌸 Добрый день, принцесса" : "🌙 Добрый вечер, принцесса");
-      document.getElementById("diaryDatePill").textContent = "📅 " + now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
-      try { document.getElementById("tokyoClockPill").textContent = "🗼 Токио: " + new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit" }).format(now); } catch {}
+    function openPrincessStats() {
+      const gp = state.princess, st = gp.stats;
+      document.getElementById("gpStatDays").textContent = st.closedDays || 0;
+      document.getElementById("gpStatSteps").textContent = (st.totalSteps || 0).toLocaleString("ru-RU");
+      document.getElementById("gpStatStars").textContent = `${st.s3 || 0} / ${st.s4 || 0} / ${st.s5 || 0}`;
+      const entries = Object.entries(st.counts || {}).sort((a, b) => b[1] - a[1]);
+      document.getElementById("gpStatTop").textContent = entries.length ? `${entries[0][0]} (${entries[0][1]})` : "—";
+      document.getElementById("gpDiaryFeed").innerHTML = gp.history.length
+        ? gp.history.map((h) => `<div class="gp-history-item"><div><strong>${h.date}</strong> — ${h.done ? "💖 Выполнено" : "⏳ Не завершено"}</div><div class="muted">🩰 ${h.walk || "—"} • 🌸 ${h.boudoir || "—"} • 🍰 ${h.treat || "—"}</div></div>`).join("")
+        : `<div class="muted" style="text-align:center;">Записей в дневнике пока нет</div>`;
+      document.getElementById("gpStatsModal").classList.add("open");
     }
 
+    function addKanji(n) {
+      state.kanji = (Number(state.kanji) || 0) + n; state.catXp = (Number(state.catXp) || 0) + n * 10;
+      setKittyMood(`+${n} кандзи! Умничка, ня~ ✨`); save(); renderGenki(); renderCat();
+    }
+
+    // Event bindings
+    document.querySelectorAll(".modal-backdrop").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); }));
     document.querySelectorAll(".tab-btn").forEach((b) => b.onclick = () => {
       document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
       document.querySelectorAll(".panel").forEach((x) => x.classList.remove("active"));
       b.classList.add("active"); document.getElementById(`tab-${b.dataset.tab}`).classList.add("active");
     });
-    document.getElementById("heroGalleryBtn").onclick = () => pickGalleryImage((dataUrl) => { state.heroPhoto = dataUrl; save(); renderHeroPhoto(); toast("Фото дня обновлено ✨"); });
-    document.getElementById("heroUrlBtn").onclick = () => {
-      const u = prompt("Вставь ссылку на фото или GIF:");
-      if (!u || !u.trim()) return;
-      state.heroPhoto = u.trim(); save(); renderHeroPhoto(); toast("Ссылка сохранена ✨");
-    };
-    document.getElementById("heroClearBtn").onclick = () => { state.heroPhoto = ""; save(); renderHeroPhoto(); toast("Фото удалено"); };
-
     document.getElementById("themeSelect").onchange = (e) => { state.theme = e.target.value; save(); applyBg(); };
-    document.getElementById("openBgBtn").onclick = () => document.getElementById("bgModal").classList.add("open");
-    document.getElementById("bgCloseBtn").onclick = () => document.getElementById("bgModal").classList.remove("open");
-    document.getElementById("bgSaveBtn").onclick = () => { const u = document.getElementById("bgUrlInput").value.trim(); if (u) state.bgUrl = u; state.bgBlur = Number(document.getElementById("bgBlurRange").value); state.bgDim = Number(document.getElementById("bgDimRange").value); save(); applyBg(); document.getElementById("bgModal").classList.remove("open"); };
+    document.getElementById("openBgBtn").onclick = () => {
+      document.getElementById("bgUrlInput").value = state.bgUrl.startsWith("data:") ? "" : (state.bgUrl || "");
+      document.getElementById("bgBlurRange").value = state.bgBlur || 0; document.getElementById("bgDimRange").value = state.bgDim || 0;
+      document.getElementById("blurVal").textContent = state.bgBlur || 0; document.getElementById("dimVal").textContent = state.bgDim || 0;
+      document.getElementById("bgModal").classList.add("open");
+    };
+    document.getElementById("bgBlurRange").oninput = (e) => { state.bgBlur = Number(e.target.value); document.getElementById("blurVal").textContent = state.bgBlur; applyBg(); };
+    document.getElementById("bgDimRange").oninput = (e) => { state.bgDim = Number(e.target.value); document.getElementById("dimVal").textContent = state.bgDim; applyBg(); };
+    document.getElementById("bgFileInput").onchange = (e) => { const f = e.target.files[0]; if (!f) return; compressImageFile(f, (dataUrl) => { state.bgUrl = dataUrl; applyBg(); }); };
+    document.getElementById("bgSaveBtn").onclick = () => { const url = document.getElementById("bgUrlInput").value.trim(); if (url) state.bgUrl = url; save(); applyBg(); document.getElementById("bgModal").classList.remove("open"); toast("Фон сохранён"); };
     document.getElementById("bgClearBtn").onclick = () => { state.bgUrl = ""; state.bgBlur = 0; state.bgDim = 0; save(); applyBg(); document.getElementById("bgModal").classList.remove("open"); };
-    document.getElementById("bgFileInput").onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) compressImageFile(f, (d) => { state.bgUrl = d; applyBg(); }); };
+    document.getElementById("bgCloseBtn").onclick = () => document.getElementById("bgModal").classList.remove("open");
 
     document.getElementById("stepSlider").oninput = (e) => { state.step = Number(e.target.value); save(); renderWeight(); };
-    document.getElementById("antiSlipBtn").onclick = (e) => {
-      state.antiSlip = (state.antiSlip || 0) + 1;
-      state.catXp = (state.catXp || 0) + 50;
-      save(); renderWeight(); renderCat();
-      triggerHeartBurst(e.currentTarget, e.clientX, e.clientY);
-      toast("Победа! +50 XP 💖");
-    };
+    document.getElementById("weekPlanInput").onchange = (e) => { state.weekPlan = Math.max(500, Number(e.target.value) || 8400); save(); renderWeight(); };
+    document.getElementById("antiSlipBtn").onclick = () => { state.antiSlip = (state.antiSlip || 0) + 1; state.catXp = (state.catXp || 0) + 50; setKittyMood("Ураа! Ты супер-сильная, ня~ 💖"); save(); renderWeight(); renderCat(); toast("Ня~ +50 XP 💖"); };
+    document.getElementById("prevM").onclick = () => { if (state.calMonth === 0) { state.calMonth = 11; state.calYear--; } else state.calMonth--; save(); renderCalendar(); };
+    document.getElementById("nextM").onclick = () => { if (state.calMonth === 11) { state.calMonth = 0; state.calYear++; } else state.calMonth++; save(); renderCalendar(); };
+    document.getElementById("modalDeficit").addEventListener("input", (e) => {
+      document.getElementById("modalLossPreview").textContent = `Оценка: −${((Number(e.target.value) || 0) / 7700).toFixed(2)} кг`;
+    });
     document.getElementById("modalClose").onclick = () => document.getElementById("dayModal").classList.remove("open");
-    document.getElementById("modalSave").onclick = () => { const iso = state.selected; state.deficits[iso] = Number(document.getElementById("modalDeficit").value) || 0; state.fastingDays[iso] = document.getElementById("modalFasting").checked; save(); document.getElementById("dayModal").classList.remove("open"); renderWeight(); };
-    document.getElementById("addFastingDayBtn").onclick = () => { state.fastingBonusDays = (state.fastingBonusDays || 0) + 1; save(); renderWeight(); };
-    document.getElementById("removeFastingDayBtn").onclick = () => { state.fastingBonusDays = Math.max(0, (state.fastingBonusDays || 0) - 1); save(); renderWeight(); };
-    document.getElementById("gachaSpinBtn").onclick = () => {
-      if (getFastingDaysCount() < 20) return toast("Нужно 20 дней голодания 🔒");
-      const machine = document.getElementById("gachaMachine");
-      machine.classList.add("spinning");
-      setTimeout(() => {
-        machine.classList.remove("spinning");
-        state.gachaPrize = RB_SWEETS[Math.floor(Math.random() * RB_SWEETS.length)];
-        save(); renderFastingGacha();
-        const rev = document.getElementById("gachaRevealBox");
-        rev.classList.remove("reveal-pop"); void rev.offsetWidth; rev.classList.add("reveal-pop");
-        launchGachaSalvo();
-        toast(`Выпало: ${state.gachaPrize} 🎀`);
-      }, 650);
+    document.getElementById("modalSave").onclick = () => {
+      const iso = state.selected, def = Number(document.getElementById("modalDeficit").value) || 0;
+      state.deficits[iso] = def; state.fastingDays = state.fastingDays || {}; state.fastingDays[iso] = !!document.getElementById("modalFasting").checked;
+      const c = canMeasure(iso), w = Number(document.getElementById("modalWeight").value) || 0, wa = Number(document.getElementById("modalWaist").value) || 0, h = Number(document.getElementById("modalHips").value) || 0;
+      if (c.ok && (w || wa || h)) state.measures.push({ date: iso, weight: w, waist: wa, hips: h });
+      if (def > 0) setKittyMood("Ураа! Мы на шаг ближе к Токио, ня~ 🍓");
+      save(); document.getElementById("dayModal").classList.remove("open"); renderWeight(); renderCat(); toast("Сохранено");
     };
 
-    document.getElementById("petBtn").onclick = () => { state.catXp = (state.catXp || 0) + 15; save(); renderCat(); };
-    document.getElementById("mochiBtn").onclick = () => { state.catXp = (state.catXp || 0) + 25; save(); renderCat(); };
-    document.getElementById("mirrorBtn").onclick = () => { state.mirrorIdx = (state.mirrorIdx || 0) + 1; state.catXp = (state.catXp || 0) + 10; save(); renderCat(); };
-    document.getElementById("dailyQuoteBtn").onclick = () => { const q = DAILY_QUOTES[Math.floor(Math.random() * DAILY_QUOTES.length)]; document.getElementById("dailyQuoteText").textContent = `«${q.text}»`; document.getElementById("dailyQuoteAuthor").textContent = `— ${q.author}`; document.getElementById("dailyQuoteSource").textContent = q.source; };
+    document.getElementById("addFastingDayBtn").onclick = () => { state.fastingBonusDays = (Number(state.fastingBonusDays) || 0) + 1; save(); renderWeight(); toast("+1 день голодания 🫧"); };
+    document.getElementById("removeFastingDayBtn").onclick = () => {
+      const iso = state.selected;
+      if (state.fastingDays && state.fastingDays[iso]) state.fastingDays[iso] = false;
+      else if ((Number(state.fastingBonusDays) || 0) > 0) state.fastingBonusDays = Number(state.fastingBonusDays) - 1;
+      save(); renderWeight(); toast("−1 день голодания");
+    };
+    document.getElementById("fastingGoalInput").onchange = (e) => { state.fastingGoal = Math.max(1, Math.min(60, Number(e.target.value) || 20)); save(); renderFastingGacha(); };
+    document.getElementById("gachaSpinBtn").onclick = () => {
+      const days = getFastingDaysCount();
+      if (days < 20) return toast(`Нужно 20 дней голодания (сейчас ${days}) 🔒`);
+      const machine = document.getElementById("gachaMachine"); machine.classList.add("spinning");
+      document.getElementById("gachaStatusSlot").textContent = "🎀 Капсулы прыгают...";
+      setTimeout(() => {
+        state.gachaPrize = RB_SWEETS[Math.floor(Math.random() * RB_SWEETS.length)];
+        save(); machine.classList.remove("spinning"); renderFastingGacha(); launchTicketFireworks(); toast(`Выпало: ${state.gachaPrize} 🎀`);
+      }, 780);
+    };
+
+    document.getElementById("petBtn").onclick = () => { state.catXp = (state.catXp || 0) + 15; setKittyMood("Мур~ Так приятно! ♡"); save(); renderCat(); };
+    document.getElementById("mochiBtn").onclick = () => { state.catXp = (state.catXp || 0) + 25; setKittyMood("Вкусный моти! Спасибо~ 🍡"); save(); renderCat(); };
+    document.getElementById("toggleDayNightBtn").onclick = () => { const o = ["auto", "day", "night"]; state.catMode = o[(o.indexOf(state.catMode) + 1) % 3]; save(); renderCat(); };
+    document.getElementById("mirrorBtn").onclick = () => {
+      const glass = document.getElementById("mirrorGlass"); glass.classList.add("sparkle");
+      state.mirrorIdx = (Number(state.mirrorIdx) || 0) + 1; state.catXp = (state.catXp || 0) + 10; save();
+      setTimeout(() => { renderMirror(); renderCat(); glass.classList.remove("sparkle"); }, 180);
+      toast("Зеркальце сияет! +10 XP ✨");
+    };
+
+    document.getElementById("dailyQuoteBtn").onclick = () => {
+      const today = getTodayIso();
+      if (state.dailyQuoteDate === today && typeof state.dailyQuoteIdx === "number") return toast("Сегодняшняя цитата уже открыта 🌸");
+      state.dailyQuoteDate = today; state.dailyQuoteIdx = Math.floor(Math.random() * DAILY_QUOTES.length);
+      state.catXp = (Number(state.catXp) || 0) + 15; save(); renderDailyQuote(); renderCat(); toast("Цитата дня открыта! +15 XP 🌸");
+    };
+
     document.getElementById("wordBox").addEventListener("pointerdown", (e) => {
-      state.wordTap7 = ((state.wordTap7 || 0) + 1) % 7;
-      state.ozonTaps = ((state.ozonTaps || 0) + 1) % 100;
-      if (state.wordTap7 === 0) state.wordIdx = (state.wordIdx + 1) % ALL_WORDS.length;
-      pushSpark({ x: e.clientX || innerWidth / 2, y: e.clientY || innerHeight / 2, vx: (Math.random() - 0.5) * 3, vy: -2.2, glyph: "✨", life: 1 });
-      save(); renderGenki();
+      const box = e.currentTarget;
+      const pop = document.createElement("div"); pop.className = "tap-float"; pop.textContent = "+1 🌸 ✨";
+      pop.style.left = `${e.clientX || innerWidth / 2}px`; pop.style.top = `${e.clientY || innerHeight / 2}px`;
+      document.body.appendChild(pop); setTimeout(() => pop.remove(), 800);
+      state.wordTap7 = (Number(state.wordTap7) || 0) + 1;
+      state.ozonTaps = (Number(state.ozonTaps) || 0) + 1;
+      state.catXp = (Number(state.catXp) || 0) + 1;
+      if (state.wordTap7 >= 7) { state.wordTap7 = 0; state.wordIdx = ((Number(state.wordIdx) || 0) + 1) % WORDS.length; renderGenki(); }
+      if (state.ozonTaps >= 100) { state.ozonTaps = 0; state.catXp = (Number(state.catXp) || 0) + 50; launchTicketFireworks(); toast("100 тапов! +50 XP! 🌸"); }
+      save(); renderWordTapper(); renderCat();
     });
-    document.getElementById("nextWordBtn").onclick = () => { state.wordIdx = (state.wordIdx + 1) % ALL_WORDS.length; save(); renderGenki(); };
-    document.getElementById("japanAddBtn").onclick = () => { const v = Number(document.getElementById("japanInput").value) || 0; if (!v) return; state.japanSaved = (state.japanSaved || 0) + v; document.getElementById("japanInput").value = ""; save(); renderJapan(); };
-    document.getElementById("ticketFireworkBtn").onclick = () => { launchGachaSalvo(); toast("Салют запущен! ✨"); };
-    document.getElementById("moodGalleryBtn").onclick = () => pickGalleryImage((dataUrl) => { state.mood[activeMoodIndex].url = dataUrl; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); toast("Фото добавлено ✨"); });
-    document.getElementById("moodSaveBtn").onclick = () => { const u = document.getElementById("moodUrlInput").value.trim(); if (u) state.mood[activeMoodIndex].url = u; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); };
+    document.getElementById("nextWordBtn").onclick = () => { state.wordIdx = ((Number(state.wordIdx) || 0) + 1) % WORDS.length; save(); renderGenki(); };
+
+    document.getElementById("japanAddBtn").onclick = () => {
+      const add = Number(document.getElementById("japanInput").value) || 0; if (!add) return;
+      state.japanSaved = (Number(state.japanSaved) || 0) + add; document.getElementById("japanInput").value = "";
+      setKittyMood("Поезд едет дальше! Скоро Токио~ 🚄"); save(); renderJapan(); renderCat(); toast("Добавлено");
+    };
+    document.getElementById("ticketPassengerBtn").onclick = () => {
+      document.getElementById("passengerInput").value = state.passengerName || "Принцесса Сакуры 🌸";
+      document.getElementById("passengerModal").classList.add("open");
+    };
+    document.getElementById("passengerSaveBtn").onclick = () => {
+      const next = document.getElementById("passengerInput").value.trim();
+      if (next) { state.passengerName = next; save(); renderJapan(); toast("Имя пассажира обновлено 🎫"); }
+      document.getElementById("passengerModal").classList.remove("open");
+    };
+    document.getElementById("passengerCloseBtn").onclick = () => document.getElementById("passengerModal").classList.remove("open");
+    document.getElementById("ticketFireworkBtn").onclick = () => { launchTicketFireworks(); toast("Салют билета запущен! ✨"); };
+
+    document.getElementById("moodGalleryBtn").onclick = () => {
+      const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+      inp.onchange = () => { const f = inp.files[0]; if (!f) return; compressImageFile(f, (dataUrl) => { state.mood[activeMoodIndex].url = dataUrl; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); toast("Фото добавлено"); }); };
+      inp.click();
+    };
+    document.getElementById("moodSaveBtn").onclick = () => { const url = document.getElementById("moodUrlInput").value.trim(); if (url) state.mood[activeMoodIndex].url = url; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); toast("Сохранено"); };
     document.getElementById("moodCloseBtn").onclick = () => document.getElementById("moodModal").classList.remove("open");
 
-    document.getElementById("gpSpinWalkBtn").onclick = () => { const s = Math.floor(Math.random() * 31) * 500; state.princess.walk = { steps: s, label: `${s.toLocaleString("ru-RU")} шагов` }; state.princess.walkDone = false; save(); renderPrincess(); launchFireworks(innerWidth * 0.35, innerHeight * 0.55, 14); };
-    document.getElementById("gpSpinBoudoirBtn").onclick = () => { state.princess.boudoir = GP_DECK[Math.floor(Math.random() * GP_DECK.length)]; state.princess.boudoirDone = false; save(); renderPrincess(); launchFireworks(innerWidth * 0.65, innerHeight * 0.55, 14); };
-    document.getElementById("gpWalkCheckBtn").onclick = (e) => {
-      if (!state.princess.walk) return toast("Сначала крути шаги 🩰");
-      const next = !state.princess.walkDone;
-      state.princess.walkDone = next; save(); renderPrincess();
-      if (next) triggerHeartBurst(e.currentTarget, e.clientX, e.clientY);
+    document.getElementById("exportBtn").onclick = () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      const a = document.createElement("a"); a.href = url; a.download = "kawaii_tokyo_tracker.json"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
-    document.getElementById("gpBoudoirCheckBtn").onclick = (e) => {
-      if (!state.princess.boudoir) return toast("Сначала крути дело 🎀");
-      const next = !state.princess.boudoirDone;
-      state.princess.boudoirDone = next; save(); renderPrincess();
-      if (next) triggerHeartBurst(e.currentTarget, e.clientX, e.clientY);
+    const importFile = document.getElementById("importFile");
+    document.getElementById("importBtn").onclick = () => importFile.click();
+    importFile.onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+      r.onload = () => {
+        try {
+          const p = JSON.parse(r.result);
+          state = { ...defaultState(), ...p, mood: normalizeMood(p.mood) };
+          save(); applyBg(); renderWeight(); renderCat(); renderGenki(); renderJapan(); renderDailyQuote(); renderPrincess(); toast("Загружено");
+        } catch { toast("Ошибка JSON"); }
+      };
+      r.readAsText(f);
     };
-    document.getElementById("gpOpenMenuBtn").onclick = () => {
-      const stars = Math.random() < 0.6 ? 3 : (Math.random() < 0.8 ? 4 : 5);
-      const pool = stars === 5 ? GP_MENU_5 : (stars === 4 ? GP_MENU_4 : GP_MENU_3);
-      const treat = pool[Math.floor(Math.random() * pool.length)];
-      state.princess.treat = { stars, name: treat };
-      state.princess.streak += 1;
-      state.princess.history.unshift({ date: getTodayIso(), treat });
-      save(); renderPrincess();
-      launchGachaSalvo();
-      toast(`Открыто: ${treat} (${stars}★) 🍰`);
-    };
-    document.getElementById("gpNewDayBtn").onclick = () => { state.princess.walk = null; state.princess.boudoir = null; state.princess.walkDone = false; state.princess.boudoirDone = false; state.princess.treat = null; save(); renderPrincess(); };
-    document.getElementById("gpToggleHistoryBtn").onclick = () => { state.princess.historyOpen = !state.princess.historyOpen; save(); renderPrincess(); };
-    document.getElementById("gpOpenStatsBtn").onclick = () => document.getElementById("gpStatsModal").classList.add("open");
-    document.getElementById("gpStatsCloseBtn").onclick = () => document.getElementById("gpStatsModal").classList.remove("open");
-    document.getElementById("openLetterBtn").onclick = () => document.getElementById("letterBackdrop").classList.add("open");
-    document.getElementById("closeLetterBtn").onclick = () => document.getElementById("letterBackdrop").classList.remove("open");
-    document.getElementById("drawLetterBtn").onclick = () => { const pick = RB_SWEETS[Math.floor(Math.random() * RB_SWEETS.length)]; document.getElementById("sweetMedallion").textContent = "🍓"; document.getElementById("letterName").textContent = pick; launchFireworks(innerWidth * 0.5, innerHeight * 0.45, 18); };
-    document.getElementById("kawaiiMascot").onclick = () => { const b = document.getElementById("mascotBubble"); b.textContent = "Ты сегодня супер милая! ♡"; b.classList.add("show"); setTimeout(() => b.classList.remove("show"), 2400); };
 
+    document.getElementById("gpSpinWalkBtn").onclick = () => { state.princess.walk = rollWalk(); state.princess.walkDone = false; save(); renderPrincess(); toast("Слот шагов открыт! 🩰"); };
+    document.getElementById("gpSpinBoudoirBtn").onclick = () => { state.princess.boudoir = GP_DECK[Math.floor(Math.random() * GP_DECK.length)]; state.princess.boudoirDone = false; save(); renderPrincess(); toast("Дело дня выбрано! 🎀"); };
+    document.getElementById("gpWalkCheckBtn").onclick = () => { if (!state.princess.walk) return toast("Сначала крути шаги 🩰"); state.princess.walkDone = !state.princess.walkDone; save(); renderPrincess(); };
+    document.getElementById("gpBoudoirCheckBtn").onclick = () => { if (!state.princess.boudoir) return toast("Сначала крути дело 🎀"); state.princess.boudoirDone = !state.princess.boudoirDone; save(); renderPrincess(); };
+    document.getElementById("gpOpenMenuBtn").onclick = () => {
+      const gp = state.princess;
+      if (gp.treat || !gp.walk || !gp.boudoir || !gp.walkDone || !gp.boudoirDone) return;
+      const rolled = rollTreat(gp.pity3 || 0); gp.treat = rolled;
+      gp.pity3 = rolled.stars === 3 ? (gp.pity3 || 0) + 1 : 0;
+      gp.streak = (gp.streak || 0) + 1;
+      gp.stats.closedDays = (gp.stats.closedDays || 0) + 1;
+      gp.stats.totalSteps = (gp.stats.totalSteps || 0) + (gp.walk.steps || 0);
+      if (rolled.stars === 5) gp.stats.s5 = (gp.stats.s5 || 0) + 1; else if (rolled.stars === 4) gp.stats.s4 = (gp.stats.s4 || 0) + 1; else gp.stats.s3 = (gp.stats.s3 || 0) + 1;
+      gp.stats.counts[rolled.name] = (gp.stats.counts[rolled.name] || 0) + 1;
+      gp.history.unshift({ date: getTodayIso(), done: true, walk: gp.walk.label, boudoir: gp.boudoir.text, treat: rolled.name, stars: rolled.stars });
+      state.catXp = (Number(state.catXp) || 0) + 35; launchTicketFireworks(); save(); renderPrincess(); renderCat(); toast(`Открыто: ${rolled.name} (${rolled.stars}★) 🍰`);
+    };
+    document.getElementById("gpNewDayBtn").onclick = () => {
+      const gp = state.princess;
+      if (!gp.treat) { gp.streak = 0; gp.history.unshift({ date: getTodayIso(), done: false, walk: gp.walk ? gp.walk.label : "—", boudoir: gp.boudoir ? gp.boudoir.text : "—", treat: "Не открыто", stars: 0 }); }
+      gp.walk = rollWalk(); gp.boudoir = GP_DECK[Math.floor(Math.random() * GP_DECK.length)]; gp.walkDone = false; gp.boudoirDone = false; gp.treat = null;
+      save(); renderPrincess(); toast("Новые задания дня призваны! 🪄");
+    };
+    document.getElementById("gpToggleHistoryBtn").onclick = () => { state.princess.historyOpen = !state.princess.historyOpen; save(); renderPrincess(); };
+    document.getElementById("gpStreakBtn").onclick = openPrincessStats;
+    document.getElementById("gpOpenStatsBtn").onclick = openPrincessStats;
+    document.getElementById("gpStatsCloseBtn").onclick = () => document.getElementById("gpStatsModal").classList.remove("open");
+
+    // Sweet Letter modal
+    const letterBackdrop = document.getElementById("letterBackdrop");
+    let lastLetterIdx = -1;
+    document.getElementById("openLetterBtn").onclick = () => letterBackdrop.classList.add("open");
+    document.getElementById("closeLetterBtn").onclick = () => letterBackdrop.classList.remove("open");
+    letterBackdrop.onclick = (e) => { if (e.target === letterBackdrop) letterBackdrop.classList.remove("open"); };
+    document.getElementById("drawLetterBtn").onclick = () => {
+      let i; do { i = Math.floor(Math.random() * TREATS_LETTER.length); } while (i === lastLetterIdx);
+      lastLetterIdx = i; const t = TREATS_LETTER[i];
+      const med = document.getElementById("sweetMedallion"); med.classList.remove("flip"); void med.offsetWidth; med.classList.add("flip");
+      med.textContent = t.emoji;
+      document.getElementById("letterCategory").textContent = "✦ " + t.cat + " ✦";
+      document.getElementById("letterName").textContent = t.name;
+      document.getElementById("letterDesc").textContent = t.desc;
+      document.getElementById("drawLetterBtn").textContent = "Вытянуть другое письмо 💌";
+    };
+
+    // Mascot & twinkles
+    const mascotPhrases = ["Ты сегодня просто чудо! 🎀", "Сакура цветёт для тебя 🌸", "Не забудь улыбнуться ♡", "У тебя всё получится, мяу! ✨", "Немного магии Токио для тебя 🍓"];
+    let mascotTimer;
+    document.getElementById("kawaiiMascot").onclick = () => {
+      const b = document.getElementById("mascotBubble");
+      b.textContent = mascotPhrases[Math.floor(Math.random() * mascotPhrases.length)];
+      b.classList.add("show"); clearTimeout(mascotTimer); mascotTimer = setTimeout(() => b.classList.remove("show"), 2600);
+    };
     const starChars = ["✦", "✧", "⋆", "˚", "♡"];
     setInterval(() => {
-      if (document.hidden || document.querySelectorAll(".twinkle-star").length >= 10) return;
-      const star = document.createElement("span");
-      star.className = "twinkle-star";
+      if (document.hidden) return;
+      const star = document.createElement("span"); star.className = "twinkle-star";
       star.textContent = starChars[Math.floor(Math.random() * starChars.length)];
-      star.style.left = (5 + Math.random() * 90) + "vw";
-      star.style.top = (5 + Math.random() * 90) + "vh";
-      document.body.appendChild(star);
-      setTimeout(() => star.remove(), 2200);
-    }, 2200);
+      star.style.left = (5 + Math.random() * 90) + "vw"; star.style.top = (5 + Math.random() * 90) + "vh";
+      document.body.appendChild(star); setTimeout(() => star.remove(), 2200);
+    }, 700);
 
-    updateDiaryHeader();
-    setInterval(updateDiaryHeader, 30000);
-    applyBg(); renderHeroPhoto(); renderWeight(); renderCat(); renderGenki(); renderJapan(); renderPrincess();
+    try {
+      applyBg(); renderWeight(); renderCat(); renderGenki(); renderJapan(); renderDailyQuote(); renderPrincess();
+    } catch (err) {
+      console.error("Init error:", err);
+      toast("Ошибка запуска приложения");
+    }
   </script>
 </body>
 </html>
-<div id="deficit-tracker" style="max-width: 380px; padding: 18px; border-radius: 16px; background: #1e1621; color: #f8e8ee; font-family: sans-serif; border: 1px solid #d48c9e;">
-  <h3 style="margin: 0 0 12px; font-size: 18px; color: #ffb7c5;">🌸 Трекер дефицита калорий</h3>
-
-  <label style="display: block; font-size: 13px; margin-bottom: 6px;">Дефицит за сегодня (ккал):</label>
-  <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-    <input type="number" id="kcal-input" placeholder="Например: 500" style="flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #d48c9e; background: #2b1f2f; color: #fff;">
-    <button onclick="addDeficit()" style="padding: 8px 14px; border-radius: 8px; border: none; background: #ff8fa3; color: #1e1621; font-weight: bold; cursor: pointer;">+ Записать</button>
-  </div>
-
-  <div style="background: #2b1f2f; padding: 12px; border-radius: 12px; font-size: 14px; line-height: 1.6;">
-    <div>Сегодня: <strong id="today-kcal" style="color: #ffb7c5;">0</strong> ккал → <strong id="today-grams" style="color: #98f5e1;">0</strong> г</div>
-    <div>Всего накоплено: <strong id="total-kcal" style="color: #ffb7c5;">0</strong> ккал → <strong id="total-grams" style="color: #98f5e1;">0</strong> г (<span id="total-kg">0.00</span> кг)</div>
-  </div>
-
-  <button onclick="resetDeficit()" style="margin-top: 10px; background: transparent; border: none; color: #a88b98; font-size: 12px; cursor: pointer; text-decoration: underline;">Сбросить счётчик</button>
-</div>
-
-<script>
-  const KCAL_PER_GRAM = 7.7;
-  let totalKcal = Number(localStorage.getItem('savedDeficitKcal')) || 0;
-  let todayKcal = 0;
-
-  function updateUI() {
-    document.getElementById('today-kcal').textContent = todayKcal;
-    document.getElementById('today-grams').textContent = Math.round(todayKcal / KCAL_PER_GRAM);
-    document.getElementById('total-kcal').textContent = totalKcal;
-    document.getElementById('total-grams').textContent = Math.round(totalKcal / KCAL_PER_GRAM);
-    document.getElementById('total-kg').textContent = (totalKcal / 7700).toFixed(2);
-  }
-
-  function addDeficit() {
-    const input = document.getElementById('kcal-input');
-    const val = Number(input.value);
-    if (!val || val <= 0) return;
-
-    todayKcal += val;
-    totalKcal += val;
-    localStorage.setItem('savedDeficitKcal', totalKcal);
-    input.value = '';
-    updateUI();
-  }
-
-  function resetDeficit() {
-    if (!confirm('Точно обнулить весь накопленный дефицит?')) return;
-    todayKcal = 0;
-    totalKcal = 0;
-    localStorage.setItem('savedDeficitKcal', 0);
-    updateUI();
-  }
-
-  updateUI();
-</script>
