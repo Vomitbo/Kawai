@@ -1,30 +1,30 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kawaii Tokyo Tracker 🎀</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&family=M+PLUS+Rounded+1c:wght@700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; max-width: 100%; }
     :root {
       --bg-grad: linear-gradient(155deg, #FFF5F7 0%, #FFE4EC 52%, #FFF9E6 100%);
-      --card-bg: rgba(255, 240, 246, 0.9);
-      --card-border: rgba(255, 117, 151, 0.56);
+      --card-bg: rgba(255, 240, 246, 0.92);
+      --card-border: rgba(255, 117, 151, 0.58);
       --lace-ring: rgba(255, 255, 255, 0.92);
       --text: #4A2433;
       --muted: #8C4E65;
       --accent: #FF7597;
       --accent-strong: #FF4D6D;
       --sun: #FFD166;
-      --thread-grad: linear-gradient(135deg, #FFD6E7 0%, #FFB3D1 55%, #FF8FAB 100%);
       --glow: 0 0 18px rgba(255, 105, 180, 0.34), 0 10px 28px rgba(255, 117, 151, 0.22);
       --tab-active-bg: linear-gradient(135deg, #FF7597, #FF4D6D);
       --tab-active-text: #FFFFFF;
-      --input-bg: rgba(255, 255, 255, 0.96);
+      --input-bg: rgba(255, 255, 255, 0.97);
       --bar-bg: rgba(255, 117, 151, 0.18);
-      --petal-color: #FF85A2;
-      --star-color: #FFD166;
-      --cal-empty: rgba(255, 255, 255, 0.78);
+      --cal-empty: rgba(255, 255, 255, 0.8);
       --cal-filled: linear-gradient(135deg, #FFE3EE, #FFC2D9);
       --bg-custom-image: none;
       --bg-custom-blur: 0px;
@@ -32,7 +32,7 @@
     }
     body[data-theme="gothic"] {
       --bg-grad: radial-gradient(circle at 50% 0%, #2C1B2D 0%, #1A141A 65%, #0F0A10 100%);
-      --card-bg: rgba(34, 22, 36, 0.92);
+      --card-bg: rgba(34, 22, 36, 0.94);
       --card-border: rgba(255, 105, 180, 0.72);
       --lace-ring: rgba(255, 182, 222, 0.42);
       --text: #FFE4F2;
@@ -40,20 +40,17 @@
       --accent: #FF69B4;
       --accent-strong: #FF2E93;
       --sun: #FFD166;
-      --thread-grad: linear-gradient(135deg, #FF69B4 0%, #C084FC 55%, #FFD166 100%);
       --glow: 0 0 22px rgba(255, 46, 147, 0.45), 0 12px 32px rgba(255, 105, 180, 0.28);
       --tab-active-bg: linear-gradient(135deg, #FF69B4, #FF2E93);
       --tab-active-text: #1A141A;
-      --input-bg: rgba(45, 28, 48, 0.96);
+      --input-bg: rgba(45, 28, 48, 0.97);
       --bar-bg: rgba(255, 105, 180, 0.22);
-      --petal-color: #FF69B4;
-      --star-color: #FFE4F2;
       --cal-empty: rgba(48, 30, 52, 0.76);
       --cal-filled: linear-gradient(135deg, #5A2648, #8A336A);
     }
     body[data-theme="matcha"] {
       --bg-grad: linear-gradient(155deg, #EBF5EB 0%, #F4FAF2 50%, #FFF0F5 100%);
-      --card-bg: rgba(238, 250, 242, 0.92);
+      --card-bg: rgba(238, 250, 242, 0.94);
       --card-border: rgba(255, 133, 162, 0.58);
       --lace-ring: rgba(255, 255, 255, 0.92);
       --text: #223E2F;
@@ -61,20 +58,17 @@
       --accent: #FF85A2;
       --accent-strong: #55946D;
       --sun: #FFD166;
-      --thread-grad: linear-gradient(135deg, #FFD6E7 0%, #B8E3C9 55%, #FF85A2 100%);
       --glow: 0 0 18px rgba(255, 133, 162, 0.34), 0 10px 28px rgba(119, 178, 140, 0.22);
       --tab-active-bg: linear-gradient(135deg, #77B28C, #55946D);
       --tab-active-text: #FFFFFF;
-      --input-bg: rgba(255, 255, 255, 0.96);
+      --input-bg: rgba(255, 255, 255, 0.97);
       --bar-bg: rgba(119, 178, 140, 0.22);
-      --petal-color: #FF85A2;
-      --star-color: #FFD166;
       --cal-empty: rgba(255, 255, 255, 0.8);
       --cal-filled: linear-gradient(135deg, #D5F2E1, #FFD6E7);
     }
     body[data-theme="mochi"] {
       --bg-grad: linear-gradient(155deg, #F3E8FF 0%, #FCE7F3 56%, #FFF1E6 100%);
-      --card-bg: rgba(250, 243, 255, 0.92);
+      --card-bg: rgba(250, 243, 255, 0.94);
       --card-border: rgba(236, 72, 153, 0.56);
       --lace-ring: rgba(255, 255, 255, 0.92);
       --text: #3A234E;
@@ -82,17 +76,15 @@
       --accent: #C084FC;
       --accent-strong: #EC4899;
       --sun: #FDBA74;
-      --thread-grad: linear-gradient(135deg, #E9D5FF 0%, #F9A8D4 55%, #FDBA74 100%);
       --glow: 0 0 18px rgba(236, 72, 153, 0.34), 0 10px 28px rgba(192, 132, 252, 0.22);
       --tab-active-bg: linear-gradient(135deg, #A855F7, #EC4899);
       --tab-active-text: #FFFFFF;
-      --input-bg: rgba(255, 255, 255, 0.96);
+      --input-bg: rgba(255, 255, 255, 0.97);
       --bar-bg: rgba(192, 132, 252, 0.22);
-      --petal-color: #F472B6;
-      --star-color: #FDE047;
       --cal-empty: rgba(255, 255, 255, 0.8);
       --cal-filled: linear-gradient(135deg, #EAD6FF, #FFD0E8);
     }
+
     html, body {
       margin: 0; padding: 0; min-height: 100%;
       font-family: "Nunito", "M PLUS Rounded 1c", sans-serif;
@@ -110,21 +102,37 @@
       z-index: -1; pointer-events: none;
     }
     #fx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 120; }
-    .app-shell { position: relative; z-index: 1; width: 100%; max-width: 840px; margin: 0 auto; padding: 14px 12px 96px; }
+
+    .app-shell { position: relative; z-index: 1; width: 100%; max-width: 880px; margin: 0 auto; padding: 14px 12px 98px; }
+
+    .font-lolita { font-family: "Great Vibes", cursive; }
+    .font-serif-lolita { font-family: "Cormorant Garamond", Georgia, serif; }
+    .font-rounded { font-family: "M PLUS Rounded 1c", "Comfortaa", "Nunito", sans-serif; font-weight: 900; font-variant-numeric: tabular-nums; }
+
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--card-bg); border: 2px solid var(--card-border);
       outline: 2px dashed var(--lace-ring); outline-offset: -6px;
       border-radius: 26px; padding: 13px 16px; box-shadow: var(--glow);
     }
-    .brand-title { margin: 0; font-size: clamp(1.15rem, 4.1vw, 1.5rem); font-weight: 900; color: var(--accent-strong); }
-    .divider-line { text-align: center; font-size: 0.82rem; color: var(--muted); letter-spacing: 0.04em; margin: 6px 0 10px; user-select: none; }
+    .brand-title {
+      margin: 0;
+      font-family: "M PLUS Rounded 1c", "Comfortaa", sans-serif;
+      font-size: clamp(1.12rem, 4vw, 1.48rem); font-weight: 900; color: var(--accent-strong);
+    }
+    .divider-line {
+      text-align: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.9rem; font-weight: 700; color: var(--muted);
+      letter-spacing: 0.04em; margin: 6px 0 10px; user-select: none;
+    }
     .top-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .theme-select, .btn {
       position: relative; overflow: hidden; border: 2px solid var(--card-border);
-      background: var(--input-bg); color: var(--text); border-radius: 15px;
-      padding: 9px 13px; font-family: inherit; font-weight: 800; font-size: 0.88rem;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--input-bg); color: var(--text); border-radius: 16px;
+      padding: 9px 13px; font-family: "M PLUS Rounded 1c", "Nunito", sans-serif;
+      font-weight: 800; font-size: 0.86rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: transform 0.14s ease;
     }
     .btn:active { transform: scale(0.96); }
@@ -135,24 +143,26 @@
       animation: kiraShimmer 3.8s infinite ease-in-out; pointer-events: none;
     }
     @keyframes kiraShimmer { 0%, 62% { left: -130%; } 100% { left: 160%; } }
+
     .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
-    @media (min-width: 640px) { .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 700px) { .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
     .tab-btn {
       position: relative; overflow: hidden; border: 2px solid rgba(226, 182, 122, 0.72);
       background: var(--card-bg); color: var(--text); border-radius: 999px;
-      padding: 10px 8px; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 1.05rem; cursor: pointer;
+      padding: 10px 8px; font-family: "M PLUS Rounded 1c", "Comfortaa", sans-serif;
+      font-weight: 900; font-size: 0.86rem; cursor: pointer;
       box-shadow: 0 5px 14px rgba(226, 140, 170, 0.16);
     }
     .tab-btn.active { background: var(--tab-active-bg); color: var(--tab-active-text); border-color: transparent; box-shadow: var(--glow); }
     .panel { display: none; }
     .panel.active { display: block; }
+
     .card, .fate-card, .quote-card {
       position: relative; overflow: hidden;
       background: linear-gradient(165deg, rgba(255,255,255,0.96) 0%, rgba(255,246,249,0.94) 100%);
       border: 2px solid rgba(226, 182, 122, 0.72);
       outline: 2.5px dashed rgba(255, 165, 196, 0.72);
-      outline-offset: -7px;
-      border-radius: 30px; padding: 18px 16px; margin-bottom: 14px;
+      outline-offset: -7px; border-radius: 30px; padding: 18px 16px; margin-bottom: 14px;
       box-shadow: 0 12px 28px rgba(212, 132, 160, 0.16);
     }
     body[data-theme="gothic"] .card,
@@ -162,72 +172,72 @@
     }
     .card-title {
       margin: 0 0 8px; text-align: center;
-      font-family: "Great Vibes", "Parisienne", cursive;
-      font-size: clamp(1.65rem, 6vw, 2.2rem); font-weight: 400; color: #D94E82;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(1.75rem, 6.2vw, 2.35rem); font-weight: 400; color: #D94E82;
+      line-height: 1.1;
     }
-    .card-title::before { content: "🎀 "; font-family: "Nunito", sans-serif; font-size: 1rem; }
-    .card-title::after { content: " 🎀"; font-family: "Nunito", sans-serif; font-size: 1rem; }
+    .card-title::before { content: "🎀 "; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.96rem; }
+    .card-title::after { content: " 🎀"; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.96rem; }
     body[data-theme="gothic"] .card-title { color: #F7C568; }
+
     .diary-hero {
       position: relative;
       background: linear-gradient(165deg, #FFFFFF 0%, #FFF6F9 68%, #FFF0F5 100%);
       border: 2px solid rgba(226, 182, 122, 0.72);
-      outline: 3px dashed rgba(255, 165, 196, 0.75);
-      outline-offset: -8px;
+      outline: 3px dashed rgba(255, 165, 196, 0.75); outline-offset: -8px;
       border-radius: 34px; padding: 20px 16px 16px; margin: 10px 0 12px;
       text-align: center; box-shadow: 0 12px 30px rgba(214, 138, 164, 0.18);
     }
     body[data-theme="gothic"] .diary-hero { background: linear-gradient(165deg, #2C172D 0%, #1E1020 100%); }
-    .diary-script { font-family: "Great Vibes", cursive; font-size: clamp(2.1rem, 8.2vw, 3.1rem); color: #E25A8A; line-height: 1.05; margin: 0; }
-    .diary-subtitle { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(1.05rem, 3.8vw, 1.32rem); color: var(--muted); margin: 4px 0 12px; }
+    .diary-script { font-family: "Great Vibes", cursive; font-size: clamp(2.15rem, 8.2vw, 3.15rem); color: #E25A8A; line-height: 1.05; margin: 0; }
+    .diary-subtitle { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(1.08rem, 3.8vw, 1.35rem); color: var(--muted); margin: 4px 0 12px; }
     .diary-meta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; align-items: center; }
     .diary-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(224, 172, 108, 0.65);
-      color: var(--text); font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 0.98rem;
+      color: var(--text); font-family: "M PLUS Rounded 1c", "Nunito", sans-serif; font-weight: 800; font-size: 0.86rem;
     }
     body[data-theme="gothic"] .diary-pill { background: rgba(45, 25, 48, 0.9); }
+
     .tokyo-clock-hero {
-      margin: 8px auto 10px;
-      padding: 12px 18px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(255, 117, 151, 0.16), rgba(255, 209, 102, 0.22));
-      border: 2px solid #FF7597;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
+      margin: 8px auto 12px; padding: 12px 22px; border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255, 117, 151, 0.18), rgba(255, 209, 102, 0.25));
+      border: 2px solid #FF7597; display: inline-flex; flex-direction: column; align-items: center;
       box-shadow: var(--glow);
     }
-    .tokyo-clock-label { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.08em; color: var(--accent-strong); }
+    .tokyo-clock-label { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.08em; color: var(--accent-strong); }
     .tokyo-clock-big {
       font-family: "M PLUS Rounded 1c", monospace;
-      font-size: clamp(1.95rem, 7.5vw, 3.05rem);
-      font-weight: 900;
-      line-height: 1.08;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
+      font-size: clamp(2rem, 7.8vw, 3.1rem); font-weight: 900; line-height: 1.08;
+      color: var(--text); font-variant-numeric: tabular-nums;
     }
     .diary-letter-note {
-      font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.04rem; font-style: italic;
+      font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.08rem; font-style: italic; font-weight: 700;
       color: var(--text); border: 1.5px dashed rgba(224, 172, 108, 0.72); border-radius: 20px; padding: 8px 14px;
     }
-    .fate-inner { background: rgba(255, 255, 255, 0.88); border-radius: 22px; padding: 16px; color: #4A2433; }
-    body[data-theme="gothic"] .fate-inner { background: rgba(28, 18, 32, 0.9); color: #FFE4F2; }
-    .countdown-big { text-align: center; font-size: clamp(2.1rem, 9vw, 3.3rem); font-weight: 900; color: var(--accent-strong); line-height: 1.05; margin: 6px 0; }
-    .target-date-big { text-align: center; font-size: clamp(1.18rem, 5vw, 1.7rem); font-weight: 900; margin: 4px 0 10px; }
+
+    .fate-inner { background: rgba(255, 255, 255, 0.9); border-radius: 22px; padding: 16px; color: #4A2433; }
+    body[data-theme="gothic"] .fate-inner { background: rgba(28, 18, 32, 0.92); color: #FFE4F2; }
+    .countdown-big { text-align: center; font-family: "M PLUS Rounded 1c", sans-serif; font-size: clamp(2.15rem, 9vw, 3.35rem); font-weight: 900; color: var(--accent-strong); line-height: 1.05; margin: 6px 0; font-variant-numeric: tabular-nums; }
+    .target-date-big { text-align: center; font-family: "M PLUS Rounded 1c", sans-serif; font-size: clamp(1.12rem, 4.8vw, 1.62rem); font-weight: 900; margin: 4px 0 10px; }
     .progress-track { position: relative; width: 100%; height: 14px; border-radius: 999px; background: var(--bar-bg); overflow: hidden; margin: 10px 0; }
     .progress-fill { position: relative; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--sun)); transition: width 0.35s ease; }
+
     .stats-2, .stats-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
     @media (min-width: 640px) { .stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .stat-box { background: var(--bar-bg); border-radius: 16px; padding: 10px; text-align: center; }
-    .stat-box strong { display: block; font-size: 1.08rem; font-weight: 900; }
-    .stat-box span { font-size: 0.74rem; color: var(--muted); }
+    .stat-box strong { display: block; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 1.12rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .stat-box span { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.7rem; font-weight: 800; color: var(--muted); }
+
     .row-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
-    input, select {
+    input, select, textarea {
       width: 100%; border: 2px solid var(--card-border); background: var(--input-bg);
-      color: var(--text); border-radius: 15px; padding: 9px 12px; font-family: inherit; font-weight: 800; font-size: 0.92rem;
+      color: var(--text); border-radius: 15px; padding: 9px 12px;
+      font-family: "M PLUS Rounded 1c", "Nunito", sans-serif; font-weight: 800; font-size: 0.9rem;
     }
+    textarea { min-height: 82px; resize: vertical; }
     input[type="range"] { padding: 4px 0; border: none; background: transparent; accent-color: var(--accent-strong); }
+
     .sticker-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
     .sticker-slot {
       position: relative; min-height: 76px; border-radius: 20px; border: 2px dashed var(--card-border);
@@ -235,76 +245,72 @@
       cursor: pointer; overflow: hidden; font-size: 1.35rem; box-shadow: var(--glow);
     }
     .sticker-slot img { width: 100%; height: 100%; object-fit: cover; }
+
     .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 6px; flex-wrap: wrap; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
     .cal-cell {
       min-height: 58px; padding: 4px 2px; gap: 1px; border-radius: 14px; background: var(--cal-empty);
       border: 1.5px solid var(--card-border); display: flex; flex-direction: column; align-items: center;
-      justify-content: center; font-size: 0.82rem; cursor: pointer;
+      justify-content: center; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.82rem; cursor: pointer;
     }
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .cal-cell.filled { background: var(--cal-filled); font-weight: 900; }
     .cal-cell .cal-day { font-size: 0.78rem; font-weight: 900; line-height: 1.05; }
     .cal-cell .cal-kcal { font-size: 0.66rem; font-weight: 900; color: var(--accent-strong); line-height: 1.05; }
-    .cal-cell .cal-loss { font-size: 0.68rem; font-weight: 900; color: var(--accent-strong); line-height: 1.08; white-space: nowrap; }
-    .weekly-big { text-align: center; font-size: 1.9rem; font-weight: 900; color: var(--accent-strong); margin: 4px 0; }
+    .cal-cell .cal-loss { font-size: 0.66rem; font-weight: 900; color: var(--accent-strong); line-height: 1.08; white-space: nowrap; }
+
+    .weekly-big { text-align: center; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 2rem; font-weight: 900; color: var(--accent-strong); margin: 4px 0; font-variant-numeric: tabular-nums; }
     .measure-rows { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
-    .measure-row { display: flex; align-items: center; justify-content: space-between; background: var(--bar-bg); border-radius: 14px; padding: 9px 12px; font-size: 0.9rem; font-weight: 800; gap: 8px; }
+    .measure-row { display: flex; align-items: center; justify-content: space-between; background: var(--bar-bg); border-radius: 14px; padding: 9px 12px; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.86rem; font-weight: 800; gap: 8px; flex-wrap: wrap; }
+
     .pill-toggle { display: inline-flex; background: var(--bar-bg); border-radius: 999px; padding: 3px; border: 1.5px solid var(--card-border); }
-    .pill-toggle button { border: none; background: transparent; color: var(--text); font-family: inherit; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.84rem; }
+    .pill-toggle button { border: none; background: transparent; color: var(--text); font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 900; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.8rem; }
     .pill-toggle button.active { background: var(--tab-active-bg); color: var(--tab-active-text); }
+
     .bar-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; min-height: 132px; padding: 10px 6px 4px; background: var(--bar-bg); border-radius: 18px; margin-top: 10px; }
     .bar-chart.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
     .bar-fill { width: 100%; max-width: 34px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--sun), var(--accent-strong)); min-height: 4px; transition: height 0.3s ease; }
-    .bar-lbl { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
-    .bar-val { font-size: 0.66rem; font-weight: 900; color: var(--text); white-space: nowrap; }
+    .bar-lbl { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+    .bar-val { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.66rem; font-weight: 900; color: var(--text); white-space: nowrap; }
+
     .affirm-glass { background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 22px; padding: 14px; text-align: center; margin-bottom: 10px; transition: opacity 0.25s ease, transform 0.25s ease; }
     .affirm-glass.sparkle { opacity: 0.45; transform: scale(0.98); }
     .affirm-jp { font-family: "M PLUS Rounded 1c", sans-serif; font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 900; color: var(--accent-strong); }
-    .quote-text { font-size: 0.96rem; line-height: 1.5; font-weight: 700; text-align: center; }
+    .quote-text { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.15rem; line-height: 1.45; font-weight: 700; text-align: center; }
 
-    /* Gacha Princess */
-    .gp-crown-wrap { text-align: center; margin-bottom: 6px; font-size: 1.85rem; }
+    .gp-crown-wrap { text-align: center; margin-bottom: 4px; font-size: 1.85rem; }
     .gp-streak-medallion {
       width: 100%; background: linear-gradient(155deg, #FFFFFF 0%, #FFF3F7 55%, #FFF8E6 100%);
       border: 2.5px solid #E2B67A; outline: 3px dashed rgba(255, 143, 171, 0.75); outline-offset: -7px;
       border-radius: 32px; padding: 18px 16px; text-align: center; cursor: pointer; box-shadow: 0 12px 28px rgba(226, 152, 178, 0.24);
     }
     .gp-streak-title { font-family: "Great Vibes", cursive; font-size: clamp(2.1rem, 7.5vw, 2.9rem); color: #D94E82; line-height: 1.05; }
-    .gp-streak-rank { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.22rem; font-weight: 700; color: #7A4B5E; margin-top: 4px; }
+    .gp-streak-rank { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; font-weight: 700; color: #7A4B5E; margin-top: 4px; }
     .gp-quests-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0; }
     @media (min-width: 640px) { .gp-quests-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .gp-quest-card { background: linear-gradient(165deg, #FFFFFF 0%, #FFF7FA 100%); border: 2px solid #E2B67A; border-radius: 26px; padding: 16px 14px; }
+    .gp-quest-card { background: linear-gradient(165deg, #FFFFFF 0%, #FFF7FA 100%); border: 2px solid #E2B67A; border-radius: 26px; padding: 16px 14px; color: #4A2433; }
     .gp-quest-card.done { background: linear-gradient(165deg, #F4FFF9 0%, #E7FBF0 100%); border-color: #68B892; }
-    .gp-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #FFE5EE; color: #B83A6B; border: 1px solid #E2B67A; }
+    .gp-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.74rem; font-weight: 900; background: #FFE5EE; color: #B83A6B; border: 1px solid #E2B67A; }
     .gp-badge.star5 { background: #FFF4CE; color: #9A6200; border-color: #F4B41A; }
-    .gp-check-btn { width: 100%; margin-top: 10px; padding: 10px 14px; border-radius: 999px; border: 2px solid #E2B67A; background: #FFF9FB; color: #5C3244; font-weight: 800; cursor: pointer; }
+    .gp-check-btn { width: 100%; margin-top: 10px; padding: 10px 14px; border-radius: 999px; border: 2px solid #E2B67A; background: #FFF9FB; color: #5C3244; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 900; cursor: pointer; }
     .gp-check-btn.checked { background: linear-gradient(135deg, #FF85A2, #FB6F92); color: #fff; border-color: #F4B41A; }
-    .gp-candy-btn {
-      width: 100%; padding: 13px 16px; border-radius: 999px; border: 2px solid #E2B67A;
-      background: linear-gradient(180deg, #FF9AB8 0%, #FB6F92 100%); color: #fff; font-weight: 800; cursor: pointer;
-    }
+    .gp-candy-btn { width: 100%; padding: 13px 16px; border-radius: 999px; border: 2px solid #E2B67A; background: linear-gradient(180deg, #FF9AB8 0%, #FB6F92 100%); color: #fff; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 900; cursor: pointer; }
     .gp-candy-btn:disabled { opacity: 0.75; background: linear-gradient(180deg, #F5DCE5, #E7C8D4); color: #6B4A58; cursor: not-allowed; }
-    .secret-box-stage {
-      text-align: center; padding: 18px 14px; border-radius: 26px;
-      background: radial-gradient(circle at 50% 25%, #FFFFFF, #FFF0F6); border: 2px dashed #E2B67A; margin-bottom: 12px;
-    }
-    .secret-gift-icon { font-size: 3.4rem; display: inline-block; transition: transform 0.25s ease; }
+    .secret-box-stage { text-align: center; padding: 18px 14px; border-radius: 26px; background: radial-gradient(circle at 50% 25%, #FFFFFF, #FFF0F6); border: 2px dashed #E2B67A; margin-bottom: 12px; color: #4A2433; }
+    .secret-gift-icon { font-size: 3.4rem; display: inline-block; }
     .secret-gift-icon.shaking { animation: giftShake 0.45s ease-in-out infinite; }
     @keyframes giftShake {
       0%, 100% { transform: rotate(0deg) scale(1); }
       25% { transform: rotate(-12deg) scale(1.12); }
       75% { transform: rotate(12deg) scale(1.12); }
     }
-    .gp-history-item { background: rgba(255,255,255,0.88); border: 1.5px solid #E2B67A; border-radius: 16px; padding: 9px 12px; margin-bottom: 8px; font-size: 0.92rem; color: #4A2433; }
+    .gp-history-item { background: rgba(255,255,255,0.9); border: 1.5px solid #E2B67A; border-radius: 16px; padding: 9px 12px; margin-bottom: 8px; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.86rem; color: #4A2433; }
 
-    /* Time Tab */
     .timeline-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 5px; margin: 10px 0; }
-    .hour-slot { border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 0.72rem; font-weight: 800; background: var(--bar-bg); border: 1px solid var(--card-border); }
+    .hour-slot { border-radius: 10px; padding: 6px 4px; text-align: center; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.72rem; font-weight: 900; background: var(--bar-bg); border: 1px solid var(--card-border); }
     .hour-slot.filled { background: var(--tab-active-bg); color: var(--tab-active-text); border-color: transparent; }
 
-    /* Japan Tab */
     .metro-wrap { position: relative; padding: 38px 2px 34px; margin: 4px 0 10px; }
     .metro-track { position: relative; height: 8px; border-radius: 999px; background: var(--bar-bg); margin: 0 14px; }
     .metro-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FF85A2, #FF2E93); transition: width 0.35s ease; }
@@ -313,28 +319,53 @@
     .metro-station { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
     .metro-dot { width: 26px; height: 26px; border-radius: 999px; background: var(--input-bg); border: 2.5px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; z-index: 2; }
     .metro-station.reached .metro-dot { background: linear-gradient(135deg, #FF7597, #FF2E93); border-color: #FF2E93; color: #fff; }
-    .metro-label { position: absolute; font-size: 9px; font-weight: 800; white-space: nowrap; }
+    .metro-label { position: absolute; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 9px; font-weight: 900; white-space: nowrap; }
     .metro-station.top .metro-label { bottom: 30px; }
     .metro-station.bottom .metro-label { top: 30px; }
-    .ticket-card { position: relative; border-radius: 24px; padding: 18px; margin-bottom: 12px; border: 2px solid #FF85A2; background: linear-gradient(145deg, rgba(255,232,242,0.85), rgba(255,248,252,0.92)); }
+    .ticket-card { position: relative; border-radius: 24px; padding: 18px; margin-bottom: 12px; border: 2px solid #FF85A2; background: linear-gradient(145deg, rgba(255,232,242,0.88), rgba(255,248,252,0.94)); color: #4A2433; }
     .ticket-card.tier-mid { background: linear-gradient(145deg, #FF7597, #FF4D6D); color: #fff; }
     .ticket-card.tier-gold { background: linear-gradient(135deg, #FF85A2, #FFD166, #FF4D6D); color: #2B1020; }
-    .ticket-top { display: flex; justify-content: space-between; border-bottom: 2px dashed rgba(255,77,109,0.45); padding-bottom: 8px; font-weight: 900; }
-    .ticket-route { font-size: clamp(1rem, 4.2vw, 1.35rem); font-weight: 900; text-align: center; margin: 10px 0 4px; }
+    .ticket-top { display: flex; justify-content: space-between; border-bottom: 2px dashed rgba(255,77,109,0.45); padding-bottom: 8px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 900; }
+    .ticket-route { font-family: "M PLUS Rounded 1c", sans-serif; font-size: clamp(1rem, 4.2vw, 1.35rem); font-weight: 900; text-align: center; margin: 10px 0 4px; }
     .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     @media (min-width: 600px) { .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .mood-card { position: relative; min-height: 132px; border-radius: 22px; border: 2px solid var(--card-border); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; }
     .mood-sticker-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; padding-bottom: 20px; }
     .mood-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .mood-cap { position: relative; z-index: 2; background: rgba(34,15,27,0.74); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 6px; text-align: center; }
+    .mood-cap { position: relative; z-index: 2; background: rgba(34,15,27,0.74); color: #fff; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.8rem; font-weight: 800; padding: 6px; text-align: center; }
     .mood-clear { position: absolute; top: 8px; right: 8px; z-index: 3; width: 26px; height: 26px; border-radius: 999px; border: none; background: rgba(24,10,20,0.78); color: #fff; font-weight: 900; cursor: pointer; }
     .donut-wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; margin: 10px 0; }
+    .fin-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .fin-donut-slice { cursor: pointer; transition: opacity 0.18s ease, transform 0.18s ease; transform-origin: 86px 86px; }
+    .fin-donut-slice:hover, .fin-donut-slice.active { opacity: 1; filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.45)); }
+    .fin-tooltip {
+      background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 16px;
+      padding: 8px 12px; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.82rem; font-weight: 800;
+      text-align: center; margin-top: 6px;
+    }
+    .fin-multi-chart {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+      align-items: end; min-height: 168px; padding: 12px 8px 6px;
+      background: var(--bar-bg); border-radius: 20px; margin-top: 10px;
+    }
+    .fin-month-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .fin-pair-bars { display: flex; align-items: flex-end; gap: 3px; width: 100%; justify-content: center; height: 112px; }
+    .fin-bar-inc { width: 11px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #86EFAC, #22C55E); min-height: 3px; transition: height 0.3s ease; }
+    .fin-bar-exp { width: 11px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--sun), var(--accent-strong)); min-height: 3px; transition: height 0.3s ease; }
+    .fin-cat-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+      border: 1.5px solid var(--card-border); background: var(--input-bg);
+      font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.78rem; font-weight: 800;
+    }
+    .fin-cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .fin-badge-inc { color: #15803D; font-weight: 900; }
+    .fin-badge-exp { color: var(--accent-strong); font-weight: 900; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(24, 10, 20, 0.58); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 150; }
     .modal-backdrop.open { display: flex; }
     .modal-card { width: 100%; max-width: 440px; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 26px; padding: 18px; }
-    .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px); background: #2C1324; color: #FFF5FA; padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 800; opacity: 0; pointer-events: none; z-index: 200; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px); background: #2C1324; color: #FFF5FA; padding: 10px 16px; border-radius: 999px; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 0.86rem; font-weight: 800; opacity: 0; pointer-events: none; z-index: 200; transition: opacity 0.25s ease, transform 0.25s ease; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .muted { font-size: 0.84rem; color: var(--muted); }
+    .muted { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1rem; font-weight: 700; color: var(--muted); }
     .sweet-letter-fab { position: fixed; bottom: 14px; left: 14px; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #fff5f9, #ffd6e7); border: 2.5px solid #ff6fa5; font-size: 24px; cursor: pointer; z-index: 9990; }
   </style>
 </head>
@@ -374,11 +405,12 @@
       <div class="diary-letter-note">୨୧ ⋆｡˚ ☁︎ ˚｡⋆｡ ┈ Ежедневное послание: пусть каждый шаг ведёт к Токио ┈ ⋆｡˚ ☁︎ ˚｡⋆｡ ୨୧</div>
     </div>
 
-    <nav class="tabs">
-      <button class="tab-btn shimmer active" data-tab="weight">🍓 Похудение</button>
-      <button class="tab-btn shimmer" data-tab="princess">🍰 Гача-принцесса</button>
-      <button class="tab-btn shimmer" data-tab="time">🕯️ Время</button>
-      <button class="tab-btn shimmer" data-tab="japan">🦢 Япония</button>
+    <nav class="tabs" aria-label="Основные вкладки">
+      <button type="button" class="tab-btn shimmer active" data-tab="weight">🍓 Похудение</button>
+      <button type="button" class="tab-btn shimmer" data-tab="princess">👑 Гача-принцесса</button>
+      <button type="button" class="tab-btn shimmer" data-tab="time">🕒 Время</button>
+      <button type="button" class="tab-btn shimmer" data-tab="japan">✨ Япония</button>
+      <button type="button" class="tab-btn shimmer" data-tab="finance">💳 Финансы</button>
     </nav>
 
     <!-- TAB 1: ПОХУДЕНИЕ -->
@@ -395,8 +427,8 @@
         </div>
         <div id="sweetQuoteBox" class="quote-text" style="margin-bottom:10px;">«На этом пути ни одно усилие не пропадает даром» — Шри Кришна</div>
         <div class="row-grid">
-          <button id="nextAffirmBtn" class="btn btn-primary shimmer">Следующая аффирмация ✨</button>
-          <button id="nextSweetWordBtn" class="btn">Милые слова дня 🌸</button>
+          <button type="button" id="nextAffirmBtn" class="btn btn-primary shimmer">Следующая аффирмация ✨</button>
+          <button type="button" id="nextSweetWordBtn" class="btn">Милые слова дня 🌸</button>
         </div>
       </div>
 
@@ -416,9 +448,9 @@
           </div>
           <input id="stepSlider" type="range" min="250" max="1500" step="50" value="600" />
           <div class="row-grid" style="align-items:center;">
-            <button id="addFastingDayBtn" class="btn">+1 день голодания</button>
-            <button id="removeFastingDayBtn" class="btn">−1 день</button>
-            <button id="antiSlipBtn" class="btn btn-primary shimmer">🛡️ Я удержалась от срыва</button>
+            <button type="button" id="addFastingDayBtn" class="btn">+1 день голодания</button>
+            <button type="button" id="removeFastingDayBtn" class="btn">−1 день</button>
+            <button type="button" id="antiSlipBtn" class="btn btn-primary shimmer">🛡️ Я удержалась от срыва</button>
           </div>
           <div id="antiSlipNote" class="muted" style="text-align:center; margin-top:8px;">Побед: 0</div>
         </div>
@@ -427,16 +459,21 @@
       <div class="card">
         <h2 class="card-title">Календарь</h2>
         <div class="cal-head">
-          <button id="prevM" class="btn">◀</button>
-          <strong id="calTitle"></strong>
-          <button id="nextM" class="btn">▶</button>
+          <button type="button" id="prevM" class="btn">◀</button>
+          <strong id="calTitle" class="font-rounded"></strong>
+          <button type="button" id="nextM" class="btn">▶</button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div id="calMonthSummary" class="muted" style="text-align:center;margin-top:8px;font-weight:800;"></div>
       </div>
 
       <div class="card">
-        <h2 class="card-title">Итоги этой недели 📅</h2>
+        <h2 class="card-title">Итоги недели</h2>
+        <div class="cal-head">
+          <button type="button" id="weekSummaryPrev" class="btn">◀</button>
+          <strong id="weekSummaryRange" class="font-rounded" style="font-size:0.9rem;">Неделя: —</strong>
+          <button type="button" id="weekSummaryNext" class="btn">▶</button>
+        </div>
         <div id="weekDeficitBig" class="weekly-big">0 ккал</div>
         <div class="progress-track"><div id="weekPlanBar" class="progress-fill"></div></div>
         <div class="row-grid" style="align-items:center;">
@@ -460,7 +497,7 @@
         </div>
         <div class="cal-head">
           <button type="button" id="wPeriodPrev" class="btn">◀</button>
-          <strong id="wPeriodLabel">—</strong>
+          <strong id="wPeriodLabel" class="font-rounded" style="font-size:0.88rem;">—</strong>
           <button type="button" id="wPeriodNext" class="btn">▶</button>
         </div>
         <div class="stats-4">
@@ -471,19 +508,19 @@
         </div>
         <div class="muted" style="margin-top:10px;display:flex;justify-content:space-between;">
           <span>До следующего −1 кг</span>
-          <strong id="wMilestoneText">0.00 / 1.00 кг</strong>
+          <strong id="wMilestoneText" class="font-rounded">0.00 / 1.00 кг</strong>
         </div>
         <div class="progress-track"><div id="wMilestoneBar" class="progress-fill"></div></div>
         <div id="wChart" class="bar-chart"></div>
         <div class="cal-head" style="margin-top:10px;">
-          <strong style="font-size:0.9rem;">История замеров</strong>
+          <strong class="font-rounded" style="font-size:0.88rem;">История замеров</strong>
           <button type="button" id="wToggleAllMeasures" class="btn" style="padding:5px 10px;font-size:0.78rem;">Показать все</button>
         </div>
         <div id="wMeasuresList" class="measure-rows"></div>
       </div>
 
       <div class="card">
-        <h2 class="card-title">Фактики по дням</h2>
+        <h2 class="card-title">🎀 Фактики по дням</h2>
         <div class="divider-line">୨୧ ┈ ✧ ┈ ୨୧</div>
         <div id="dayFactsSummary" class="muted" style="text-align:center;font-weight:800;">—</div>
         <div id="dayFactsBars" class="bar-chart"></div>
@@ -502,10 +539,10 @@
       <div class="gp-quests-grid">
         <div id="gpWalkCard" class="gp-quest-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong style="font-family:'Great Vibes',cursive;font-size:1.65rem;color:#D94E82;">Прогулка</strong>
+            <strong class="font-lolita" style="font-size:1.7rem;color:#D94E82;">Прогулка</strong>
             <span id="gpWalkBadge" class="gp-badge">3★ Прогулка</span>
           </div>
-          <div id="gpWalkVal" style="font-size:1.35rem;font-weight:800;margin:8px 0 4px;">— шагов</div>
+          <div id="gpWalkVal" class="font-rounded" style="font-size:1.35rem;margin:8px 0 4px;">— шагов</div>
           <div id="gpWalkSub" class="muted">Закрыто лентой — нажми крутить</div>
           <button type="button" id="gpSpinWalkBtn" class="gp-candy-btn" style="margin-top:10px;">🩰 Крутить шаги</button>
           <button type="button" id="gpWalkCheckBtn" class="gp-check-btn">♡ Выполнено 🩰</button>
@@ -513,10 +550,10 @@
 
         <div id="gpBoudoirCard" class="gp-quest-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong style="font-family:'Great Vibes',cursive;font-size:1.65rem;color:#D94E82;">Будуар</strong>
+            <strong class="font-lolita" style="font-size:1.7rem;color:#D94E82;">Будуар</strong>
             <span id="gpBoudoirBadge" class="gp-badge">Дело дня</span>
           </div>
-          <div id="gpBoudoirVal" style="font-size:1.15rem;font-weight:800;margin:8px 0 4px;">—</div>
+          <div id="gpBoudoirVal" class="font-rounded" style="font-size:1.1rem;margin:8px 0 4px;">—</div>
           <div id="gpBoudoirSub" class="muted">Закрыто лентой — нажми крутить</div>
           <button type="button" id="gpSpinBoudoirBtn" class="gp-candy-btn" style="margin-top:10px;">🎀 Крутить дело</button>
           <button type="button" id="gpBoudoirCheckBtn" class="gp-check-btn">♡ Выполнено 🌸</button>
@@ -535,6 +572,22 @@
         <div id="gpMenuResult" style="margin-top:12px;text-align:center;"></div>
       </div>
 
+      <div class="card">
+        <h2 class="card-title">Гача-список по дням</h2>
+        <div class="divider-line">୨୧ ┈ ♡ ┈ ୨୧</div>
+        <div class="row-grid">
+          <input type="date" id="dayGachaDate" aria-label="Дата списка" />
+          <button type="button" id="saveDayGachaListBtn" class="btn btn-primary shimmer">💾 Сохранить список дня</button>
+        </div>
+        <textarea id="dayGachaTextarea" style="margin-top:8px;" placeholder="Напиши варианты на день (каждый с новой строки или через запятую):&#10;Сочник&#10;Киндер&#10;Milka Oreo&#10;Моти с клубникой"></textarea>
+        <div class="row-grid" style="margin-top:8px;">
+          <button type="button" id="rollDayGachaBtn" class="gp-candy-btn">🎲 Рандом из списка дня</button>
+          <button type="button" id="clearDayGachaRollBtn" class="btn">↻ Сбросить выпадение дня</button>
+        </div>
+        <div id="dayGachaResult" style="margin-top:10px;text-align:center;"></div>
+        <div id="dayGachaHistory" class="measure-rows" style="margin-top:8px;"></div>
+      </div>
+
       <div class="row-grid">
         <button type="button" id="gpNewDayBtn" class="gp-candy-btn">🎀 Призвать задания нового дня</button>
         <button type="button" id="gpOpenStatsBtn" class="gp-candy-btn">🎀 Статистика и Дневник</button>
@@ -549,7 +602,7 @@
     <!-- TAB 3: ВРЕМЯ -->
     <section id="tab-time" class="panel">
       <div class="card">
-        <h2 class="card-title">🕒 Трекер времени (0:00–24:00)</h2>
+        <h2 class="card-title">Трекер времени (0:00–24:00)</h2>
         <div class="row-grid">
           <select id="timeCatSelect"></select>
           <input id="timeStartInp" type="number" min="0" max="23" placeholder="С (0–23)" value="9" />
@@ -571,7 +624,7 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">Фактики по времени</h2>
+        <h2 class="card-title">🕒 Фактики по времени</h2>
         <div class="divider-line">୨୧ ┈ ✧ ┈ ୨୧</div>
         <div id="timeFactsSummary" class="muted" style="text-align:center;font-weight:800;">—</div>
         <div id="timeFactsBars" class="bar-chart"></div>
@@ -581,8 +634,8 @@
     <!-- TAB 4: ЯПОНИЯ -->
     <section id="tab-japan" class="panel">
       <div class="card">
-        <h2 class="card-title">Копилка (100 000 ₽) • Яманотэ 🚄🇯🇵</h2>
-        <div id="japanText" class="muted" style="text-align:center;">0 / 100 000 ₽ (0%)</div>
+        <h2 class="card-title">Копилка (100 000 ₽) • Яманотэ 🚄</h2>
+        <div id="japanText" class="font-rounded" style="text-align:center;">0 / 100 000 ₽ (0%)</div>
         <div class="metro-wrap">
           <div class="metro-track">
             <div id="metroFill" class="metro-fill"></div>
@@ -592,15 +645,16 @@
         </div>
         <div class="row-grid">
           <input id="japanInput" type="number" placeholder="Сумма, ₽" min="0" />
-          <button id="japanAddBtn" class="btn btn-primary shimmer">Добавить</button>
+          <button type="button" id="japanAddBtn" class="btn btn-primary shimmer">Добавить</button>
         </div>
       </div>
 
       <div class="card">
-        <h2 class="card-title">Траты на категории поездки & Чек-лист покупок</h2>
+        <h2 class="card-title">Финансы поездки, категории и диаграммы</h2>
+        <div class="divider-line">୨୧ ⋆｡˚ ☁︎ ˚｡⋆｡ ┈ ✧ ┈ ⋆｡˚ ☁︎ ˚｡⋆｡ ୨୧</div>
         <div class="row-grid">
           <select id="tripCatSelect"></select>
-          <input id="tripItemName" type="text" placeholder="Что купить / статья..." />
+          <input id="tripItemName" type="text" placeholder="Что купить / статья расхода..." />
           <input id="tripItemCost" type="number" min="0" placeholder="Сумма, ₽" />
           <button type="button" id="addTripItemBtn" class="btn btn-primary shimmer">Добавить</button>
         </div>
@@ -609,19 +663,24 @@
           <button type="button" id="addTripCatBtn" class="btn">+ Категория</button>
         </div>
         <div id="tripCatChips" class="row-grid" style="margin-top:8px;"></div>
-        <div class="donut-wrap">
-          <svg id="tripDonutSvg" width="144" height="144" viewBox="0 0 144 144" aria-label="Диаграмма трат"></svg>
-          <div id="tripDonutLegend" style="flex:1;min-width:190px;"></div>
+        <div class="stats-2">
+          <div class="stat-box"><strong id="tripTotalSum">0 ₽</strong><span>ВСЕГО ПО КАТЕГОРИЯМ</span></div>
+          <div class="stat-box"><strong id="tripBoughtSum">0 ₽</strong><span>КУПЛЕНО / ОПЛАЧЕНО</span></div>
         </div>
-        <div id="tripItemsList" class="measure-rows"></div>
+        <div class="donut-wrap">
+          <svg id="tripDonutSvg" width="152" height="152" viewBox="0 0 152 152" aria-label="Диаграмма трат"></svg>
+          <div id="tripDonutLegend" style="flex:1;min-width:200px;"></div>
+        </div>
+        <div id="tripCategoryBars" class="fin-bars"></div>
+        <div id="tripItemsList" class="measure-rows" style="margin-top:12px;"></div>
       </div>
 
       <div class="card">
-        <h2 class="card-title">Посадочный талон на Синкансэн 🎫🚄</h2>
+        <h2 class="card-title">Посадочный талон на Синкансэн 🎫</h2>
         <div id="ticketCard" class="ticket-card">
           <div class="ticket-top">
             <span>🎀 SHINKANSEN PASS</span>
-            <span id="ticketPct">0%</span>
+            <span id="ticketPct" class="font-rounded">0%</span>
           </div>
           <div class="ticket-route">MINSK ➔ TOKYO</div>
           <div style="text-align:center;">
@@ -629,9 +688,9 @@
               Пассажир: <span id="ticketPassengerName">Принцесса Сакуры 🌸</span>
             </button>
           </div>
-          <div id="ticketStatus" style="text-align:center;font-weight:900;margin-top:8px;">БРОНИРОВАНИЕ МЕЧТЫ... ⏳</div>
+          <div id="ticketStatus" class="font-rounded" style="text-align:center;margin-top:8px;">БРОНИРОВАНИЕ МЕЧТЫ... ⏳</div>
         </div>
-        <button id="ticketFireworkBtn" class="btn btn-primary shimmer" style="width:100%;">Проверить салют билета ✨</button>
+        <button type="button" id="ticketFireworkBtn" class="btn btn-primary shimmer" style="width:100%;">Проверить салют билета ✨</button>
       </div>
 
       <div class="card">
@@ -642,10 +701,97 @@
       <div class="card">
         <h2 class="card-title">JSON</h2>
         <div class="row-grid">
-          <button id="exportBtn" class="btn">Скачать</button>
-          <button id="importBtn" class="btn">Загрузить</button>
+          <button type="button" id="exportBtn" class="btn">Скачать</button>
+          <button type="button" id="importBtn" class="btn">Загрузить</button>
         </div>
         <input id="importFile" type="file" accept="application/json" style="display:none;" />
+      </div>
+    </section>
+
+    <!-- TAB 5: ФИНАНСЫ -->
+    <section id="tab-finance" class="panel">
+      <div class="card">
+        <h2 class="card-title">Личные финансы и распределение</h2>
+        <div class="divider-line">୨୧ ⋆｡˚ ☁︎ ˚｡⋆｡ ┈ ♡ ┈ ⋆｡˚ ☁︎ ˚｡⋆｡ ୨୧</div>
+        <div class="cal-head">
+          <button type="button" id="finPrevMonthBtn" class="btn">◀</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <strong id="finMonthLabel" class="font-rounded" style="font-size:0.95rem;">—</strong>
+            <select id="finMonthSelect" class="theme-select" aria-label="Выбор месяца" style="padding:6px 10px;font-size:0.82rem;"></select>
+          </div>
+          <button type="button" id="finNextMonthBtn" class="btn">▶</button>
+        </div>
+
+        <div class="stats-4">
+          <div class="stat-box"><strong id="finKpiBalance">0 ₽</strong><span>БАЛАНС МЕСЯЦА</span></div>
+          <div class="stat-box"><strong id="finKpiIncome" class="fin-badge-inc">0 ₽</strong><span>ДОХОДЫ</span></div>
+          <div class="stat-box"><strong id="finKpiExpense" class="fin-badge-exp">0 ₽</strong><span>РАСХОДЫ</span></div>
+          <div class="stat-box"><strong id="finKpiSavings">0%</strong><span>НОРМА СБЕРЕЖЕНИЙ</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Новая операция</h2>
+        <div class="row-grid">
+          <select id="finTxType" aria-label="Тип операции">
+            <option value="expense">💸 Расход</option>
+            <option value="income">💖 Доход</option>
+          </select>
+          <input id="finTxAmount" type="number" min="0" step="1" placeholder="Сумма, ₽" />
+          <select id="finTxCategory" aria-label="Категория"></select>
+          <input id="finTxDate" type="date" aria-label="Дата операции" />
+        </div>
+        <div class="row-grid" style="margin-top:8px;">
+          <input id="finTxNote" type="text" placeholder="Заметка (например: матча, проезд, подарок)..." />
+          <button type="button" id="finAddTxBtn" class="btn btn-primary shimmer">＋ Добавить запись</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Категории финансов</h2>
+        <div class="row-grid">
+          <input id="finNewCatName" type="text" placeholder="Название категории..." />
+          <input id="finNewCatEmoji" type="text" placeholder="Эмодзи (🎀)" maxlength="4" />
+          <input id="finNewCatColor" type="color" value="#FF7597" aria-label="Цвет категории" style="padding:4px 8px;height:42px;" />
+          <button type="button" id="finAddCatBtn" class="btn">+ Категория</button>
+        </div>
+        <div id="finCatChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Диаграмма распределения по категориям</h2>
+        <div class="donut-wrap">
+          <svg id="finDonutSvg" width="172" height="172" viewBox="0 0 172 172" aria-label="Диаграмма расходов по категориям"></svg>
+          <div id="finDonutLegend" style="flex:1;min-width:210px;"></div>
+        </div>
+        <div id="finDonutTooltip" class="fin-tooltip">Наведи или нажми на сектор диаграммы для подробностей</div>
+        <div id="finCatBars" class="fin-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Динамика за последние 6 месяцев</h2>
+        <div class="muted" style="text-align:center;">
+          <span class="fin-badge-inc">■ Доходы</span> &nbsp; <span class="fin-badge-exp">■ Расходы</span>
+        </div>
+        <div id="finMultiChart" class="fin-multi-chart"></div>
+        <div id="finMultiBreakdown" class="measure-rows" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Операции за месяц</h2>
+        <div class="row-grid">
+          <select id="finFilterType" aria-label="Фильтр по типу">
+            <option value="all">Все операции</option>
+            <option value="expense">Только расходы</option>
+            <option value="income">Только доходы</option>
+          </select>
+          <select id="finFilterCat" aria-label="Фильтр по категории">
+            <option value="all">Все категории</option>
+          </select>
+          <button type="button" id="finExportCsvBtn" class="btn">📄 Экспорт CSV</button>
+          <button type="button" id="finExportJsonBtn" class="btn">🧾 Экспорт JSON</button>
+        </div>
+        <div id="finTxList" class="measure-rows" style="margin-top:10px;"></div>
       </div>
     </section>
   </div>
@@ -667,8 +813,8 @@
         <input id="modalHips" type="number" step="0.5" placeholder="Бёдра" />
       </div>
       <div class="row-grid" style="margin-top:12px;">
-        <button id="modalSave" class="btn btn-primary">Сохранить</button>
-        <button id="modalClose" class="btn">Закрыть</button>
+        <button type="button" id="modalSave" class="btn btn-primary">Сохранить</button>
+        <button type="button" id="modalClose" class="btn">Закрыть</button>
       </div>
     </div>
   </div>
@@ -683,9 +829,9 @@
       <label class="muted" style="display:block;margin-top:6px;">Затемнение: <span id="dimVal">0</span>%</label>
       <input id="bgDimRange" type="range" min="0" max="70" value="0" />
       <div class="row-grid" style="margin-top:12px;">
-        <button id="bgSaveBtn" class="btn btn-primary">Сохранить</button>
-        <button id="bgClearBtn" class="btn">Сброс</button>
-        <button id="bgCloseBtn" class="btn">Закрыть</button>
+        <button type="button" id="bgSaveBtn" class="btn btn-primary">Сохранить</button>
+        <button type="button" id="bgClearBtn" class="btn">Сброс</button>
+        <button type="button" id="bgCloseBtn" class="btn">Закрыть</button>
       </div>
     </div>
   </div>
@@ -693,11 +839,22 @@
   <div id="moodModal" class="modal-backdrop">
     <div class="modal-card">
       <h3 id="moodModalTitle" class="card-title">Карточка мудборда</h3>
-      <button id="moodGalleryBtn" class="btn btn-primary" style="width:100%;">🖼️ Выбрать из галереи</button>
+      <button type="button" id="moodGalleryBtn" class="btn btn-primary" style="width:100%;">🖼️ Выбрать из галереи</button>
       <input id="moodUrlInput" type="text" placeholder="Или вставь ссылку на фото / GIF" style="margin-top:10px;" />
       <div class="row-grid" style="margin-top:12px;">
-        <button id="moodSaveBtn" class="btn btn-primary">Сохранить</button>
-        <button id="moodCloseBtn" class="btn">Закрыть</button>
+        <button type="button" id="moodSaveBtn" class="btn btn-primary">Сохранить</button>
+        <button type="button" id="moodCloseBtn" class="btn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="passengerModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="card-title">Имя пассажира</h3>
+      <input id="passengerNameInput" type="text" placeholder="Принцесса Сакуры 🌸" />
+      <div class="row-grid" style="margin-top:12px;">
+        <button type="button" id="passengerSaveBtn" class="btn btn-primary">Сохранить</button>
+        <button type="button" id="passengerCloseBtn" class="btn">Закрыть</button>
       </div>
     </div>
   </div>
@@ -716,14 +873,16 @@
     </div>
   </div>
 
-  <button class="sweet-letter-fab" id="openLetterBtn" title="Послание дня">💌</button>
+  <button type="button" class="sweet-letter-fab" id="openLetterBtn" title="Послание дня">💌</button>
   <div id="toast" class="toast"></div>
 
   <script>
     const GOAL = 115500;
     const JAPAN_GOAL = 100000;
-    const STORAGE_KEY = "kawaii_tokyo_tracker_v18_coquette_canvas";
+    const STORAGE_KEY = "kawaii_tokyo_tracker_v20_finance_tab";
     const LEGACY_KEYS = [
+      "kawaii_tokyo_tracker_v19_weekly_japan_gacha",
+      "kawaii_tokyo_tracker_v18_coquette_canvas",
       "kawaii_tokyo_tracker_v17_verified_box",
       "kawaii_tokyo_tracker_v16_japan_budget",
       "kawaii_tokyo_tracker_v15_secret_gacha",
@@ -818,9 +977,21 @@
 
     const DEFAULT_TIME_CATS = ["Сон", "Учёба / Японский", "Прогулка", "Отдых", "Уход"];
     const DEFAULT_TRIP_CATS = ["Билеты", "Отель", "Еда и моти", "Шопинг", "Транспорт"];
+    const DEFAULT_FIN_CATS = [
+      { id: "food", name: "Еда и кафе", emoji: "🍰", color: "#FF7597" },
+      { id: "transport", name: "Транспорт", emoji: "🚄", color: "#60A5FA" },
+      { id: "beauty", name: "Красота и уход", emoji: "🎀", color: "#C084FC" },
+      { id: "shopping", name: "Шопинг", emoji: "🛍️", color: "#FFD166" },
+      { id: "study", name: "Учёба", emoji: "📚", color: "#77B28C" },
+      { id: "salary", name: "Доход / Подарки", emoji: "💖", color: "#34D399" }
+    ];
 
     function getTodayIso() {
       const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function toIso(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
@@ -852,10 +1023,14 @@
         japanSaved: 0, passengerName: "Принцесса Сакуры 🌸", ticketCelebrated: false,
         mood: MOOD_PRESETS.map((p) => ({ label: p.label, url: "" })),
         princess: defaultPrincess(),
+        dayGacha: {},
         timeCategories: [...DEFAULT_TIME_CATS],
         timeEntries: [],
         tripCategories: [...DEFAULT_TRIP_CATS],
-        tripItems: []
+        tripItems: [],
+        financeCategories: DEFAULT_FIN_CATS.map((c) => ({ ...c })),
+        financeTransactions: [],
+        financeMonth: getTodayIso().slice(0, 7)
       };
     }
 
@@ -887,10 +1062,18 @@
             stats: { ...defaultPrincess().stats, ...((parsed.princess && parsed.princess.stats) || {}) },
             history: Array.isArray(parsed.princess && parsed.princess.history) ? parsed.princess.history : []
           };
+          merged.dayGacha = parsed.dayGacha && typeof parsed.dayGacha === "object" ? parsed.dayGacha : {};
           merged.timeCategories = Array.isArray(parsed.timeCategories) && parsed.timeCategories.length ? parsed.timeCategories : [...DEFAULT_TIME_CATS];
           merged.timeEntries = Array.isArray(parsed.timeEntries) ? parsed.timeEntries : [];
           merged.tripCategories = Array.isArray(parsed.tripCategories) && parsed.tripCategories.length ? parsed.tripCategories : [...DEFAULT_TRIP_CATS];
           merged.tripItems = Array.isArray(parsed.tripItems) ? parsed.tripItems : [];
+          merged.financeCategories = Array.isArray(parsed.financeCategories) && parsed.financeCategories.length
+            ? parsed.financeCategories
+            : DEFAULT_FIN_CATS.map((c) => ({ ...c }));
+          merged.financeTransactions = Array.isArray(parsed.financeTransactions) ? parsed.financeTransactions : [];
+          merged.financeMonth = typeof parsed.financeMonth === "string" && /^\d{4}-\d{2}$/.test(parsed.financeMonth)
+            ? parsed.financeMonth
+            : getTodayIso().slice(0, 7);
           return merged;
         } catch {}
       }
@@ -898,24 +1081,32 @@
     }
 
     let state = loadMigratedState();
+    let weekSummaryOffset = 0;
     let wStatMode = "week";
     let wPeriodOffset = 0;
     let wShowAllMeasures = false;
     let activeMoodIndex = 0;
+    let activeFinSliceCat = null;
+
+    function byId(id) { return document.getElementById(id); }
 
     function save() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
-      catch { toast("Не хватило памяти браузера"); return false; }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Storage save failed:", err);
+      }
     }
 
-    function toast(m) {
-      const el = document.getElementById("toast");
+    function toast(msg) {
+      const el = byId("toast");
       if (!el) return;
-      el.textContent = m; el.classList.add("show");
-      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2300);
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    // Tokyo JST live clock with seconds
     function formatTokyoClockWithSeconds(now) {
       try {
         return new Intl.DateTimeFormat("ru-RU", {
@@ -928,21 +1119,18 @@
       } catch {
         const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
         const jst = new Date(utcMs + 9 * 3600000);
-        const hh = String(jst.getUTCHours()).padStart(2, "0");
-        const mm = String(jst.getUTCMinutes()).padStart(2, "0");
-        const ss = String(jst.getUTCSeconds()).padStart(2, "0");
-        return `${hh}:${mm}:${ss}`;
+        return [jst.getUTCHours(), jst.getUTCMinutes(), jst.getUTCSeconds()].map((n) => String(n).padStart(2, "0")).join(":");
       }
     }
 
     function updateDiaryHeader() {
       const now = new Date();
       const h = now.getHours();
-      const greet = document.getElementById("diaryGreeting");
-      const datePill = document.getElementById("diaryDatePill");
-      const clockBig = document.getElementById("tokyoClockBig");
+      const greet = byId("diaryGreeting");
+      const datePill = byId("diaryDatePill");
+      const clockBig = byId("tokyoClockBig");
       if (greet) greet.textContent = h < 12 ? "☀️ Доброе утро, принцесса" : (h < 18 ? "🌸 Добрый день, принцесса" : "🌙 Добрый вечер, принцесса");
-      if (datePill) datePill.textContent = "📅 " + now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+      if (datePill) datePill.textContent = "💌 " + now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
       if (clockBig) clockBig.textContent = formatTokyoClockWithSeconds(now) + " JST";
     }
     updateDiaryHeader();
@@ -950,7 +1138,7 @@
 
     function applyBg() {
       document.body.dataset.theme = state.theme || "sunny";
-      document.getElementById("themeSelect").value = state.theme || "sunny";
+      byId("themeSelect").value = state.theme || "sunny";
       const safeUrl = (state.bgUrl || "").replace(/"/g, "%22");
       document.documentElement.style.setProperty("--bg-custom-image", safeUrl ? `url("${safeUrl}")` : "none");
       document.documentElement.style.setProperty("--bg-custom-blur", `${state.bgBlur || 0}px`);
@@ -965,16 +1153,39 @@
       return Math.max(0, calCount + (Number(state.fastingBonusDays) || 0));
     }
 
+    function getCalendarWeekBounds(offsetWeeks = 0) {
+      const now = new Date();
+      const day = (now.getDay() + 6) % 7;
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day + offsetWeeks * 7);
+      const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 23, 59, 59);
+      return { start, end };
+    }
+
+    function renderWeekSummaryCard() {
+      const { start, end } = getCalendarWeekBounds(weekSummaryOffset);
+      let weekSum = 0;
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        weekSum += Number((state.deficits || {})[toIso(d)] || 0);
+      }
+      const weekPlan = Math.max(500, Number(state.weekPlan) || 8400);
+      const fmt = (d) => d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" });
+      byId("weekSummaryRange").textContent = `Неделя: ${fmt(start)} – ${fmt(end)}`;
+      byId("weekDeficitBig").textContent = `${weekSum > 0 ? "-" : ""}${weekSum.toLocaleString("ru-RU")} ккал`;
+      byId("weekPlanBar").style.width = `${Math.min(100, (weekSum / weekPlan) * 100)}%`;
+      byId("weekPlanInput").value = weekPlan;
+    }
+
     function renderAffirmations() {
       const p = MIRROR_PHRASES[(Number(state.mirrorIdx) || 0) % MIRROR_PHRASES.length];
-      document.getElementById("affirmJp").textContent = p[0];
-      document.getElementById("affirmReading").textContent = `${p[1]} • ${p[2]}`;
-      document.getElementById("affirmRu").textContent = p[3];
-      document.getElementById("sweetQuoteBox").textContent = SWEET_QUOTES[(Number(state.quoteIdx) || 0) % SWEET_QUOTES.length];
+      byId("affirmJp").textContent = p[0];
+      byId("affirmReading").textContent = `${p[1]} • ${p[2]}`;
+      byId("affirmRu").textContent = p[3];
+      byId("sweetQuoteBox").textContent = SWEET_QUOTES[(Number(state.quoteIdx) || 0) % SWEET_QUOTES.length];
     }
 
     function renderStickers() {
-      const box = document.getElementById("homeStickers"); box.innerHTML = "";
+      const box = byId("homeStickers"); box.innerHTML = "";
       (state.stickers || ["", "", ""]).forEach((url, i) => {
         const slot = document.createElement("div"); slot.className = "sticker-slot";
         slot.innerHTML = url ? `<img src="${url}" alt="" />` : `<span>＋</span>`;
@@ -995,9 +1206,7 @@
     function getPeriodBounds() {
       const now = new Date();
       if (wStatMode === "week") {
-        const day = (now.getDay() + 6) % 7;
-        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day + wPeriodOffset * 7);
-        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 23, 59, 59);
+        const { start, end } = getCalendarWeekBounds(wPeriodOffset);
         return { start, end, label: `${start.toLocaleDateString("ru-RU", { day: "numeric", month: "short" })} — ${end.toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}` };
       }
       const start = new Date(now.getFullYear(), now.getMonth() + wPeriodOffset, 1);
@@ -1005,13 +1214,9 @@
       return { start, end, label: start.toLocaleDateString("ru-RU", { month: "long", year: "numeric" }) };
     }
 
-    function toIso(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
     function renderWeightStats() {
       const { start, end, label } = getPeriodBounds();
-      document.getElementById("wPeriodLabel").textContent = label;
+      byId("wPeriodLabel").textContent = label;
       let sum = 0, daysCount = 0;
       const bars = [];
       if (wStatMode === "week") {
@@ -1036,44 +1241,34 @@
       }
 
       const ms = [...(state.measures || [])].sort((a, b) => a.date.localeCompare(b.date));
-      const inPeriod = ms.filter((m) => {
-        const dt = new Date(m.date + "T12:00:00");
-        return dt >= start && dt <= end;
-      });
+      const inPeriod = ms.filter((m) => { const dt = new Date(m.date + "T12:00:00"); return dt >= start && dt <= end; });
       let scaleDelta = 0;
       if (inPeriod.length >= 2 && inPeriod[0].weight && inPeriod[inPeriod.length - 1].weight) {
         scaleDelta = Number((inPeriod[inPeriod.length - 1].weight - inPeriod[0].weight).toFixed(1));
       }
 
-      document.getElementById("wStatDeficit").textContent = sum.toLocaleString("ru-RU");
-      document.getElementById("wStatEstKg").textContent = `${(sum / 7700).toFixed(2)} кг`;
-      document.getElementById("wStatScaleDelta").textContent = `${scaleDelta > 0 ? "+" : ""}${scaleDelta.toFixed(1)} кг`;
-      document.getElementById("wStatAvg").textContent = daysCount ? Math.round(sum / daysCount).toLocaleString("ru-RU") : "0";
+      byId("wStatDeficit").textContent = sum.toLocaleString("ru-RU");
+      byId("wStatEstKg").textContent = `${(sum / 7700).toFixed(2)} кг`;
+      byId("wStatScaleDelta").textContent = `${scaleDelta > 0 ? "+" : ""}${scaleDelta.toFixed(1)} кг`;
+      byId("wStatAvg").textContent = daysCount ? Math.round(sum / daysCount).toLocaleString("ru-RU") : "0";
 
-      const totalKg = totalDeficit() / 7700;
-      const remKg = totalKg % 1;
-      document.getElementById("wMilestoneText").textContent = `${remKg.toFixed(2)} / 1.00 кг`;
-      document.getElementById("wMilestoneBar").style.width = `${Math.min(100, remKg * 100)}%`;
+      const remKg = (totalDeficit() / 7700) % 1;
+      byId("wMilestoneText").textContent = `${remKg.toFixed(2)} / 1.00 кг`;
+      byId("wMilestoneBar").style.width = `${Math.min(100, remKg * 100)}%`;
 
-      const chart = document.getElementById("wChart");
+      const chart = byId("wChart");
       chart.className = `bar-chart ${wStatMode === "month" ? "cols-5" : ""}`;
       const maxVal = Math.max(1, ...bars.map((b) => b.val));
-      chart.innerHTML = bars.map((b) => {
-        const h = Math.max(6, Math.round((b.val / maxVal) * 90));
-        return `<div class="bar-col"><span class="bar-val">${b.val || ""}</span><div class="bar-fill" style="height:${h}px"></div><span class="bar-lbl">${b.lbl}</span></div>`;
-      }).join("");
+      chart.innerHTML = bars.map((b) => `<div class="bar-col"><span class="bar-val">${b.val || ""}</span><div class="bar-fill" style="height:${Math.max(6, Math.round((b.val / maxVal) * 90))}px"></div><span class="bar-lbl">${b.lbl}</span></div>`).join("");
 
       const listSource = wShowAllMeasures ? [...ms].reverse() : [...inPeriod].reverse();
-      const listEl = document.getElementById("wMeasuresList");
-      if (!listSource.length) {
-        listEl.innerHTML = `<div class="muted" style="text-align:center;">Замеров за период пока нет</div>`;
-      } else {
-        listEl.innerHTML = listSource.map((m, idx) => {
-          const prev = listSource[idx + 1];
-          const delta = prev && m.weight && prev.weight ? ` (${(m.weight - prev.weight) > 0 ? "+" : ""}${(m.weight - prev.weight).toFixed(1)})` : "";
-          return `<div class="measure-row"><span>${m.date}</span><strong>${m.weight || "—"} кг${delta}</strong></div>`;
-        }).join("");
-      }
+      byId("wMeasuresList").innerHTML = listSource.length
+        ? listSource.map((m, idx) => {
+            const prev = listSource[idx + 1];
+            const delta = prev && m.weight && prev.weight ? ` (${(m.weight - prev.weight) > 0 ? "+" : ""}${(m.weight - prev.weight).toFixed(1)})` : "";
+            return `<div class="measure-row"><span>${m.date}</span><strong>${m.weight || "—"} кг${delta}</strong></div>`;
+          }).join("")
+        : `<div class="muted" style="text-align:center;">Замеров за период пока нет</div>`;
     }
 
     function renderDayFacts() {
@@ -1085,25 +1280,20 @@
       });
       const ordered = [1, 2, 3, 4, 5, 6, 0].map((idx) => ({ lbl: wdNames[idx], val: totals[idx] }));
       const maxV = Math.max(...ordered.map((x) => x.val));
-      const positive = ordered.filter((x) => x.val > 0);
-      const best = positive.length ? [...positive].sort((a, b) => b.val - a.val)[0] : null;
-      const least = positive.length ? [...positive].sort((a, b) => a.val - b.val)[0] : null;
-      document.getElementById("dayFactsSummary").textContent = best
-        ? `Больше всего дефицит: ${best.lbl} (${best.val.toLocaleString("ru-RU")} ккал) • Меньше всего: ${least.lbl} (${least.val.toLocaleString("ru-RU")} ккал)`
+      const pos = ordered.filter((x) => x.val > 0);
+      byId("dayFactsSummary").textContent = pos.length
+        ? `Больше всего дефицит: ${[...pos].sort((a, b) => b.val - a.val)[0].lbl} • Меньше всего: ${[...pos].sort((a, b) => a.val - b.val)[0].lbl}`
         : "Отмечай дефицит в календаре, чтобы увидеть фактики по дням недели.";
-      const bars = document.getElementById("dayFactsBars");
+      const bars = byId("dayFactsBars");
       bars.className = "bar-chart";
-      bars.innerHTML = ordered.map((x) => {
-        const h = maxV > 0 ? Math.max(6, Math.round((x.val / maxV) * 86)) : 6;
-        return `<div class="bar-col"><span class="bar-val">${x.val || ""}</span><div class="bar-fill" style="height:${h}px"></div><span class="bar-lbl">${x.lbl}</span></div>`;
-      }).join("");
+      bars.innerHTML = ordered.map((x) => `<div class="bar-col"><span class="bar-val">${x.val || ""}</span><div class="bar-fill" style="height:${maxV > 0 ? Math.max(6, Math.round((x.val / maxV) * 86)) : 6}px"></div><span class="bar-lbl">${x.lbl}</span></div>`).join("");
     }
 
     function renderCalendar() {
       const y = state.calYear, m = state.calMonth;
-      document.getElementById("calTitle").textContent = new Date(y, m, 1).toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
+      byId("calTitle").textContent = new Date(y, m, 1).toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
       const offset = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
-      const grid = document.getElementById("calGrid"); grid.innerHTML = "";
+      const grid = byId("calGrid"); grid.innerHTML = "";
       let monthKcal = 0;
       ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].forEach((lbl) => {
         grid.innerHTML += `<div class="cal-cell empty" style="min-height:24px;font-size:0.72rem;color:var(--muted);">${lbl}</div>`;
@@ -1121,7 +1311,7 @@
         el.onclick = () => openDay(iso);
         grid.appendChild(el);
       }
-      document.getElementById("calMonthSummary").textContent = monthKcal > 0
+      byId("calMonthSummary").textContent = monthKcal > 0
         ? `За месяц: −${monthKcal.toLocaleString("ru-RU")} ккал • оценка ~${(monthKcal / 7700).toFixed(2)} кг`
         : "Нажми на день в сетке, чтобы отметить минус ккал";
     }
@@ -1129,46 +1319,38 @@
     function canMeasure(iso) {
       const t = new Date(iso + "T12:00:00").getTime();
       for (const item of state.measures || []) {
-        const diff = Math.abs(t - new Date(item.date + "T12:00:00").getTime()) / 86400000;
-        if (diff < 7) return { ok: false, left: Math.max(1, Math.ceil(7 - diff)) };
+        if (Math.abs(t - new Date(item.date + "T12:00:00").getTime()) / 86400000 < 7) return false;
       }
-      return { ok: true, left: 0 };
+      return true;
     }
 
     function openDay(iso) {
       state.selected = iso; save();
-      document.getElementById("modalTitle").textContent = iso;
+      byId("modalTitle").textContent = iso;
       const def = Number((state.deficits || {})[iso] || 0);
-      document.getElementById("modalDeficit").value = def || "";
-      document.getElementById("modalLossPreview").textContent = `Оценка: −${(def / 7700).toFixed(2)} кг`;
-      document.getElementById("modalFasting").checked = !!(state.fastingDays && state.fastingDays[iso]);
-      const c = canMeasure(iso);
-      ["modalWeight", "modalWaist", "modalHips"].forEach((id) => { const el = document.getElementById(id); el.value = ""; el.disabled = !c.ok; });
-      document.getElementById("lockMsg").textContent = c.ok ? "Замеры (раз в 7 дней):" : `Следующий замер через ${c.left} дн.`;
-      document.getElementById("dayModal").classList.add("open");
+      byId("modalDeficit").value = def || "";
+      byId("modalLossPreview").textContent = `Оценка: −${(def / 7700).toFixed(2)} кг`;
+      byId("modalFasting").checked = !!(state.fastingDays && state.fastingDays[iso]);
+      const ok = canMeasure(iso);
+      ["modalWeight", "modalWaist", "modalHips"].forEach((id) => { const el = byId(id); el.value = ""; el.disabled = !ok; });
+      byId("lockMsg").textContent = ok ? "Замеры (раз в 7 дней):" : "Замер уже был в последние 7 дней";
+      byId("dayModal").classList.add("open");
     }
 
     function renderWeight() {
       const done = totalDeficit(), left = Math.max(0, GOAL - done), pct = Math.min(100, (done / GOAL) * 100);
       const step = Math.max(250, Number(state.step) || 600), days = Math.ceil(left / step);
       const dt = new Date(Date.now() + days * 86400000).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
-      document.getElementById("countdownNum").textContent = left.toLocaleString("ru-RU");
-      document.getElementById("targetDateText").textContent = left === 0 ? "0 — ЦЕЛЬ ✨" : dt.toUpperCase();
-      document.getElementById("pathBar").style.width = `${pct}%`;
-      document.getElementById("pathPct").textContent = `${pct.toFixed(1)}%`;
-      document.getElementById("stepLabel").textContent = step;
-      document.getElementById("stepSlider").value = step;
+      byId("countdownNum").textContent = left.toLocaleString("ru-RU");
+      byId("targetDateText").textContent = left === 0 ? "0 — ЦЕЛЬ ✨" : dt.toUpperCase();
+      byId("pathBar").style.width = `${pct}%`;
+      byId("pathPct").textContent = `${pct.toFixed(1)}%`;
+      byId("stepLabel").textContent = step;
+      byId("stepSlider").value = step;
       const fDays = getFastingDaysCount();
-      document.getElementById("fastingCount").textContent = fDays;
-      document.getElementById("fastingHours").textContent = `${fDays * 24} ч`;
-      document.getElementById("antiSlipNote").textContent = `Побед: ${state.antiSlip || 0}`;
-
-      const now = Date.now();
-      const week = Object.entries(state.deficits || {}).filter(([d]) => (now - new Date(d + "T12:00:00").getTime()) / 86400000 <= 7).reduce((a, [, b]) => a + (Number(b) || 0), 0);
-      const weekPlan = Math.max(500, Number(state.weekPlan) || 8400);
-      document.getElementById("weekDeficitBig").textContent = `${week > 0 ? "-" : ""}${week.toLocaleString("ru-RU")} ккал`;
-      document.getElementById("weekPlanBar").style.width = `${Math.min(100, (week / weekPlan) * 100)}%`;
-      document.getElementById("weekPlanInput").value = weekPlan;
+      byId("fastingCount").textContent = fDays;
+      byId("fastingHours").textContent = `${fDays * 24} ч`;
+      byId("antiSlipNote").textContent = `Побед: ${state.antiSlip || 0}`;
 
       const ms = [...(state.measures || [])].sort((a, b) => a.date.localeCompare(b.date));
       let wText = "0 кг", waistText = "0%", hipsText = "0%";
@@ -1178,18 +1360,18 @@
         if (prev.waist && curr.waist) { const dp = (((curr.waist - prev.waist) / prev.waist) * 100).toFixed(1); waistText = `${dp > 0 ? "+" : ""}${dp}%`; }
         if (prev.hips && curr.hips) { const dp = (((curr.hips - prev.hips) / prev.hips) * 100).toFixed(1); hipsText = `${dp > 0 ? "+" : ""}${dp}%`; }
       }
-      document.getElementById("weightDeltaText").textContent = wText;
-      document.getElementById("waistPctText").textContent = waistText;
-      document.getElementById("hipsPctText").textContent = hipsText;
+      byId("weightDeltaText").textContent = wText;
+      byId("waistPctText").textContent = waistText;
+      byId("hipsPctText").textContent = hipsText;
 
       renderAffirmations();
       renderStickers();
       renderCalendar();
+      renderWeekSummaryCard();
       renderWeightStats();
       renderDayFacts();
     }
 
-    // Princess Gacha
     function gpRank(streak) {
       if (streak >= 14) return "Королева Чаепития";
       if (streak >= 7) return "Принцесса Будуара";
@@ -1206,49 +1388,70 @@
     function rollTreat(pity3) {
       let stars = 3;
       if (pity3 >= 4) stars = Math.random() < 0.65 ? 4 : 5;
-      else {
-        const r = Math.random();
-        stars = r < 0.55 ? 3 : (r < 0.85 ? 4 : 5);
-      }
+      else { const r = Math.random(); stars = r < 0.55 ? 3 : (r < 0.85 ? 4 : 5); }
       const pool = stars === 5 ? GP_MENU_5 : (stars === 4 ? GP_MENU_4 : GP_MENU_3);
       return { stars, name: pool[Math.floor(Math.random() * pool.length)] };
     }
 
+    function renderDayGacha() {
+      const dateInp = byId("dayGachaDate");
+      if (!dateInp.value) dateInp.value = getTodayIso();
+      const iso = dateInp.value;
+      const entry = state.dayGacha[iso] || { items: [], rolled: null, rolls: [] };
+      const ta = byId("dayGachaTextarea");
+      if (document.activeElement !== ta) ta.value = (entry.items || []).join("\n");
+
+      const resEl = byId("dayGachaResult");
+      if (entry.rolled) {
+        resEl.innerHTML = `<div style="padding:12px;border-radius:18px;border:2px solid #E2B67A;background:#FFF5F9;color:#4A2433;"><strong>🎲 Выпало на ${iso}:</strong><div style="font-size:1.1rem;font-weight:900;margin-top:4px;">${entry.rolled}</div></div>`;
+      } else {
+        resEl.innerHTML = `<div class="muted">Сохрани список и нажми «Рандом из списка дня»</div>`;
+      }
+
+      const histEl = byId("dayGachaHistory");
+      const allRolls = Object.entries(state.dayGacha)
+        .flatMap(([d, obj]) => (obj.rolls || []).map((r) => ({ date: d, text: r })))
+        .slice(-8).reverse();
+      histEl.innerHTML = allRolls.length
+        ? allRolls.map((r) => `<div class="gp-history-item"><strong>${r.date}</strong> • ${r.text}</div>`).join("")
+        : "";
+    }
+
     function renderPrincess() {
       const gp = state.princess;
-      document.getElementById("gpStreakTitle").textContent = `👑 ${gp.streak || 0} дней подряд`;
-      document.getElementById("gpStreakRank").textContent = gpRank(gp.streak || 0);
+      byId("gpStreakTitle").textContent = `👑 ${gp.streak || 0} дней подряд`;
+      byId("gpStreakRank").textContent = gpRank(gp.streak || 0);
 
-      const walkCard = document.getElementById("gpWalkCard");
+      const walkCard = byId("gpWalkCard");
       walkCard.classList.toggle("done", !!gp.walkDone);
-      document.getElementById("gpWalkBadge").textContent = gp.walk ? gp.walk.rarity : "3★ / 4★ / 5★";
-      document.getElementById("gpWalkBadge").className = "gp-badge" + (gp.walk && gp.walk.stars === 5 ? " star5" : "");
-      document.getElementById("gpWalkVal").textContent = gp.walk ? gp.walk.label : "— шагов";
-      document.getElementById("gpWalkSub").textContent = gp.walk ? (gp.walk.steps === 0 ? "Королевский отдых" : "Слот шагов выкручен") : "Закрыто лентой — нажми крутить";
-      document.getElementById("gpWalkCheckBtn").classList.toggle("checked", !!gp.walkDone);
-      document.getElementById("gpWalkCheckBtn").textContent = gp.walkDone ? "💖 Выполнено 🩰" : "♡ Выполнено 🩰";
+      byId("gpWalkBadge").textContent = gp.walk ? gp.walk.rarity : "3★ / 4★ / 5★";
+      byId("gpWalkBadge").className = "gp-badge" + (gp.walk && gp.walk.stars === 5 ? " star5" : "");
+      byId("gpWalkVal").textContent = gp.walk ? gp.walk.label : "— шагов";
+      byId("gpWalkSub").textContent = gp.walk ? (gp.walk.steps === 0 ? "Королевский отдых" : "Слот шагов выкручен") : "Закрыто лентой — нажми крутить";
+      byId("gpWalkCheckBtn").classList.toggle("checked", !!gp.walkDone);
+      byId("gpWalkCheckBtn").textContent = gp.walkDone ? "💖 Выполнено 🩰" : "♡ Выполнено 🩰";
 
-      const bCard = document.getElementById("gpBoudoirCard");
+      const bCard = byId("gpBoudoirCard");
       bCard.classList.toggle("done", !!gp.boudoirDone);
-      document.getElementById("gpBoudoirBadge").textContent = gp.boudoir ? gp.boudoir.cat : "Будуар (11 дел)";
-      document.getElementById("gpBoudoirVal").textContent = gp.boudoir ? gp.boudoir.text : "—";
-      document.getElementById("gpBoudoirSub").textContent = gp.boudoir ? "Карточка дела открыта" : "Закрыто лентой — нажми крутить";
-      document.getElementById("gpBoudoirCheckBtn").classList.toggle("checked", !!gp.boudoirDone);
-      document.getElementById("gpBoudoirCheckBtn").textContent = gp.boudoirDone ? "💖 Выполнено 🌸" : "♡ Выполнено 🌸";
+      byId("gpBoudoirBadge").textContent = gp.boudoir ? gp.boudoir.cat : "Будуар (11 дел)";
+      byId("gpBoudoirVal").textContent = gp.boudoir ? gp.boudoir.text : "—";
+      byId("gpBoudoirSub").textContent = gp.boudoir ? "Карточка дела открыта" : "Закрыто лентой — нажми крутить";
+      byId("gpBoudoirCheckBtn").classList.toggle("checked", !!gp.boudoirDone);
+      byId("gpBoudoirCheckBtn").textContent = gp.boudoirDone ? "💖 Выполнено 🌸" : "♡ Выполнено 🌸";
 
       const bothReady = !!(gp.walk && gp.boudoir && gp.walkDone && gp.boudoirDone);
-      const menuBtn = document.getElementById("gpOpenMenuBtn");
-      const giftIcon = document.getElementById("secretGiftIcon");
-      const hint = document.getElementById("secretBoxHint");
-      const res = document.getElementById("gpMenuResult");
+      const menuBtn = byId("gpOpenMenuBtn");
+      const giftIcon = byId("secretGiftIcon");
+      const hint = byId("secretBoxHint");
+      const res = byId("gpMenuResult");
 
       if (gp.treat) {
         menuBtn.disabled = true;
         menuBtn.textContent = "🔒 Шкатулка открыта и заблокирована до нового дня";
         giftIcon.textContent = "🎀";
-        hint.textContent = "Сюрприз дня уже получен. Для нового броска нажми «Призвать задания нового дня».";
+        hint.textContent = "Сюрприз дня уже получен.";
         const gold = gp.treat.stars === 5 ? "border-color:#F4B41A;background:#FFF8DF;color:#7A4B00;" : "";
-        res.innerHTML = `<div style="padding:14px;border-radius:20px;border:2px solid #E2B67A;background:#FFF5F9;${gold}"><div style="font-size:0.82rem;font-weight:800;">${"★".repeat(gp.treat.stars)} СЕКРЕТНЫЙ СЮРПРИЗ</div><div style="font-size:1.08rem;font-weight:900;margin-top:4px;">${gp.treat.name}</div></div>`;
+        res.innerHTML = `<div style="padding:14px;border-radius:20px;border:2px solid #E2B67A;background:#FFF5F9;color:#4A2433;${gold}"><div style="font-size:0.82rem;font-weight:800;">${"★".repeat(gp.treat.stars)} СЕКРЕТНЫЙ СЮРПРИЗ</div><div style="font-size:1.08rem;font-weight:900;margin-top:4px;">${gp.treat.name}</div></div>`;
       } else {
         giftIcon.textContent = bothReady ? "✨🎁✨" : "🎁";
         hint.textContent = bothReady ? "Оба дела выполнены! Нажми, чтобы распечатать секретный сюрприз." : "Секретный рандом: содержимое скрыто до открытия!";
@@ -1257,22 +1460,20 @@
         res.innerHTML = "";
       }
 
-      const histBox = document.getElementById("gpHistoryList");
+      const histBox = byId("gpHistoryList");
       histBox.style.display = gp.historyOpen ? "block" : "none";
       histBox.innerHTML = gp.history.length
         ? gp.history.slice(0, 12).map((h) => `<div class="gp-history-item"><strong>${h.date}</strong> • ${"★".repeat(h.stars || 0)} ${h.treat}</div>`).join("")
         : `<div class="muted" style="text-align:center;">Пока нет открытых сюрпризов</div>`;
+
+      renderDayGacha();
     }
 
-    // Time Tab
     function renderTimeTab() {
-      const sel = document.getElementById("timeCatSelect");
+      const sel = byId("timeCatSelect");
       sel.innerHTML = state.timeCategories.map((c) => `<option value="${c}">${c}</option>`).join("");
-
-      const chips = document.getElementById("timeCatChips");
-      chips.innerHTML = state.timeCategories.map((c) =>
-        `<button type="button" class="btn" style="padding:6px 10px;font-size:0.78rem;" data-del-time-cat="${c}">🌸 ${c} ✕</button>`
-      ).join("");
+      const chips = byId("timeCatChips");
+      chips.innerHTML = state.timeCategories.map((c) => `<button type="button" class="btn" style="padding:6px 10px;font-size:0.78rem;" data-del-time-cat="${c}">🌸 ${c} ✕</button>`).join("");
       chips.querySelectorAll("[data-del-time-cat]").forEach((btn) => {
         btn.onclick = () => {
           if (state.timeCategories.length <= 1) return toast("Нужна хотя бы 1 категория");
@@ -1282,44 +1483,28 @@
       });
 
       const hourMap = Array(24).fill("");
-      state.timeEntries.forEach((e) => {
-        for (let h = e.start; h < e.end && h < 24; h++) hourMap[h] = e.category;
-      });
-      document.getElementById("timelineGrid").innerHTML = hourMap.map((cat, h) =>
-        `<div class="hour-slot ${cat ? "filled" : ""}" title="${cat || "Свободно"}">${String(h).padStart(2, "0")}:00</div>`
-      ).join("");
+      state.timeEntries.forEach((e) => { for (let h = e.start; h < e.end && h < 24; h++) hourMap[h] = e.category; });
+      byId("timelineGrid").innerHTML = hourMap.map((cat, h) => `<div class="hour-slot ${cat ? "filled" : ""}" title="${cat || "Свободно"}">${String(h).padStart(2, "0")}:00</div>`).join("");
 
-      document.getElementById("timeEntriesList").innerHTML = state.timeEntries.length
-        ? state.timeEntries.slice().reverse().map((e) =>
-            `<div class="measure-row"><span>${e.date} • <strong>${String(e.start).padStart(2, "0")}:00–${String(e.end).padStart(2, "0")}:00</strong> (${e.category})</span><button type="button" class="btn" style="padding:4px 8px;font-size:0.75rem;" data-del-entry="${e.id}">✕</button></div>`
-          ).join("")
+      byId("timeEntriesList").innerHTML = state.timeEntries.length
+        ? state.timeEntries.slice().reverse().map((e) => `<div class="measure-row"><span>${e.date} • <strong>${String(e.start).padStart(2, "0")}:00–${String(e.end).padStart(2, "0")}:00</strong> (${e.category})</span><button type="button" class="btn" style="padding:4px 8px;font-size:0.75rem;" data-del-entry="${e.id}">✕</button></div>`).join("")
         : `<div class="muted" style="text-align:center;">Записей времени пока нет</div>`;
-
       document.querySelectorAll("[data-del-entry]").forEach((btn) => {
-        btn.onclick = () => {
-          state.timeEntries = state.timeEntries.filter((x) => x.id !== btn.dataset.delEntry);
-          save(); renderTimeTab();
-        };
+        btn.onclick = () => { state.timeEntries = state.timeEntries.filter((x) => x.id !== btn.dataset.delEntry); save(); renderTimeTab(); };
       });
 
       const nowPrefix = getTodayIso().slice(0, 7);
-      const monthEntries = state.timeEntries.filter((e) => (e.date || "").startsWith(nowPrefix));
-      const catHours = {};
-      let totalH = 0;
-      monthEntries.forEach((e) => {
+      const catHours = {}; let totalH = 0;
+      state.timeEntries.filter((e) => (e.date || "").startsWith(nowPrefix)).forEach((e) => {
         const dur = Math.max(0, (Number(e.end) || 0) - (Number(e.start) || 0));
-        catHours[e.category] = (catHours[e.category] || 0) + dur;
-        totalH += dur;
+        catHours[e.category] = (catHours[e.category] || 0) + dur; totalH += dur;
       });
-      const statsEl = document.getElementById("timeMonthStats");
-      if (!totalH) {
-        statsEl.innerHTML = `<div class="muted" style="text-align:center;">Добавь записи времени за текущий месяц для % статистики</div>`;
-      } else {
-        statsEl.innerHTML = Object.entries(catHours).sort((a, b) => b[1] - a[1]).map(([cat, h]) => {
-          const pct = Math.round((h / totalH) * 100);
-          return `<div class="measure-row" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;"><span>${cat}</span><strong>${h} ч (${pct}%)</strong></div><div class="progress-track" style="height:8px;margin:0;"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
-        }).join("");
-      }
+      byId("timeMonthStats").innerHTML = totalH
+        ? Object.entries(catHours).sort((a, b) => b[1] - a[1]).map(([cat, h]) => {
+            const pct = Math.round((h / totalH) * 100);
+            return `<div class="measure-row" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;"><span>${cat}</span><strong>${h} ч (${pct}%)</strong></div><div class="progress-track" style="height:8px;margin:0;"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+          }).join("")
+        : `<div class="muted" style="text-align:center;">Добавь записи времени за текущий месяц для % статистики</div>`;
 
       const wdNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
       const wdHours = [0, 0, 0, 0, 0, 0, 0];
@@ -1330,68 +1515,76 @@
       const ordered = [1, 2, 3, 4, 5, 6, 0].map((idx) => ({ lbl: wdNames[idx], val: wdHours[idx] }));
       const maxH = Math.max(...ordered.map((x) => x.val));
       const pos = ordered.filter((x) => x.val > 0);
-      document.getElementById("timeFactsSummary").textContent = pos.length
+      byId("timeFactsSummary").textContent = pos.length
         ? `Больше всего записей: ${[...pos].sort((a, b) => b.val - a.val)[0].lbl} • Меньше всего: ${[...pos].sort((a, b) => a.val - b.val)[0].lbl}`
         : "Запиши часы в трекере, чтобы увидеть фактики по дням.";
-      const bars = document.getElementById("timeFactsBars");
+      const bars = byId("timeFactsBars");
       bars.className = "bar-chart";
-      bars.innerHTML = ordered.map((x) => {
-        const h = maxH > 0 ? Math.max(6, Math.round((x.val / maxH) * 86)) : 6;
-        return `<div class="bar-col"><span class="bar-val">${x.val ? x.val + "ч" : ""}</span><div class="bar-fill" style="height:${h}px"></div><span class="bar-lbl">${x.lbl}</span></div>`;
-      }).join("");
+      bars.innerHTML = ordered.map((x) => `<div class="bar-col"><span class="bar-val">${x.val ? x.val + "ч" : ""}</span><div class="bar-fill" style="height:${maxH > 0 ? Math.max(6, Math.round((x.val / maxH) * 86)) : 6}px"></div><span class="bar-lbl">${x.lbl}</span></div>`).join("");
     }
 
-    // Japan Tab
-    function renderTripDonut() {
-      const svg = document.getElementById("tripDonutSvg");
-      const legend = document.getElementById("tripDonutLegend");
+    function renderTripDonutAndBars() {
+      const svg = byId("tripDonutSvg");
+      const legend = byId("tripDonutLegend");
+      const barsEl = byId("tripCategoryBars");
       const palette = ["#FF7597", "#FFD166", "#77B28C", "#C084FC", "#60A5FA", "#FB7185"];
       const totals = {};
       state.tripCategories.forEach((c) => { totals[c] = 0; });
-      state.tripItems.forEach((it) => { totals[it.category] = (totals[it.category] || 0) + (Number(it.cost) || 0); });
+      let boughtSum = 0;
+      state.tripItems.forEach((it) => {
+        const cost = Number(it.cost) || 0;
+        totals[it.category] = (totals[it.category] || 0) + cost;
+        if (it.bought) boughtSum += cost;
+      });
       const entries = Object.entries(totals);
       const sum = entries.reduce((a, [, b]) => a + b, 0);
+      byId("tripTotalSum").textContent = `${sum.toLocaleString("ru-RU")} ₽`;
+      byId("tripBoughtSum").textContent = `${boughtSum.toLocaleString("ru-RU")} ₽`;
 
       if (!sum) {
-        svg.innerHTML = `<circle cx="72" cy="72" r="50" fill="none" stroke="rgba(255,117,151,0.22)" stroke-width="20"/><text x="72" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#8C4E65">0 ₽</text>`;
-        legend.innerHTML = `<div class="muted">Добавь траты или покупки для диаграммы</div>`;
+        svg.innerHTML = `<circle cx="76" cy="76" r="52" fill="none" stroke="rgba(255,117,151,0.22)" stroke-width="20"/><text x="76" y="80" text-anchor="middle" font-size="13" font-weight="900" fill="#8C4E65">0 ₽</text>`;
+        legend.innerHTML = `<div class="muted">Добавь покупки или статьи трат для диаграммы</div>`;
+        barsEl.innerHTML = "";
         return;
       }
 
-      const circ = 2 * Math.PI * 50;
+      const circ = 2 * Math.PI * 52;
       let offset = 0;
       svg.innerHTML = entries.map(([cat, val], i) => {
         const frac = val / sum;
         const dash = frac * circ;
-        const el = `<circle cx="72" cy="72" r="50" fill="none" stroke="${palette[i % palette.length]}" stroke-width="20" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 72 72)"/>`;
+        const el = `<circle cx="76" cy="76" r="52" fill="none" stroke="${palette[i % palette.length]}" stroke-width="20" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 76 76)"/>`;
         offset += dash;
         return el;
-      }).join("") + `<text x="72" y="76" text-anchor="middle" font-size="12" font-weight="900" fill="#4A2433">${Math.round(sum / 1000)}к ₽</text>`;
+      }).join("") + `<text x="76" y="80" text-anchor="middle" font-size="13" font-weight="900" fill="#4A2433">${Math.round(sum / 1000)}к ₽</text>`;
 
       legend.innerHTML = entries.map(([cat, val], i) => {
         const pct = Math.round((val / sum) * 100);
-        return `<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.84rem;margin-bottom:4px;"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${palette[i % palette.length]};margin-right:6px;"></span>${cat}</span><strong>${val.toLocaleString("ru-RU")} ₽ (${pct}%)</strong></div>`;
+        return `<div style="display:flex;align-items:center;justify-content:space-between;font-family:'M PLUS Rounded 1c',sans-serif;font-size:0.82rem;margin-bottom:4px;"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${palette[i % palette.length]};margin-right:6px;"></span>${cat}</span><strong>${val.toLocaleString("ru-RU")} ₽ (${pct}%)</strong></div>`;
+      }).join("");
+
+      barsEl.innerHTML = entries.map(([cat, val], i) => {
+        const pct = Math.round((val / sum) * 100);
+        return `<div class="measure-row" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;font-size:0.82rem;"><span>${cat}</span><strong>${val.toLocaleString("ru-RU")} ₽ • ${pct}%</strong></div><div class="progress-track" style="height:8px;margin:0;"><div class="progress-fill" style="width:${pct}%;background:${palette[i % palette.length]}"></div></div></div>`;
       }).join("");
     }
 
     function renderJapan() {
       const s = Number(state.japanSaved) || 0, pct = Math.min(100, (s / JAPAN_GOAL) * 100);
-      document.getElementById("japanText").textContent = `${s.toLocaleString("ru-RU")} / 100 000 ₽ (${Math.round(pct)}%)`;
-      document.getElementById("metroFill").style.width = `${pct}%`;
-      document.getElementById("metroTrain").style.left = `${pct}%`;
+      byId("japanText").textContent = `${s.toLocaleString("ru-RU")} / 100 000 ₽ (${Math.round(pct)}%)`;
+      byId("metroFill").style.width = `${pct}%`;
+      byId("metroTrain").style.left = `${pct}%`;
 
-      const stBox = document.getElementById("metroStations"); stBox.innerHTML = "";
+      const stBox = byId("metroStations"); stBox.innerHTML = "";
       METRO_STATIONS.forEach((st, idx) => {
         const reached = s >= st.amt, pos = idx % 2 === 0 ? "top" : "bottom";
         stBox.innerHTML += `<div class="metro-station ${pos} ${reached ? "reached" : ""}"><div class="metro-label">${st.name}<span style="display:block;font-size:8px;color:var(--muted);">${st.amt / 1000}к</span></div><div class="metro-dot">${reached ? "💖" : st.icon}</div></div>`;
       });
 
-      const tripSel = document.getElementById("tripCatSelect");
+      const tripSel = byId("tripCatSelect");
       tripSel.innerHTML = state.tripCategories.map((c) => `<option value="${c}">${c}</option>`).join("");
-      const tripChips = document.getElementById("tripCatChips");
-      tripChips.innerHTML = state.tripCategories.map((c) =>
-        `<button type="button" class="btn" style="padding:6px 10px;font-size:0.78rem;" data-del-trip-cat="${c}">🇯🇵 ${c} ✕</button>`
-      ).join("");
+      const tripChips = byId("tripCatChips");
+      tripChips.innerHTML = state.tripCategories.map((c) => `<button type="button" class="btn" style="padding:6px 10px;font-size:0.78rem;" data-del-trip-cat="${c}">🇯🇵 ${c} ✕</button>`).join("");
       tripChips.querySelectorAll("[data-del-trip-cat]").forEach((btn) => {
         btn.onclick = () => {
           if (state.tripCategories.length <= 1) return toast("Нужна хотя бы 1 категория");
@@ -1400,55 +1593,234 @@
         };
       });
 
-      renderTripDonut();
-      document.getElementById("tripItemsList").innerHTML = state.tripItems.length
-        ? state.tripItems.map((it) =>
-            `<div class="measure-row"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;"><input type="checkbox" ${it.bought ? "checked" : ""} data-toggle-trip="${it.id}" style="width:auto;"/><span style="${it.bought ? "text-decoration:line-through;opacity:0.65;" : ""}">${it.name} <small class="muted">(${it.category})</small></span></label><span><strong>${Number(it.cost || 0).toLocaleString("ru-RU")} ₽</strong> <button type="button" class="btn" style="padding:2px 7px;font-size:0.74rem;" data-del-trip="${it.id}">✕</button></span></div>`
-          ).join("")
+      renderTripDonutAndBars();
+
+      byId("tripItemsList").innerHTML = state.tripItems.length
+        ? state.tripItems.map((it) => `<div class="measure-row"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;"><input type="checkbox" ${it.bought ? "checked" : ""} data-toggle-trip="${it.id}" style="width:auto;"/><span style="${it.bought ? "text-decoration:line-through;opacity:0.65;" : ""}">${it.name} <small class="muted">(${it.category})</small></span></label><span><strong>${Number(it.cost || 0).toLocaleString("ru-RU")} ₽</strong> <button type="button" class="btn" style="padding:2px 7px;font-size:0.74rem;" data-del-trip="${it.id}">✕</button></span></div>`).join("")
         : `<div class="muted" style="text-align:center;">Список покупок и трат пуст</div>`;
 
       document.querySelectorAll("[data-toggle-trip]").forEach((cb) => {
-        cb.onchange = () => {
-          const item = state.tripItems.find((x) => x.id === cb.dataset.toggleTrip);
-          if (item) { item.bought = cb.checked; save(); renderJapan(); }
-        };
+        cb.onchange = () => { const item = state.tripItems.find((x) => x.id === cb.dataset.toggleTrip); if (item) { item.bought = cb.checked; save(); renderJapan(); } };
       });
       document.querySelectorAll("[data-del-trip]").forEach((btn) => {
-        btn.onclick = () => {
-          state.tripItems = state.tripItems.filter((x) => x.id !== btn.dataset.delTrip);
-          save(); renderJapan();
-        };
+        btn.onclick = () => { state.tripItems = state.tripItems.filter((x) => x.id !== btn.dataset.delTrip); save(); renderJapan(); };
       });
 
-      const ticketCard = document.getElementById("ticketCard");
-      document.getElementById("ticketPct").textContent = `${Math.round(pct)}%`;
-      document.getElementById("ticketPassengerName").textContent = state.passengerName || "Принцесса Сакуры 🌸";
+      const ticketCard = byId("ticketCard");
+      byId("ticketPct").textContent = `${Math.round(pct)}%`;
+      byId("ticketPassengerName").textContent = state.passengerName || "Принцесса Сакуры 🌸";
       ticketCard.classList.remove("tier-mid", "tier-gold");
-      if (pct >= 100) { ticketCard.classList.add("tier-gold"); document.getElementById("ticketStatus").textContent = "ОПЛАЧЕНО • СЧАСТЛИВОГО ПУТИ! 🇯🇵👑"; }
-      else if (pct >= 50) { ticketCard.classList.add("tier-mid"); document.getElementById("ticketStatus").textContent = "ПОЧТИ В РУКАХ! ✨💖"; }
-      else { document.getElementById("ticketStatus").textContent = "БРОНИРОВАНИЕ МЕЧТЫ... ⏳"; }
+      if (pct >= 100) { ticketCard.classList.add("tier-gold"); byId("ticketStatus").textContent = "ОПЛАЧЕНО • СЧАСТЛИВОГО ПУТИ! 🇯🇵👑"; }
+      else if (pct >= 50) { ticketCard.classList.add("tier-mid"); byId("ticketStatus").textContent = "ПОЧТИ В РУКАХ! ✨💖"; }
+      else { byId("ticketStatus").textContent = "БРОНИРОВАНИЕ МЕЧТЫ... ⏳"; }
 
       state.mood = normalizeMood(state.mood);
-      const mg = document.getElementById("moodGrid"); mg.innerHTML = "";
+      const mg = byId("moodGrid"); mg.innerHTML = "";
       state.mood.forEach((m, i) => {
         const preset = MOOD_PRESETS[i] || MOOD_PRESETS[0];
         const card = document.createElement("div");
         card.className = "mood-card"; card.style.background = preset.grad;
         card.innerHTML = `<div class="mood-sticker-bg">${preset.sticker}</div>${m.url ? `<img src="${m.url}" alt="${m.label}"/>` : ""}${m.url ? `<button type="button" class="mood-clear">×</button>` : ""}<div class="mood-cap">${m.label}</div>`;
         const clr = card.querySelector(".mood-clear");
-        if (clr) clr.onclick = (ev) => { ev.stopPropagation(); state.mood[i].url = ""; save(); renderJapan(); };
+        if (clr) {
+          clr.onclick = (ev) => {
+            ev.stopPropagation();
+            state.mood[i].url = "";
+            save();
+            renderJapan();
+          };
+        }
         card.onclick = () => {
           activeMoodIndex = i;
-          document.getElementById("moodModalTitle").textContent = `Мудборд • ${m.label}`;
-          document.getElementById("moodUrlInput").value = m.url && !m.url.startsWith("data:") ? m.url : "";
-          document.getElementById("moodModal").classList.add("open");
+          byId("moodModalTitle").textContent = `Карточка: ${m.label}`;
+          byId("moodUrlInput").value = m.url && !m.url.startsWith("data:") ? m.url : "";
+          byId("moodModal").classList.add("open");
         };
         mg.appendChild(card);
       });
     }
 
-    // Sparkles canvas
-    const canvas = document.getElementById("fx-canvas"), ctx = canvas.getContext("2d");
+    function shiftYm(ym, deltaMonths) {
+      const parts = (ym || getTodayIso().slice(0, 7)).split("-");
+      const y = Number(parts[0]) || new Date().getFullYear();
+      const m = (Number(parts[1]) || 1) - 1 + deltaMonths;
+      const d = new Date(y, m, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function formatYmLabel(ym) {
+      const parts = (ym || "").split("-");
+      const d = new Date(Number(parts[0]) || 2026, (Number(parts[1]) || 1) - 1, 1);
+      return d.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
+    }
+
+    function getFinanceCatMeta(catName) {
+      const found = (state.financeCategories || []).find((c) => c.name === catName);
+      return found || { name: catName || "Разное", emoji: "🎀", color: "#FF7597" };
+    }
+
+    function renderFinance() {
+      const currentYm = /^\d{4}-\d{2}$/.test(state.financeMonth || "") ? state.financeMonth : getTodayIso().slice(0, 7);
+      state.financeMonth = currentYm;
+
+      const monthSet = new Set([getTodayIso().slice(0, 7), currentYm]);
+      for (let i = -5; i <= 2; i++) monthSet.add(shiftYm(getTodayIso().slice(0, 7), i));
+      (state.financeTransactions || []).forEach((tx) => {
+        const ym = tx.month || (tx.date || "").slice(0, 7);
+        if (/^\d{4}-\d{2}$/.test(ym)) monthSet.add(ym);
+      });
+      const months = Array.from(monthSet).sort().reverse();
+
+      const monthSel = byId("finMonthSelect");
+      monthSel.innerHTML = months.map((m) => `<option value="${m}">${m} • ${formatYmLabel(m)}</option>`).join("");
+      monthSel.value = currentYm;
+      byId("finMonthLabel").textContent = formatYmLabel(currentYm);
+
+      const cats = state.financeCategories || [];
+      const txCatSel = byId("finTxCategory");
+      const prevCat = txCatSel.value;
+      txCatSel.innerHTML = cats.map((c) => `<option value="${c.name}">${c.emoji || "🎀"} ${c.name}</option>`).join("");
+      if (prevCat && cats.some((c) => c.name === prevCat)) txCatSel.value = prevCat;
+
+      const filterCatSel = byId("finFilterCat");
+      const prevFilter = filterCatSel.value;
+      filterCatSel.innerHTML = `<option value="all">Все категории</option>` + cats.map((c) => `<option value="${c.name}">${c.emoji || "🎀"} ${c.name}</option>`).join("");
+      if (prevFilter && (prevFilter === "all" || cats.some((c) => c.name === prevFilter))) filterCatSel.value = prevFilter;
+
+      byId("finCatChips").innerHTML = cats.map((c) => `<span class="fin-cat-chip"><span class="fin-cat-dot" style="background:${c.color || "#FF7597"}"></span>${c.emoji || "🎀"} ${c.name}${cats.length > 1 ? `<button type="button" data-del-fin-cat="${c.id}" style="border:none;background:transparent;cursor:pointer;font-weight:900;color:var(--accent-strong);padding:0 2px;">✕</button>` : ""}</span>`).join("");
+      byId("finCatChips").querySelectorAll("[data-del-fin-cat]").forEach((btn) => {
+        btn.onclick = () => {
+          if (state.financeCategories.length <= 1) return toast("Нужна хотя бы 1 категория");
+          state.financeCategories = state.financeCategories.filter((x) => x.id !== btn.dataset.delFinCat);
+          save(); renderFinance();
+        };
+      });
+
+      const txDateInp = byId("finTxDate");
+      if (!txDateInp.value) txDateInp.value = `${currentYm}-01`;
+
+      const monthTx = (state.financeTransactions || []).filter((tx) => (tx.month || (tx.date || "").slice(0, 7)) === currentYm);
+      const income = monthTx.filter((t) => t.type === "income").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const expense = monthTx.filter((t) => t.type !== "income").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const balance = income - expense;
+      const savingsRate = income > 0 ? Math.round(((income - expense) / income) * 100) : 0;
+
+      byId("finKpiBalance").textContent = `${balance.toLocaleString("ru-RU")} ₽`;
+      byId("finKpiIncome").textContent = `${income.toLocaleString("ru-RU")} ₽`;
+      byId("finKpiExpense").textContent = `${expense.toLocaleString("ru-RU")} ₽`;
+      byId("finKpiSavings").textContent = `${savingsRate}%`;
+
+      const svg = byId("finDonutSvg");
+      const legend = byId("finDonutLegend");
+      const bars = byId("finCatBars");
+      const tip = byId("finDonutTooltip");
+
+      const expByCat = {};
+      monthTx.filter((t) => t.type !== "income").forEach((t) => {
+        const key = t.category || "Разное";
+        expByCat[key] = (expByCat[key] || 0) + (Number(t.amount) || 0);
+      });
+      const catEntries = Object.entries(expByCat).sort((a, b) => b[1] - a[1]);
+      const expTotal = catEntries.reduce((s, [, v]) => s + v, 0);
+
+      if (!expTotal) {
+        svg.innerHTML = `<circle cx="86" cy="86" r="58" fill="none" stroke="rgba(255,117,151,0.22)" stroke-width="22"/><text x="86" y="90" text-anchor="middle" font-size="13" font-weight="900" fill="#8C4E65">0 ₽</text>`;
+        legend.innerHTML = `<div class="muted">Нет расходов за ${formatYmLabel(currentYm)}</div>`;
+        bars.innerHTML = "";
+        tip.textContent = "Добавь расход в выбранном месяце, чтобы увидеть распределение";
+      } else {
+        const r = 58, circ = 2 * Math.PI * r;
+        let offset = 0;
+        svg.innerHTML = catEntries.map(([cat, val]) => {
+          const meta = getFinanceCatMeta(cat);
+          const frac = val / expTotal;
+          const dash = frac * circ;
+          const activeCls = activeFinSliceCat === cat ? "active" : "";
+          const circle = `<circle class="fin-donut-slice ${activeCls}" data-fin-slice="${cat}" cx="86" cy="86" r="${r}" fill="none" stroke="${meta.color || "#FF7597"}" stroke-width="22" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 86 86)"/>`;
+          offset += dash;
+          return circle;
+        }).join("") + `<text x="86" y="83" text-anchor="middle" font-size="12" font-weight="900" fill="#4A2433">${Math.round(expTotal / 1000)}к ₽</text><text x="86" y="99" text-anchor="middle" font-size="10" font-weight="800" fill="#8C4E65">расходы</text>`;
+
+        legend.innerHTML = catEntries.map(([cat, val]) => {
+          const meta = getFinanceCatMeta(cat);
+          const pct = Math.round((val / expTotal) * 100);
+          const isSel = activeFinSliceCat === cat;
+          return `<div data-fin-legend="${cat}" style="display:flex;align-items:center;justify-content:space-between;font-family:'M PLUS Rounded 1c',sans-serif;font-size:0.82rem;margin-bottom:5px;padding:4px 8px;border-radius:10px;cursor:pointer;background:${isSel ? "var(--bar-bg)" : "transparent"};"><span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${meta.color || "#FF7597"};margin-right:6px;"></span>${meta.emoji || "🎀"} ${cat}</span><strong>${val.toLocaleString("ru-RU")} ₽ (${pct}%)</strong></div>`;
+        }).join("");
+
+        bars.innerHTML = catEntries.map(([cat, val]) => {
+          const meta = getFinanceCatMeta(cat);
+          const pct = Math.round((val / expTotal) * 100);
+          return `<div class="measure-row" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;font-size:0.82rem;"><span>${meta.emoji || "🎀"} ${cat}</span><strong>${val.toLocaleString("ru-RU")} ₽ • ${pct}%</strong></div><div class="progress-track" style="height:8px;margin:0;"><div class="progress-fill" style="width:${pct}%;background:${meta.color || "#FF7597"}"></div></div></div>`;
+        }).join("");
+
+        const bindSlice = (el) => {
+          const cat = el.dataset.finSlice || el.dataset.finLegend;
+          const val = expByCat[cat] || 0;
+          const pct = Math.round((val / expTotal) * 100);
+          const meta = getFinanceCatMeta(cat);
+          const showInfo = () => {
+            activeFinSliceCat = cat;
+            tip.textContent = `${meta.emoji || "🎀"} ${cat}: ${val.toLocaleString("ru-RU")} ₽ (${pct}% от расходов за ${formatYmLabel(currentYm)})`;
+            legend.querySelectorAll("[data-fin-legend]").forEach((row) => {
+              row.style.background = row.dataset.finLegend === cat ? "var(--bar-bg)" : "transparent";
+            });
+            svg.querySelectorAll("[data-fin-slice]").forEach((c) => {
+              c.classList.toggle("active", c.dataset.finSlice === cat);
+            });
+          };
+          el.addEventListener("mouseenter", showInfo);
+          el.addEventListener("click", showInfo);
+        };
+        svg.querySelectorAll("[data-fin-slice]").forEach(bindSlice);
+        legend.querySelectorAll("[data-fin-legend]").forEach(bindSlice);
+      }
+
+      const last6 = [];
+      for (let i = -5; i <= 0; i++) last6.push(shiftYm(currentYm, i));
+      const series = last6.map((ym) => {
+        const txs = (state.financeTransactions || []).filter((t) => (t.month || (t.date || "").slice(0, 7)) === ym);
+        const inc = txs.filter((t) => t.type === "income").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const exp = txs.filter((t) => t.type !== "income").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        return { ym, inc, exp };
+      });
+      const maxVal = Math.max(1, ...series.flatMap((s) => [s.inc, s.exp]));
+      byId("finMultiChart").innerHTML = series.map((s) => {
+        const hInc = Math.max(4, Math.round((s.inc / maxVal) * 108));
+        const hExp = Math.max(4, Math.round((s.exp / maxVal) * 108));
+        return `<div class="fin-month-col"><span class="bar-val">${s.exp ? Math.round(s.exp / 1000) + "к" : ""}</span><div class="fin-pair-bars"><div class="fin-bar-inc" style="height:${hInc}px" title="Доходы: ${s.inc.toLocaleString("ru-RU")} ₽"></div><div class="fin-bar-exp" style="height:${hExp}px" title="Расходы: ${s.exp.toLocaleString("ru-RU")} ₽"></div></div><span class="bar-lbl">${s.ym.slice(5)}</span></div>`;
+      }).join("");
+
+      byId("finMultiBreakdown").innerHTML = series.slice().reverse().map((s) => {
+        const net = s.inc - s.exp;
+        return `<div class="measure-row"><span><strong>${s.ym}</strong> • ${formatYmLabel(s.ym)}</span><span><span class="fin-badge-inc">+${s.inc.toLocaleString("ru-RU")}</span> / <span class="fin-badge-exp">−${s.exp.toLocaleString("ru-RU")}</span> • <strong>${net >= 0 ? "+" : ""}${net.toLocaleString("ru-RU")} ₽</strong></span></div>`;
+      }).join("");
+
+      const fType = byId("finFilterType").value;
+      const fCat = byId("finFilterCat").value;
+      const filtered = monthTx.filter((t) => {
+        if (fType !== "all" && t.type !== fType) return false;
+        if (fCat !== "all" && t.category !== fCat) return false;
+        return true;
+      }).slice().reverse();
+
+      const txList = byId("finTxList");
+      txList.innerHTML = filtered.length
+        ? filtered.map((t) => {
+            const meta = getFinanceCatMeta(t.category);
+            const isInc = t.type === "income";
+            return `<div class="measure-row"><span><strong>${t.date || currentYm + "-01"}</strong> • ${meta.emoji || "🎀"} ${t.category}${t.note ? ` — <span class="muted">${t.note}</span>` : ""}</span><span><strong class="${isInc ? "fin-badge-inc" : "fin-badge-exp"}">${isInc ? "+" : "−"}${Number(t.amount || 0).toLocaleString("ru-RU")} ₽</strong> <button type="button" class="btn" style="padding:2px 7px;font-size:0.74rem;" data-del-fin-tx="${t.id}">✕</button></span></div>`;
+          }).join("")
+        : `<div class="muted" style="text-align:center;">Нет операций по выбранным фильтрам</div>`;
+      txList.querySelectorAll("[data-del-fin-tx]").forEach((btn) => {
+        btn.onclick = () => {
+          state.financeTransactions = (state.financeTransactions || []).filter((x) => x.id !== btn.dataset.delFinTx);
+          save(); renderFinance(); toast("Операция удалена");
+        };
+      });
+    }
+
+    const canvas = byId("fx-canvas"), ctx = canvas.getContext("2d");
     const sparks = [];
     function launchFireworks() {
       const glyphs = ["✨", "⭐", "🌸", "💖", "🎀"];
@@ -1469,91 +1841,74 @@
       requestAnimationFrame(loopFx);
     })();
 
-    // Events
     document.querySelectorAll(".modal-backdrop").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); }));
     document.querySelectorAll(".tab-btn").forEach((b) => b.onclick = () => {
       document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
       document.querySelectorAll(".panel").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active"); document.getElementById(`tab-${b.dataset.tab}`).classList.add("active");
+      b.classList.add("active"); byId(`tab-${b.dataset.tab}`).classList.add("active");
     });
 
-    document.getElementById("themeSelect").onchange = (e) => { state.theme = e.target.value; save(); applyBg(); };
-    document.getElementById("openBgBtn").onclick = () => {
-      document.getElementById("bgUrlInput").value = state.bgUrl.startsWith("data:") ? "" : (state.bgUrl || "");
-      document.getElementById("bgBlurRange").value = state.bgBlur || 0; document.getElementById("bgDimRange").value = state.bgDim || 0;
-      document.getElementById("blurVal").textContent = state.bgBlur || 0; document.getElementById("dimVal").textContent = state.bgDim || 0;
-      document.getElementById("bgModal").classList.add("open");
+    byId("themeSelect").onchange = (e) => { state.theme = e.target.value; save(); applyBg(); };
+    byId("openBgBtn").onclick = () => {
+      byId("bgUrlInput").value = state.bgUrl.startsWith("data:") ? "" : (state.bgUrl || "");
+      byId("bgBlurRange").value = state.bgBlur || 0; byId("bgDimRange").value = state.bgDim || 0;
+      byId("blurVal").textContent = state.bgBlur || 0; byId("dimVal").textContent = state.bgDim || 0;
+      byId("bgModal").classList.add("open");
     };
-    document.getElementById("bgBlurRange").oninput = (e) => { state.bgBlur = Number(e.target.value); document.getElementById("blurVal").textContent = state.bgBlur; applyBg(); };
-    document.getElementById("bgDimRange").oninput = (e) => { state.bgDim = Number(e.target.value); document.getElementById("dimVal").textContent = state.bgDim; applyBg(); };
-    document.getElementById("bgFileInput").onchange = (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => { state.bgUrl = r.result; applyBg(); }; r.readAsDataURL(f);
-    };
-    document.getElementById("bgSaveBtn").onclick = () => { const u = document.getElementById("bgUrlInput").value.trim(); if (u) state.bgUrl = u; save(); applyBg(); document.getElementById("bgModal").classList.remove("open"); };
-    document.getElementById("bgClearBtn").onclick = () => { state.bgUrl = ""; state.bgBlur = 0; state.bgDim = 0; save(); applyBg(); document.getElementById("bgModal").classList.remove("open"); };
-    document.getElementById("bgCloseBtn").onclick = () => document.getElementById("bgModal").classList.remove("open");
+    byId("bgBlurRange").oninput = (e) => { state.bgBlur = Number(e.target.value); byId("blurVal").textContent = state.bgBlur; applyBg(); };
+    byId("bgDimRange").oninput = (e) => { state.bgDim = Number(e.target.value); byId("dimVal").textContent = state.bgDim; applyBg(); };
+    byId("bgFileInput").onchange = (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.bgUrl = r.result; applyBg(); }; r.readAsDataURL(f); };
+    byId("bgSaveBtn").onclick = () => { const u = byId("bgUrlInput").value.trim(); if (u) state.bgUrl = u; save(); applyBg(); byId("bgModal").classList.remove("open"); };
+    byId("bgClearBtn").onclick = () => { state.bgUrl = ""; state.bgBlur = 0; state.bgDim = 0; save(); applyBg(); byId("bgModal").classList.remove("open"); };
+    byId("bgCloseBtn").onclick = () => byId("bgModal").classList.remove("open");
 
-    document.getElementById("nextAffirmBtn").onclick = () => {
-      const g = document.getElementById("affirmGlass"); g.classList.add("sparkle");
+    byId("nextAffirmBtn").onclick = () => {
+      const g = byId("affirmGlass"); g.classList.add("sparkle");
       state.mirrorIdx = (Number(state.mirrorIdx) || 0) + 1; save();
       setTimeout(() => { renderAffirmations(); g.classList.remove("sparkle"); }, 180);
     };
-    document.getElementById("nextSweetWordBtn").onclick = () => { state.quoteIdx = (Number(state.quoteIdx) || 0) + 1; save(); renderAffirmations(); };
+    byId("nextSweetWordBtn").onclick = () => { state.quoteIdx = (Number(state.quoteIdx) || 0) + 1; save(); renderAffirmations(); };
 
-    document.getElementById("stepSlider").oninput = (e) => { state.step = Number(e.target.value); save(); renderWeight(); };
-    document.getElementById("addFastingDayBtn").onclick = () => { state.fastingBonusDays = (Number(state.fastingBonusDays) || 0) + 1; save(); renderWeight(); toast("+1 день голодания 🫧"); };
-    document.getElementById("removeFastingDayBtn").onclick = () => {
+    byId("stepSlider").oninput = (e) => { state.step = Number(e.target.value); save(); renderWeight(); };
+    byId("addFastingDayBtn").onclick = () => { state.fastingBonusDays = (Number(state.fastingBonusDays) || 0) + 1; save(); renderWeight(); toast("+1 день голодания 🫧"); };
+    byId("removeFastingDayBtn").onclick = () => {
       if ((Number(state.fastingBonusDays) || 0) > 0) state.fastingBonusDays--;
       else { const k = Object.keys(state.fastingDays || {}).find((x) => state.fastingDays[x]); if (k) state.fastingDays[k] = false; }
       save(); renderWeight();
     };
-    document.getElementById("antiSlipBtn").onclick = () => { state.antiSlip = (Number(state.antiSlip) || 0) + 1; save(); renderWeight(); toast("Победа засчитана! 💖"); };
-    document.getElementById("weekPlanInput").onchange = (e) => { state.weekPlan = Math.max(500, Number(e.target.value) || 8400); save(); renderWeight(); };
+    byId("antiSlipBtn").onclick = () => { state.antiSlip = (Number(state.antiSlip) || 0) + 1; save(); renderWeight(); toast("Победа засчитана! 💖"); };
+    byId("weekPlanInput").onchange = (e) => { state.weekPlan = Math.max(500, Number(e.target.value) || 8400); save(); renderWeekSummaryCard(); };
+    byId("weekSummaryPrev").onclick = () => { weekSummaryOffset--; renderWeekSummaryCard(); };
+    byId("weekSummaryNext").onclick = () => { weekSummaryOffset++; renderWeekSummaryCard(); };
 
-    document.getElementById("prevM").onclick = () => { if (state.calMonth === 0) { state.calMonth = 11; state.calYear--; } else state.calMonth--; save(); renderCalendar(); };
-    document.getElementById("nextM").onclick = () => { if (state.calMonth === 11) { state.calMonth = 0; state.calYear++; } else state.calMonth++; save(); renderCalendar(); };
-    document.getElementById("modalDeficit").addEventListener("input", (e) => {
-      document.getElementById("modalLossPreview").textContent = `Оценка: −${((Number(e.target.value) || 0) / 7700).toFixed(2)} кг`;
-    });
-    document.getElementById("modalClose").onclick = () => document.getElementById("dayModal").classList.remove("open");
-    document.getElementById("modalSave").onclick = () => {
-      const iso = state.selected, def = Number(document.getElementById("modalDeficit").value) || 0;
-      state.deficits[iso] = def; state.fastingDays[iso] = document.getElementById("modalFasting").checked;
-      const c = canMeasure(iso), w = Number(document.getElementById("modalWeight").value) || 0, wa = Number(document.getElementById("modalWaist").value) || 0, h = Number(document.getElementById("modalHips").value) || 0;
-      if (c.ok && (w || wa || h)) state.measures.push({ date: iso, weight: w, waist: wa, hips: h });
-      save(); document.getElementById("dayModal").classList.remove("open"); renderWeight(); toast("Сохранено");
+    byId("prevM").onclick = () => { if (state.calMonth === 0) { state.calMonth = 11; state.calYear--; } else state.calMonth--; save(); renderCalendar(); };
+    byId("nextM").onclick = () => { if (state.calMonth === 11) { state.calMonth = 0; state.calYear++; } else state.calMonth++; save(); renderCalendar(); };
+    byId("modalDeficit").addEventListener("input", (e) => { byId("modalLossPreview").textContent = `Оценка: −${((Number(e.target.value) || 0) / 7700).toFixed(2)} кг`; });
+    byId("modalClose").onclick = () => byId("dayModal").classList.remove("open");
+    byId("modalSave").onclick = () => {
+      const iso = state.selected, def = Number(byId("modalDeficit").value) || 0;
+      state.deficits[iso] = def; state.fastingDays[iso] = byId("modalFasting").checked;
+      const ok = canMeasure(iso), w = Number(byId("modalWeight").value) || 0, wa = Number(byId("modalWaist").value) || 0, h = Number(byId("modalHips").value) || 0;
+      if (ok && (w || wa || h)) state.measures.push({ date: iso, weight: w, waist: wa, hips: h });
+      save(); byId("dayModal").classList.remove("open"); renderWeight(); toast("Сохранено");
     };
 
-    document.getElementById("wStatWeekBtn").onclick = () => { wStatMode = "week"; wPeriodOffset = 0; document.getElementById("wStatWeekBtn").classList.add("active"); document.getElementById("wStatMonthBtn").classList.remove("active"); renderWeightStats(); };
-    document.getElementById("wStatMonthBtn").onclick = () => { wStatMode = "month"; wPeriodOffset = 0; document.getElementById("wStatMonthBtn").classList.add("active"); document.getElementById("wStatWeekBtn").classList.remove("active"); renderWeightStats(); };
-    document.getElementById("wPeriodPrev").onclick = () => { wPeriodOffset--; renderWeightStats(); };
-    document.getElementById("wPeriodNext").onclick = () => { wPeriodOffset++; renderWeightStats(); };
-    document.getElementById("wToggleAllMeasures").onclick = () => { wShowAllMeasures = !wShowAllMeasures; document.getElementById("wToggleAllMeasures").textContent = wShowAllMeasures ? "Только период" : "Показать все"; renderWeightStats(); };
+    byId("wStatWeekBtn").onclick = () => { wStatMode = "week"; wPeriodOffset = 0; byId("wStatWeekBtn").classList.add("active"); byId("wStatMonthBtn").classList.remove("active"); renderWeightStats(); };
+    byId("wStatMonthBtn").onclick = () => { wStatMode = "month"; wPeriodOffset = 0; byId("wStatMonthBtn").classList.add("active"); byId("wStatWeekBtn").classList.remove("active"); renderWeightStats(); };
+    byId("wPeriodPrev").onclick = () => { wPeriodOffset--; renderWeightStats(); };
+    byId("wPeriodNext").onclick = () => { wPeriodOffset++; renderWeightStats(); };
+    byId("wToggleAllMeasures").onclick = () => { wShowAllMeasures = !wShowAllMeasures; byId("wToggleAllMeasures").textContent = wShowAllMeasures ? "Только период" : "Показать все"; renderWeightStats(); };
 
-    // Princess events
-    document.getElementById("gpSpinWalkBtn").onclick = () => {
-      if (state.princess.walk) return toast("Слот шагов уже выкручен на сегодня 🔒");
-      state.princess.walk = rollWalk(); save(); renderPrincess();
-    };
-    document.getElementById("gpSpinBoudoirBtn").onclick = () => {
-      if (state.princess.boudoir) return toast("Дело дня уже выбрано 🔒");
-      state.princess.boudoir = GP_DECK[Math.floor(Math.random() * GP_DECK.length)]; save(); renderPrincess();
-    };
-    document.getElementById("gpWalkCheckBtn").onclick = () => {
-      if (!state.princess.walk) return toast("Сначала крути шаги 🩰");
-      state.princess.walkDone = !state.princess.walkDone; save(); renderPrincess();
-    };
-    document.getElementById("gpBoudoirCheckBtn").onclick = () => {
-      if (!state.princess.boudoir) return toast("Сначала крути дело 🎀");
-      state.princess.boudoirDone = !state.princess.boudoirDone; save(); renderPrincess();
-    };
-    document.getElementById("gpOpenMenuBtn").onclick = () => {
+    byId("gpSpinWalkBtn").onclick = () => { if (state.princess.walk) return toast("Слот шагов уже выкручен на сегодня 🔒"); state.princess.walk = rollWalk(); save(); renderPrincess(); };
+    byId("gpSpinBoudoirBtn").onclick = () => { if (state.princess.boudoir) return toast("Дело дня уже выбрано 🔒"); state.princess.boudoir = GP_DECK[Math.floor(Math.random() * GP_DECK.length)]; save(); renderPrincess(); };
+    byId("gpWalkCheckBtn").onclick = () => { if (!state.princess.walk) return toast("Сначала крути шаги 🩰"); state.princess.walkDone = !state.princess.walkDone; save(); renderPrincess(); };
+    byId("gpBoudoirCheckBtn").onclick = () => { if (!state.princess.boudoir) return toast("Сначала крути дело 🎀"); state.princess.boudoirDone = !state.princess.boudoirDone; save(); renderPrincess(); };
+    byId("gpOpenMenuBtn").onclick = () => {
       const gp = state.princess;
       if (gp.treat || !gp.walk || !gp.boudoir || !gp.walkDone || !gp.boudoirDone) return;
-      const giftIcon = document.getElementById("secretGiftIcon");
+      const giftIcon = byId("secretGiftIcon");
       giftIcon.classList.add("shaking");
-      document.getElementById("gpOpenMenuBtn").disabled = true;
+      byId("gpOpenMenuBtn").disabled = true;
       setTimeout(() => {
         giftIcon.classList.remove("shaking");
         const rolled = rollTreat(gp.pity3 || 0);
@@ -1570,7 +1925,7 @@
         toast(`Секрет открыт: ${rolled.name} (${rolled.stars}★) 🎁`);
       }, 650);
     };
-    document.getElementById("gpNewDayBtn").onclick = () => {
+    byId("gpNewDayBtn").onclick = () => {
       const gp = state.princess;
       if (!gp.treat) {
         gp.streak = 0;
@@ -1579,78 +1934,109 @@
       gp.date = getTodayIso(); gp.walk = null; gp.boudoir = null; gp.walkDone = false; gp.boudoirDone = false; gp.treat = null;
       save(); renderPrincess(); toast("Новый день призван! 🎀");
     };
-    document.getElementById("gpToggleHistoryBtn").onclick = () => { state.princess.historyOpen = !state.princess.historyOpen; save(); renderPrincess(); };
+    byId("gpToggleHistoryBtn").onclick = () => { state.princess.historyOpen = !state.princess.historyOpen; save(); renderPrincess(); };
+
+    byId("dayGachaDate").onchange = renderDayGacha;
+    byId("saveDayGachaListBtn").onclick = () => {
+      const iso = byId("dayGachaDate").value || getTodayIso();
+      const raw = byId("dayGachaTextarea").value;
+      const items = raw.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+      if (!items.length) return toast("Введи хотя бы один вариант в список");
+      const prev = state.dayGacha[iso] || { rolls: [], rolled: null };
+      state.dayGacha[iso] = { ...prev, items };
+      save(); renderDayGacha(); toast(`Список на ${iso} сохранён (${items.length}) 💾`);
+    };
+    byId("rollDayGachaBtn").onclick = () => {
+      const iso = byId("dayGachaDate").value || getTodayIso();
+      const items = byId("dayGachaTextarea").value.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+      if (!items.length) return toast("Сначала напиши список на этот день 🎲");
+      const pick = items[Math.floor(Math.random() * items.length)];
+      const prev = state.dayGacha[iso] || { rolls: [] };
+      const rolls = [...(prev.rolls || []), pick];
+      state.dayGacha[iso] = { items, rolled: pick, rolls };
+      launchFireworks();
+      save(); renderDayGacha(); toast(`Выпало: ${pick} 🎲`);
+    };
+    byId("clearDayGachaRollBtn").onclick = () => {
+      const iso = byId("dayGachaDate").value || getTodayIso();
+      if (state.dayGacha[iso]) { state.dayGacha[iso].rolled = null; save(); renderDayGacha(); }
+    };
+
     const openGpStats = () => {
       const gp = state.princess, st = gp.stats;
-      document.getElementById("gpStatDays").textContent = st.closedDays || 0;
-      document.getElementById("gpStatSteps").textContent = (st.totalSteps || 0).toLocaleString("ru-RU");
-      document.getElementById("gpStatStars").textContent = `${st.s3 || 0} / ${st.s4 || 0} / ${st.s5 || 0}`;
+      byId("gpStatDays").textContent = st.closedDays || 0;
+      byId("gpStatSteps").textContent = (st.totalSteps || 0).toLocaleString("ru-RU");
+      byId("gpStatStars").textContent = `${st.s3 || 0} / ${st.s4 || 0} / ${st.s5 || 0}`;
       const top = Object.entries(st.counts || {}).sort((a, b) => b[1] - a[1])[0];
-      document.getElementById("gpStatTop").textContent = top ? `${top[0]} (${top[1]})` : "—";
-      document.getElementById("gpDiaryFeed").innerHTML = gp.history.length
+      byId("gpStatTop").textContent = top ? `${top[0]} (${top[1]})` : "—";
+      byId("gpDiaryFeed").innerHTML = gp.history.length
         ? gp.history.map((h) => `<div class="gp-history-item"><strong>${h.date}</strong> — ${h.done ? "💖" : "⏳"} ${h.treat}</div>`).join("")
         : `<div class="muted" style="text-align:center;">Записей пока нет</div>`;
-      document.getElementById("gpStatsModal").classList.add("open");
+      byId("gpStatsModal").classList.add("open");
     };
-    document.getElementById("gpStreakBtn").onclick = openGpStats;
-    document.getElementById("gpOpenStatsBtn").onclick = openGpStats;
-    document.getElementById("gpStatsCloseBtn").onclick = () => document.getElementById("gpStatsModal").classList.remove("open");
+    byId("gpStreakBtn").onclick = openGpStats;
+    byId("gpOpenStatsBtn").onclick = openGpStats;
+    byId("gpStatsCloseBtn").onclick = () => byId("gpStatsModal").classList.remove("open");
 
-    // Time events
-    document.getElementById("addTimeCatBtn").onclick = () => {
-      const v = document.getElementById("newTimeCatInp").value.trim();
+    byId("addTimeCatBtn").onclick = () => {
+      const v = byId("newTimeCatInp").value.trim();
       if (!v || state.timeCategories.includes(v)) return;
-      state.timeCategories.push(v); document.getElementById("newTimeCatInp").value = ""; save(); renderTimeTab();
+      state.timeCategories.push(v); byId("newTimeCatInp").value = ""; save(); renderTimeTab();
     };
-    document.getElementById("addTimeEntryBtn").onclick = () => {
-      const cat = document.getElementById("timeCatSelect").value;
-      const start = Math.max(0, Math.min(23, Number(document.getElementById("timeStartInp").value) || 0));
-      const end = Math.max(start + 1, Math.min(24, Number(document.getElementById("timeEndInp").value) || start + 1));
+    byId("addTimeEntryBtn").onclick = () => {
+      const cat = byId("timeCatSelect").value;
+      const start = Math.max(0, Math.min(23, Number(byId("timeStartInp").value) || 0));
+      const end = Math.max(start + 1, Math.min(24, Number(byId("timeEndInp").value) || start + 1));
       state.timeEntries.push({ id: String(Date.now()) + Math.random(), date: getTodayIso(), category: cat, start, end });
       save(); renderTimeTab(); toast("Время записано 🕒");
     };
 
-    // Japan events
-    document.getElementById("japanAddBtn").onclick = () => {
-      const add = Number(document.getElementById("japanInput").value) || 0;
+    byId("japanAddBtn").onclick = () => {
+      const add = Number(byId("japanInput").value) || 0;
       if (!add) return;
-      state.japanSaved = (Number(state.japanSaved) || 0) + add; document.getElementById("japanInput").value = "";
+      state.japanSaved = (Number(state.japanSaved) || 0) + add; byId("japanInput").value = "";
       save(); renderJapan(); toast("Копилка пополнена 🚄");
     };
-    document.getElementById("addTripCatBtn").onclick = () => {
-      const v = document.getElementById("newTripCatName").value.trim();
+    byId("addTripCatBtn").onclick = () => {
+      const v = byId("newTripCatName").value.trim();
       if (!v || state.tripCategories.includes(v)) return;
-      state.tripCategories.push(v); document.getElementById("newTripCatName").value = ""; save(); renderJapan();
+      state.tripCategories.push(v); byId("newTripCatName").value = ""; save(); renderJapan();
     };
-    document.getElementById("addTripItemBtn").onclick = () => {
-      const cat = document.getElementById("tripCatSelect").value;
-      const name = document.getElementById("tripItemName").value.trim();
-      const cost = Number(document.getElementById("tripItemCost").value) || 0;
+    byId("addTripItemBtn").onclick = () => {
+      const cat = byId("tripCatSelect").value;
+      const name = byId("tripItemName").value.trim();
+      const cost = Number(byId("tripItemCost").value) || 0;
       if (!name) return toast("Введи название покупки");
       state.tripItems.push({ id: String(Date.now()) + Math.random(), category: cat, name, cost, bought: false });
-      document.getElementById("tripItemName").value = ""; document.getElementById("tripItemCost").value = "";
+      byId("tripItemName").value = ""; byId("tripItemCost").value = "";
       save(); renderJapan();
     };
-    document.getElementById("ticketPassengerBtn").onclick = () => {
-      const next = prompt("Имя пассажира:", state.passengerName || "Принцесса Сакуры 🌸");
-      if (next && next.trim()) { state.passengerName = next.trim(); save(); renderJapan(); }
+    byId("ticketPassengerBtn").onclick = () => {
+      byId("passengerNameInput").value = state.passengerName || "Принцесса Сакуры 🌸";
+      byId("passengerModal").classList.add("open");
     };
-    document.getElementById("ticketFireworkBtn").onclick = () => { launchFireworks(); toast("Салют билета! ✨"); };
-    document.getElementById("moodGalleryBtn").onclick = () => {
+    byId("passengerSaveBtn").onclick = () => {
+      const next = byId("passengerNameInput").value.trim();
+      if (next) { state.passengerName = next; save(); renderJapan(); }
+      byId("passengerModal").classList.remove("open");
+    };
+    byId("passengerCloseBtn").onclick = () => byId("passengerModal").classList.remove("open");
+    byId("ticketFireworkBtn").onclick = () => { launchFireworks(); toast("Салют билета! ✨"); };
+    byId("moodGalleryBtn").onclick = () => {
       const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
-      inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.mood[activeMoodIndex].url = r.result; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); }; r.readAsDataURL(f); };
+      inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.mood[activeMoodIndex].url = r.result; save(); byId("moodModal").classList.remove("open"); renderJapan(); }; r.readAsDataURL(f); };
       inp.click();
     };
-    document.getElementById("moodSaveBtn").onclick = () => { const u = document.getElementById("moodUrlInput").value.trim(); if (u) state.mood[activeMoodIndex].url = u; save(); document.getElementById("moodModal").classList.remove("open"); renderJapan(); };
-    document.getElementById("moodCloseBtn").onclick = () => document.getElementById("moodModal").classList.remove("open");
+    byId("moodSaveBtn").onclick = () => { const u = byId("moodUrlInput").value.trim(); if (u) state.mood[activeMoodIndex].url = u; save(); byId("moodModal").classList.remove("open"); renderJapan(); };
+    byId("moodCloseBtn").onclick = () => byId("moodModal").classList.remove("open");
 
-    document.getElementById("exportBtn").onclick = () => {
+    byId("exportBtn").onclick = () => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-      const a = document.createElement("a"); a.href = url; a.download = "kawaii_tokyo_tracker_v17.json"; a.click();
+      const a = document.createElement("a"); a.href = url; a.download = "kawaii_tokyo_tracker_v20.json"; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
-    const importFile = document.getElementById("importFile");
-    document.getElementById("importBtn").onclick = () => importFile.click();
+    const importFile = byId("importFile");
+    byId("importBtn").onclick = () => importFile.click();
     importFile.onchange = (e) => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
@@ -1659,19 +2045,62 @@
           const p = JSON.parse(r.result);
           state = { ...defaultState(), ...p };
           state.mood = normalizeMood(p.mood);
-          save(); applyBg(); renderWeight(); renderPrincess(); renderTimeTab(); renderJapan(); toast("Импортировано");
+          save(); applyBg(); renderWeight(); renderPrincess(); renderTimeTab(); renderJapan(); renderFinance(); toast("Импортировано");
         } catch { toast("Ошибка JSON"); }
       };
       r.readAsText(f);
     };
 
-    document.getElementById("openLetterBtn").onclick = () => {
+    byId("openLetterBtn").onclick = () => {
       const all = [...GP_MENU_3, ...GP_MENU_4, ...GP_MENU_5];
       toast("💌 ୨୧ " + all[Math.floor(Math.random() * all.length)] + " ✧");
     };
 
+    byId("finPrevMonthBtn").onclick = () => { state.financeMonth = shiftYm(state.financeMonth, -1); activeFinSliceCat = null; save(); renderFinance(); };
+    byId("finNextMonthBtn").onclick = () => { state.financeMonth = shiftYm(state.financeMonth, 1); activeFinSliceCat = null; save(); renderFinance(); };
+    byId("finMonthSelect").onchange = (e) => { state.financeMonth = e.target.value; activeFinSliceCat = null; save(); renderFinance(); };
+    byId("finAddCatBtn").onclick = () => {
+      const name = (byId("finNewCatName").value || "").trim();
+      const emoji = (byId("finNewCatEmoji").value || "").trim() || "🎀";
+      const color = byId("finNewCatColor").value || "#FF7597";
+      if (!name) return toast("Введи название категории");
+      if (state.financeCategories.some((c) => c.name.toLowerCase() === name.toLowerCase())) return toast("Такая категория уже есть");
+      state.financeCategories.push({ id: "cat_" + Date.now(), name, emoji, color });
+      byId("finNewCatName").value = ""; byId("finNewCatEmoji").value = "";
+      save(); renderFinance(); toast("Категория добавлена 💳");
+    };
+    byId("finAddTxBtn").onclick = () => {
+      const type = byId("finTxType").value === "income" ? "income" : "expense";
+      const amount = Number(byId("finTxAmount").value) || 0;
+      const category = byId("finTxCategory").value || "Разное";
+      const dateVal = byId("finTxDate").value || (state.financeMonth + "-01");
+      const monthVal = /^\d{4}-\d{2}$/.test(dateVal.slice(0, 7)) ? dateVal.slice(0, 7) : state.financeMonth;
+      const note = (byId("finTxNote").value || "").trim();
+      if (amount <= 0) return toast("Введи сумму больше 0");
+      state.financeTransactions.push({ id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), type, amount, category, date: dateVal, month: monthVal, note });
+      state.financeMonth = monthVal;
+      byId("finTxAmount").value = ""; byId("finTxNote").value = "";
+      save(); renderFinance(); toast("Операция сохранена 💖");
+    };
+    byId("finFilterType").onchange = renderFinance;
+    byId("finFilterCat").onchange = renderFinance;
+    byId("finExportCsvBtn").onclick = () => {
+      const rows = [["date", "month", "type", "category", "amount", "note"]];
+      (state.financeTransactions || []).forEach((t) => rows.push([t.date || "", t.month || "", t.type || "", t.category || "", t.amount || 0, (t.note || "").replace(/"/g, '""')]));
+      const csv = rows.map((r) => r.map((v) => `"${v}"`).join(",")).join("\n");
+      const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+      const a = document.createElement("a"); a.href = url; a.download = `finances_${state.financeMonth}.csv`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    byId("finExportJsonBtn").onclick = () => {
+      const payload = { month: state.financeMonth, categories: state.financeCategories, transactions: state.financeTransactions };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      const a = document.createElement("a"); a.href = url; a.download = `finances_${state.financeMonth}.json`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
     try {
-      applyBg(); renderWeight(); renderPrincess(); renderTimeTab(); renderJapan();
+      applyBg(); renderWeight(); renderPrincess(); renderTimeTab(); renderJapan(); renderFinance();
     } catch (err) {
       console.error("Render error:", err);
       toast("Ошибка отображения: " + (err && err.message ? err.message : err));
