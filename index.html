@@ -1409,3 +1409,55 @@
   </script>
 </body>
 </html>
+<div id="deficit-tracker" style="max-width: 380px; padding: 18px; border-radius: 16px; background: #1e1621; color: #f8e8ee; font-family: sans-serif; border: 1px solid #d48c9e;">
+  <h3 style="margin: 0 0 12px; font-size: 18px; color: #ffb7c5;">🌸 Трекер дефицита калорий</h3>
+
+  <label style="display: block; font-size: 13px; margin-bottom: 6px;">Дефицит за сегодня (ккал):</label>
+  <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+    <input type="number" id="kcal-input" placeholder="Например: 500" style="flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #d48c9e; background: #2b1f2f; color: #fff;">
+    <button onclick="addDeficit()" style="padding: 8px 14px; border-radius: 8px; border: none; background: #ff8fa3; color: #1e1621; font-weight: bold; cursor: pointer;">+ Записать</button>
+  </div>
+
+  <div style="background: #2b1f2f; padding: 12px; border-radius: 12px; font-size: 14px; line-height: 1.6;">
+    <div>Сегодня: <strong id="today-kcal" style="color: #ffb7c5;">0</strong> ккал → <strong id="today-grams" style="color: #98f5e1;">0</strong> г</div>
+    <div>Всего накоплено: <strong id="total-kcal" style="color: #ffb7c5;">0</strong> ккал → <strong id="total-grams" style="color: #98f5e1;">0</strong> г (<span id="total-kg">0.00</span> кг)</div>
+  </div>
+
+  <button onclick="resetDeficit()" style="margin-top: 10px; background: transparent; border: none; color: #a88b98; font-size: 12px; cursor: pointer; text-decoration: underline;">Сбросить счётчик</button>
+</div>
+
+<script>
+  const KCAL_PER_GRAM = 7.7;
+  let totalKcal = Number(localStorage.getItem('savedDeficitKcal')) || 0;
+  let todayKcal = 0;
+
+  function updateUI() {
+    document.getElementById('today-kcal').textContent = todayKcal;
+    document.getElementById('today-grams').textContent = Math.round(todayKcal / KCAL_PER_GRAM);
+    document.getElementById('total-kcal').textContent = totalKcal;
+    document.getElementById('total-grams').textContent = Math.round(totalKcal / KCAL_PER_GRAM);
+    document.getElementById('total-kg').textContent = (totalKcal / 7700).toFixed(2);
+  }
+
+  function addDeficit() {
+    const input = document.getElementById('kcal-input');
+    const val = Number(input.value);
+    if (!val || val <= 0) return;
+
+    todayKcal += val;
+    totalKcal += val;
+    localStorage.setItem('savedDeficitKcal', totalKcal);
+    input.value = '';
+    updateUI();
+  }
+
+  function resetDeficit() {
+    if (!confirm('Точно обнулить весь накопленный дефицит?')) return;
+    todayKcal = 0;
+    totalKcal = 0;
+    localStorage.setItem('savedDeficitKcal', 0);
+    updateUI();
+  }
+
+  updateUI();
+</script>
