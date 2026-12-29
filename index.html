@@ -147,6 +147,7 @@
       box-shadow: 0 5px 14px rgba(226, 140, 170, 0.16);
     }
     .tab-btn.active { background: var(--tab-active-bg); color: var(--tab-active-text); border-color: transparent; box-shadow: var(--glow); }
+    .tabs-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .panel { display: none; }
     .panel.active { display: block; }
     .card {
@@ -214,48 +215,17 @@
     .weekly-big { text-align: center; font-size: 1.9rem; font-weight: 900; color: var(--accent-strong); margin: 4px 0; }
     .measure-rows { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
     .measure-row { display: flex; align-items: center; justify-content: space-between; background: var(--bar-bg); border-radius: 14px; padding: 9px 12px; font-size: 0.9rem; font-weight: 800; }
-    .speech-bubble { position: relative; display: inline-block; background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 22px; padding: 10px 16px; margin: 0 auto 10px; font-weight: 900; font-size: 0.94rem; box-shadow: var(--glow); }
-    .kitty-stage { position: relative; display: inline-block; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .kitty-stage.hop { transform: translateY(-14px) scale(1.05); }
-    .hearts-burst { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 1.25rem; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.55s ease; }
-    .hearts-burst.pop { opacity: 1; transform: translate(-50%, -22px); }
-    .wardrobe-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 7px; margin-top: 10px; }
-    .wardrobe-btn { border: 1.5px solid var(--card-border); background: var(--input-bg); color: var(--text); border-radius: 14px; padding: 8px 9px; font-family: inherit; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
-    .wardrobe-btn.locked { opacity: 0.48; }
-    .wardrobe-btn.active { background: var(--tab-active-bg); color: var(--tab-active-text); border-color: transparent; }
-    .next-reward-banner { margin-top: 10px; padding: 10px 14px; border-radius: 18px; background: var(--thread-grad); color: #3D1A2B; font-weight: 900; font-size: 0.88rem; box-shadow: var(--glow); }
-    body[data-theme="gothic"] .next-reward-banner { color: #1A141A; }
     .mirror-card { background: linear-gradient(155deg, rgba(255, 224, 236, 0.92), rgba(255, 245, 250, 0.94)); }
     body[data-theme="gothic"] .mirror-card { background: linear-gradient(155deg, rgba(64, 28, 62, 0.92), rgba(34, 20, 38, 0.94)); }
     .mirror-glass { background: var(--input-bg); border: 2px solid var(--card-border); border-radius: 22px; padding: 16px 14px; text-align: center; margin-bottom: 10px; transition: opacity 0.25s ease, transform 0.25s ease; }
     .mirror-glass.sparkle { opacity: 0.45; transform: scale(0.98); }
     .mirror-jp { font-family: "M PLUS Rounded 1c", sans-serif; font-size: clamp(1.35rem, 5.2vw, 1.9rem); font-weight: 900; color: var(--accent-strong); }
-    .hearts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 8px; }
-    .heart-pill { border: 1.5px solid var(--card-border); background: var(--input-bg); color: var(--text); border-radius: 999px; padding: 8px 10px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
-    .heart-pill.done { background: var(--tab-active-bg); color: var(--tab-active-text); border-color: transparent; }
-    .kanji-zero { font-family: "M PLUS Rounded 1c", "Nunito", sans-serif; font-size: clamp(3.2rem, 15vw, 4.8rem); font-weight: 900; text-align: center; color: var(--accent-strong); line-height: 1.05; }
-    .word-box {
-      position: relative; background: var(--bar-bg); border: 2px solid var(--card-border);
-      border-radius: 24px; padding: 18px 14px; text-align: center; cursor: pointer;
-      user-select: none; touch-action: manipulation; overflow: hidden;
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    .sweet-words-chip {
+      display: block; text-align: center; padding: 10px 14px; border-radius: 18px;
+      background: var(--bar-bg); border: 1.5px dashed var(--card-border);
+      font-weight: 800; font-size: 0.95rem; margin-bottom: 10px;
     }
-    .word-box.tap-squash { transform: scale(0.93, 1.04); }
-    .word-box.tap-bounce { transform: scale(1.04, 0.96); }
-    .word-box.flash-next { box-shadow: 0 0 28px rgba(255, 209, 102, 0.9), 0 0 16px rgba(255, 77, 109, 0.7); }
-    .word-jp { font-family: "M PLUS Rounded 1c", sans-serif; font-size: 2rem; font-weight: 900; color: var(--accent-strong); }
-    .mochi-tap-icon { display: inline-block; font-size: 2.2rem; line-height: 1; margin-bottom: 4px; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .word-box.tap-squash .mochi-tap-icon { transform: scale(0.84) rotate(-6deg); }
-    .tap-float {
-      position: fixed; pointer-events: none; z-index: 180; font-weight: 900; font-size: 0.98rem;
-      color: #FF2E93; text-shadow: 0 2px 8px rgba(255,255,255,0.9);
-      animation: tapFloatUp 0.78s ease-out forwards;
-    }
-    @keyframes tapFloatUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
-      100% { opacity: 0; transform: translate(-50%, -56px) scale(1.18); }
-    }
-    .tap-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    .gacha-locked-btn { opacity: 0.65; cursor: not-allowed !important; }
 
     /* Yamanote staggered station labels */
     .metro-wrap { position: relative; padding: 38px 2px 34px; margin: 4px 0 10px; }
@@ -399,19 +369,8 @@
     .gacha-capsule-reveal { margin-top: 10px; padding: 12px; border-radius: 20px; background: var(--input-bg); border: 2px dashed var(--accent-strong); text-align: center; }
     .gacha-locked { opacity: 0.78; filter: grayscale(0.25); }
 
-    .kawaii-mascot { position: fixed; bottom: 14px; right: 14px; width: 64px; height: 64px; background: #fff; border: 3px solid #ff6fa5; border-radius: 50%; box-shadow: 0 6px 18px rgba(255, 111, 165, 0.35); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9990; animation: mascotBob 2.5s ease-in-out infinite; user-select: none; }
-    .kawaii-mascot:active { transform: scale(0.88); }
-    @keyframes mascotBob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
-    .mascot-bubble { position: fixed; bottom: 92px; right: 18px; background: #fff9fc; border: 2px solid #ff6fa5; color: #5c2a42; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 18px 18px 4px 18px; box-shadow: 0 6px 15px rgba(216, 58, 120, 0.2); z-index: 9999; opacity: 0; transform: translateY(8px) scale(0.9); pointer-events: none; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 210px; text-align: center; }
-    .mascot-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
     .twinkle-star { position: fixed; pointer-events: none; color: #ff85b3; font-size: 14px; z-index: 9990; animation: starTwinkle 2.2s ease-in-out forwards; }
     @keyframes starTwinkle { 0% { opacity: 0; transform: scale(0.3) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1.2) rotate(90deg); } 100% { opacity: 0; transform: scale(0.3) rotate(180deg); } }
-
-    .kitty-stage.loc-room { background: linear-gradient(180deg, #fff0f6 0%, #ffe0ec 100%); border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
-    .kitty-stage.loc-harajuku { background: linear-gradient(135deg, #ffd6e7 0%, #e0c3fc 50%, #c2e9fb 100%); border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
-    .kitty-stage.loc-asakusa { background: linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%); border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
-    .kitty-stage.loc-tokyo { background: linear-gradient(180deg, #3a1c54 0%, #8e44ad 55%, #ff758c 100%); color: #fff; border-radius: 24px; padding: 14px; border: 2px dashed #ffb3d1; }
-    .kitty-location-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.82); color: #5c2a42; margin-bottom: 8px; }
 
     .diary-hero { position: relative; background: linear-gradient(165deg, #FFFFFF 0%, #FFF6F9 68%, #FFF0F5 100%); border: 2px solid rgba(226, 182, 122, 0.72); outline: 3px dashed rgba(255, 165, 196, 0.75); outline-offset: -8px; border-radius: 34px; padding: 20px 16px 16px; margin: 10px 0 12px; text-align: center; box-shadow: 0 12px 30px rgba(214, 138, 164, 0.18), inset 0 0 0 1px rgba(255,255,255,0.9); }
     body[data-theme="gothic"] .diary-hero { background: linear-gradient(165deg, #2C172D 0%, #1E1020 100%); }
@@ -460,6 +419,22 @@
     .letter-desc { font-size: 13px; color: #8c5870; line-height: 1.45; margin-bottom: 20px; padding: 0 6px; }
     .letter-btn { width: 100%; padding: 14px 20px; border: none; border-radius: 50px; background: linear-gradient(90deg, #ff85b3 0%, #ff5c97 100%); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.5px; box-shadow: 0 8px 20px rgba(255, 92, 151, 0.3); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
     .letter-btn:active { transform: scale(0.96); box-shadow: 0 4px 10px rgba(255, 92, 151, 0.25); }
+
+    /* Time Tracker Tab */
+    .time-scale-wrap { position: relative; margin: 12px 0 8px; }
+    .time-scale-ticks { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-bottom: 5px; padding: 0 2px; }
+    .time-scale-bar { position: relative; width: 100%; height: 34px; border-radius: 999px; background: var(--bar-bg); border: 2px solid var(--card-border); overflow: hidden; }
+    .time-seg { position: absolute; top: 0; bottom: 0; min-width: 3px; opacity: 0.92; transition: opacity 0.2s ease; cursor: pointer; }
+    .time-seg:hover { opacity: 1; z-index: 2; }
+    .time-legend { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .time-legend-item { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--bar-bg); font-size: 0.78rem; font-weight: 800; }
+    .time-swatch { width: 11px; height: 11px; border-radius: 999px; flex-shrink: 0; }
+    .time-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    @media (min-width: 640px) { .time-form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .time-entry-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .time-entry-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 18px; background: var(--bar-bg); border: 1.5px solid var(--card-border); }
+    .time-stat-row { margin-bottom: 10px; }
+    .time-stat-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 800; margin-bottom: 4px; }
   </style>
 </head>
 <body data-theme="sunny">
@@ -486,25 +461,25 @@
     <div class="diary-hero">
       <div style="font-size:1.35rem;margin-bottom:2px;">🎀 ✿ 🎀</div>
       <h2 class="diary-script">Welcome to my little world ♡</h2>
-      <div class="diary-subtitle">Маленький мир больших мечтаний</div>
-      <div class="diary-meta-row">
-        <span class="diary-pill" id="diaryGreeting">🌸 Добрый день, принцесса</span>
-        <span class="diary-pill" id="diaryDatePill">📅 —</span>
-        <span class="diary-pill" id="tokyoClockPill">🗼 Токио: --:-- JST</span>
-      </div>
-      <div class="diary-letter-note">✦ Ежедневное послание: пусть каждый маленький шаг приближает тебя к Токио и сиянию ✦</div>
-    </div>
-
-    <nav class="tabs">
+    <nav class="tabs tabs-3" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
       <button class="tab-btn shimmer active" data-tab="weight">🍓 Похудение</button>
-      <button class="tab-btn shimmer" data-tab="cat">🎀 Кошечка</button>
-      <button class="tab-btn shimmer" data-tab="genki">🌸 Genki</button>
       <button class="tab-btn shimmer" data-tab="japan">✨ Япония</button>
-      <button class="tab-btn shimmer" data-tab="princess" style="grid-column: 1 / -1;">👑 Гача-принцесса</button>
+      <button class="tab-btn shimmer" data-tab="princess">👑 Гача-принцесса</button>
+      <button class="tab-btn shimmer" data-tab="time">🕒 Время</button>
     </nav>
 
     <section id="tab-weight" class="panel active">
       <div class="sticker-row" id="homeStickers"></div>
+      <div class="card mirror-card">
+        <h2 class="card-title">🎀 Аффирмации и милые слова 🪞💖</h2>
+        <div id="mirrorGlass" class="mirror-glass">
+          <div id="mirrorJp" class="mirror-jp">私はかわいい</div>
+          <div id="mirrorReading" class="muted" style="margin-top:4px;">わたしはかわいい • Watashi wa kawaii</div>
+          <div id="mirrorRu" style="font-weight:900; margin-top:6px;">Я очаровательна и мила</div>
+        </div>
+        <div id="sweetWordNote" class="sweet-words-chip">🌸 Ты — маленькое чудо, и каждый твой шаг к мечте прекрасен.</div>
+        <button id="mirrorBtn" class="btn btn-primary shimmer" style="width:100%;">Следующая аффирмация и милые слова ✨</button>
+      </div>
       <div class="fate-card">
         <div class="fate-inner">
           <div class="muted" style="text-align:center;">ОСТАЛОСЬ ДО ЦЕЛИ</div>
@@ -567,15 +542,15 @@
             <div class="gacha-cap" style="left:118px;bottom:48px;background:#FBCFE8;">♡</div>
           </div>
           <div class="gacha-base">
-            <button type="button" id="gachaSpinBtn" class="gacha-knob" title="Крутить гачапон">↻</button>
-            <div id="gachaStatusSlot" class="gacha-slot">🔒 Откроется на 20 дне голодания</div>
+            <button type="button" id="gachaSpinBtn" class="gacha-knob gacha-locked-btn" disabled aria-disabled="true" title="Гачапон заблокирован">🔒</button>
+            <div id="gachaStatusSlot" class="gacha-slot">🔒 Гачапон заблокирован • Нажимание отключено</div>
           </div>
         </div>
 
         <div id="gachaRevealBox" class="gacha-capsule-reveal">
-          <div class="muted" style="font-size:0.78rem;">КАПСУЛА С БАНТИКОМ</div>
-          <div id="gachaPrizeTitle" style="font-weight:900;font-size:1rem;margin-top:4px;">Отсиди 20 дней голодания, чтобы открыть 1 из 20 вкусняшек из РБ 🍓</div>
-          <div id="gachaPrizeSub" class="muted" style="margin-top:3px;"></div>
+          <div class="muted" style="font-size:0.78rem;">КАПСУЛА С БАНТИКОМ (ЗАФИКСИРОВАНО)</div>
+          <div id="gachaPrizeTitle" style="font-weight:900;font-size:1rem;margin-top:4px;">1. Шоколад Milka MMMAX (карамель / Oreo) 🎀</div>
+          <div id="gachaPrizeSub" class="muted" style="margin-top:3px;">Прокрутка и смена приза заблокированы.</div>
         </div>
       </div>
 
@@ -596,152 +571,6 @@
           <div class="measure-row"><span>📏 Талия</span><strong id="waistPctText">0%</strong></div>
           <div class="measure-row"><span>🍑 Бёдра</span><strong id="hipsPctText">0%</strong></div>
         </div>
-      </div>
-    </section>
-
-    <section id="tab-cat" class="panel">
-      <div class="sticker-row" id="catStickers"></div>
-      <div class="card" style="text-align:center;">
-        <h2 class="card-title">Hello Kitty</h2>
-        <div id="kittyBubble" class="speech-bubble">Гамбаттэ! Мы на пути к Токио, ня~ 🍓</div>
-        <br />
-        <div id="kittyStage" class="kitty-stage loc-room">
-          <div id="kittyLocationBadge" class="kitty-location-badge">🏠 Локация: Розовая комната</div>
-          <div id="heartsBurst" class="hearts-burst">💖 ✨ 🌸 ♡</div>
-          <svg id="kittySvg" width="210" height="205" viewBox="0 0 240 235">
-            <g id="dressBase"><path d="M72 162 L168 162 L190 216 Q120 226 50 216 Z" fill="#FFD6E7" stroke="#FF4D6D" stroke-width="4" /></g>
-            <g id="dressStrawberry" style="display:none;">
-              <path d="M68 160 L172 160 L196 220 Q120 230 44 220 Z" fill="#FF85A2" stroke="#FF2E93" stroke-width="4" />
-              <circle cx="92" cy="192" r="7" fill="#FF2E93" /><circle cx="120" cy="202" r="7" fill="#FF2E93" /><circle cx="148" cy="192" r="7" fill="#FF2E93" />
-            </g>
-            <g id="nightCap" style="display:none;">
-              <path d="M78 58 L126 10 L160 54 Z" fill="#C084FC" stroke="#FF4D6D" stroke-width="3.5" />
-              <circle cx="126" cy="10" r="8" fill="#FFD166" />
-            </g>
-            <path d="M49 110 C49 66 71 60 83 44 C91 34 103 42 106 54 Q120 51 134 54 C137 42 149 34 157 44 C169 60 191 66 191 110 C191 148 159 166 120 166 C81 166 49 148 49 110 Z"
-                  fill="#FFF5F9" stroke="#FF4D6D" stroke-width="4.5" />
-            <ellipse cx="75" cy="123" rx="10" ry="6" fill="#FF85A2" opacity="0.65" />
-            <ellipse cx="165" cy="123" rx="10" ry="6" fill="#FF85A2" opacity="0.65" />
-            <ellipse cx="91" cy="111" rx="6.5" ry="9" fill="#3B1D2A" /><ellipse cx="149" cy="111" rx="6.5" ry="9" fill="#3B1D2A" />
-            <circle cx="89" cy="108" r="2.2" fill="#FFFFFF" /><circle cx="147" cy="108" r="2.2" fill="#FFFFFF" />
-            <ellipse cx="120" cy="122" rx="8.5" ry="5.2" fill="#FF5D8F" />
-            <g id="accBow" transform="translate(163, 58)">
-              <ellipse cx="-18" cy="0" rx="15" ry="10" transform="rotate(-16 -18 0)" fill="#FF4D6D" />
-              <ellipse cx="18" cy="0" rx="15" ry="10" transform="rotate(16 18 0)" fill="#FF4D6D" />
-              <circle cx="0" cy="0" r="8.5" fill="#FF7597" />
-            </g>
-            <g id="accSakura" style="display:none;"><text x="82" y="54" font-size="20">🌸</text><text x="110" y="45" font-size="22">🌸</text><text x="138" y="52" font-size="20">🌸</text></g>
-            <g id="accCrown" style="display:none;"><polygon points="94,46 102,22 120,38 138,22 146,46" fill="#FFD166" stroke="#FF85A2" stroke-width="3" /></g>
-            <g id="accWand" style="display:none;"><line x1="196" y1="194" x2="218" y2="128" stroke="#FFD166" stroke-width="5" stroke-linecap="round" /><text x="218" y="122" text-anchor="middle" font-size="24">✨</text></g>
-            <text id="kittyItem" x="120" y="203" text-anchor="middle" font-size="28">🍓🥛</text>
-          </svg>
-        </div>
-        <div id="catModeText" class="muted"></div>
-        <div style="margin-top:6px; font-weight:900;">Уровень <span id="catLv">1</span> • XP <span id="catXp">0</span></div>
-        <div class="progress-track"><div id="catXpBar" class="progress-fill"></div></div>
-        <div class="wardrobe-row" id="wardrobeRow"></div>
-        <div id="nextRewardBanner" class="next-reward-banner"></div>
-        <div class="row-grid">
-          <button id="petBtn" class="btn btn-primary shimmer">♡ Погладить</button>
-          <button id="mochiBtn" class="btn shimmer">🍡 Моти</button>
-          <button id="toggleDayNightBtn" class="btn">🌙 День/Ночь</button>
-        </div>
-      </div>
-
-      <div class="card mirror-card">
-        <h2 class="card-title">🎀 Kawaii Mirror 🪞💖</h2>
-        <div id="mirrorGlass" class="mirror-glass">
-          <div id="mirrorJp" class="mirror-jp">私はかわいい</div>
-          <div id="mirrorReading" class="muted" style="margin-top:4px;">わたしはかわいい • Watashi wa kawaii</div>
-          <div id="mirrorRu" style="font-weight:900; margin-top:6px;">Я очаровательна и мила</div>
-        </div>
-        <button id="mirrorBtn" class="btn btn-primary shimmer" style="width:100%;">Посмотреть в волшебное зеркальце ✨ (+10 XP)</button>
-      </div>
-
-      <div class="quote-card">
-        <div class="sakura-petal p1"></div>
-        <div class="sakura-petal p2"></div>
-        <div class="sakura-petal p3"></div>
-        <div class="sakura-petal p4"></div>
-        <div class="sakura-petal p5"></div>
-
-        <div class="quote-header">
-          <svg class="chibi-krishna" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="52" cy="16" rx="10" ry="14" fill="#2ecc71" transform="rotate(-15 52 16)"/>
-            <circle cx="52" cy="15" r="5" fill="#3498db"/>
-            <circle cx="52" cy="15" r="2.5" fill="#1a252f"/>
-            <circle cx="30" cy="42" r="12" fill="#2c2c54"/>
-            <circle cx="70" cy="42" r="12" fill="#2c2c54"/>
-            <circle cx="50" cy="34" r="22" fill="#2c2c54"/>
-            <circle cx="50" cy="52" r="20" fill="#a2d9ff"/>
-            <ellipse cx="38" cy="56" rx="4" ry="2.5" fill="#ff7eb3" opacity="0.7"/>
-            <ellipse cx="62" cy="56" rx="4" ry="2.5" fill="#ff7eb3" opacity="0.7"/>
-            <circle cx="42" cy="50" r="3" fill="#2c2c54"/>
-            <circle cx="41" cy="49" r="1" fill="#fff"/>
-            <circle cx="58" cy="50" r="3" fill="#2c2c54"/>
-            <circle cx="57" cy="49" r="1" fill="#fff"/>
-            <path d="M48 39 L50 45 L52 39" stroke="#fff" stroke-width="2" fill="none"/>
-            <path d="M46 58 Q50 62 54 58" stroke="#2c2c54" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <path d="M35 72 Q50 68 65 72 L70 92 L30 92 Z" fill="#ffd32a"/>
-            <rect x="25" y="64" width="52" height="4" rx="2" fill="#e1b12c" transform="rotate(-8 50 65)"/>
-          </svg>
-          <div class="quote-title">୨୧ Цитата дня ୨୧</div>
-        </div>
-
-        <div id="dailyQuoteBox" class="quote-inner">
-          <div id="dailyQuoteText" class="quote-text">Нажми на кнопку ниже, чтобы открыть цитату на сегодня 🌸</div>
-          <div id="dailyQuoteAuthor" class="quote-author"></div>
-          <div id="dailyQuoteSource" class="quote-ref"></div>
-        </div>
-
-        <button id="dailyQuoteBtn" class="quote-btn">♡ Открыть цитату дня ♡</button>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">Коллекция (10 наград)</h2>
-        <div class="divider-line">୨୧ ‧₊˚ ⋅ ☆ ⋅ ˚₊‧ ୨୧</div>
-        <div id="souvenirsGrid" class="souvenirs-grid"></div>
-      </div>
-    </section>
-
-    <section id="tab-genki" class="panel">
-      <div class="card" style="text-align:center;">
-        <div class="muted">Кандзи</div>
-        <div id="kanjiVal" class="kanji-zero">0</div>
-        <div class="row-grid" style="max-width:340px; margin:8px auto 0;">
-          <button class="btn btn-primary shimmer" onclick="addKanji(1)">+1</button>
-          <button class="btn" onclick="addKanji(5)">+5</button>
-          <button class="btn" onclick="addKanji(10)">+10</button>
-        </div>
-        <div id="jlptLabel" class="muted" style="margin-top:10px;">JLPT N5: 0% • N4: 0%</div>
-        <div class="progress-track"><div id="jlptBar" class="progress-fill"></div></div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">Слово дня 🍡</h2>
-        <div id="wordBox" class="word-box" role="button" tabindex="0" aria-label="Антистресс-тапалка слова дня">
-          <div class="mochi-tap-icon">🍡</div>
-          <div id="wordJp" class="word-jp">お餅</div>
-          <div id="wordSub" class="muted">おもち • omochi</div>
-          <div id="wordRu" style="font-weight:900; margin-top:4px;">моти</div>
-          <div class="tap-meta">
-            <span>Тапни моти!</span>
-            <span id="wordSevenCounter">Тап: 0 / 7</span>
-          </div>
-        </div>
-        <div style="margin-top:10px;">
-          <div class="tap-meta" style="margin-bottom:4px;">
-            <span id="ozonBonusLabel">Антистресс-бонус: 0 / 100 тапов 🎁</span>
-          </div>
-          <div class="progress-track"><div id="ozonBonusBar" class="progress-fill"></div></div>
-        </div>
-        <button id="nextWordBtn" class="btn btn-primary shimmer" style="width:100%; margin-top:10px;">Следующее ✨</button>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">Genki (24 урока)</h2>
-        <div class="divider-line">｡ﾟ•┈୨♡୧┈•ﾟ｡</div>
-        <div id="heartsGrid" class="hearts-grid"></div>
       </div>
     </section>
 
@@ -825,9 +654,9 @@
             <strong style="font-family:'Great Vibes',cursive;font-size:1.65rem;color:#D94E82;">Прогулка</strong>
             <span id="gpWalkBadge" class="gp-badge">3★ Прогулка</span>
           </div>
-          <div id="gpWalkVal" style="font-size:1.45rem;font-weight:800;margin:8px 0 4px;">— шагов</div>
-          <div id="gpWalkSub" class="muted">Нажми, чтобы крутить слот шагов</div>
-          <button type="button" id="gpSpinWalkBtn" class="gp-candy-btn" style="margin-top:10px;">🩰 Крутить шаги</button>
+          <div id="gpWalkVal" style="font-size:1.45rem;font-weight:800;margin:8px 0 4px;">8 000 шагов</div>
+          <div id="gpWalkSub" class="muted">Фиксированный слот • Гача заблокирована</div>
+          <button type="button" id="gpSpinWalkBtn" class="gp-candy-btn gacha-locked-btn" disabled aria-disabled="true" style="margin-top:10px;">🔒 Шаги заблокированы</button>
           <button type="button" id="gpWalkCheckBtn" class="gp-check-btn">♡ Выполнено 🩰</button>
         </div>
 
@@ -836,9 +665,9 @@
             <strong style="font-family:'Great Vibes',cursive;font-size:1.65rem;color:#D94E82;">Будуар</strong>
             <span id="gpBoudoirBadge" class="gp-badge">Дело дня</span>
           </div>
-          <div id="gpBoudoirVal" style="font-size:1.22rem;font-weight:800;margin:8px 0 4px;">—</div>
-          <div id="gpBoudoirSub" class="muted">Нажми, чтобы крутить дело дня</div>
-          <button type="button" id="gpSpinBoudoirBtn" class="gp-candy-btn" style="margin-top:10px;">🎀 Крутить дело</button>
+          <div id="gpBoudoirVal" style="font-size:1.22rem;font-weight:800;margin:8px 0 4px;">Прописывать кандзи (5–10 иероглифов)</div>
+          <div id="gpBoudoirSub" class="muted">Фиксированное дело • Гача заблокирована</div>
+          <button type="button" id="gpSpinBoudoirBtn" class="gp-candy-btn gacha-locked-btn" disabled aria-disabled="true" style="margin-top:10px;">🔒 Дело заблокировано</button>
           <button type="button" id="gpBoudoirCheckBtn" class="gp-check-btn">♡ Выполнено 🌸</button>
         </div>
       </div>
@@ -866,13 +695,60 @@
       </div>
 
       <div class="gp-bottom-row">
-        <button type="button" id="gpNewDayBtn" class="gp-candy-btn">🎀 Призвать задания нового дня</button>
+        <button type="button" id="gpNewDayBtn" class="gp-candy-btn gacha-locked-btn" disabled aria-disabled="true">🔒 Смена дня заблокирована</button>
         <button type="button" id="gpOpenStatsBtn" class="gp-candy-btn">🎀 Статистика и Дневник</button>
       </div>
 
       <div class="card" style="margin-top:14px;">
         <button type="button" id="gpToggleHistoryBtn" class="btn" style="width:100%;">▾ История открытых вкусняшек</button>
         <div id="gpHistoryList" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-time" class="panel">
+      <div class="card">
+        <h2 class="card-title">🕒 Дневник времени (0:00 — 24:00)</h2>
+        <div class="divider-line">୨୧ ‧₊˚ ⋅ 🕰️ ⋅ ˚₊‧ ୨୧</div>
+        <div class="time-form-grid">
+          <input id="timeDateInput" type="date" aria-label="Дата" />
+          <input id="timeStartInput" type="time" value="09:00" aria-label="Начало" />
+          <input id="timeEndInput" type="time" value="10:30" aria-label="Конец" />
+          <select id="timeCategorySelect" class="theme-select" aria-label="Категория">
+            <option value="Учёба">📚 Учёба</option>
+            <option value="Японский">🇯🇵 Японский</option>
+            <option value="Отдых">🌸 Отдых</option>
+            <option value="Прогулка">🩰 Прогулка</option>
+            <option value="Спорт">🍓 Спорт</option>
+            <option value="Сон">🌙 Сон</option>
+            <option value="Своя категория">🎀 Своя категория</option>
+          </select>
+          <input id="timeCustomCatInput" type="text" placeholder="Своя категория" style="display:none;" />
+          <input id="timeNoteInput" type="text" placeholder="Заметка (необязательно)" />
+        </div>
+        <button id="timeAddBtn" class="btn btn-primary shimmer" style="width:100%;margin-top:10px;">
+          ♡ Записать блок времени ✨
+        </button>
+
+        <div class="time-scale-wrap">
+          <div class="time-scale-ticks">
+            <span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+          </div>
+          <div id="timeScaleBar" class="time-scale-bar"></div>
+          <div id="timeLegend" class="time-legend"></div>
+        </div>
+        <div id="timeDaySummary" class="muted" style="text-align:center;font-weight:800;margin-top:6px;"></div>
+        <div id="timeEntriesList" class="time-entry-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📊 Статистика за месяц (%)</h2>
+        <div class="cal-head">
+          <button id="timePrevMonthBtn" class="btn">◀</button>
+          <strong id="timeMonthTitle"></strong>
+          <button id="timeNextMonthBtn" class="btn">▶</button>
+        </div>
+        <div id="timeMonthTotal" class="weekly-big" style="font-size:1.35rem;">0 ч 0 мин</div>
+        <div id="timeMonthStats"></div>
       </div>
     </section>
   </div>
@@ -967,31 +843,12 @@
     </div>
   </div>
 
-  <div class="mascot-bubble" id="mascotBubble">Ты сегодня супер милая! ♡</div>
-  <div class="kawaii-mascot" id="kawaiiMascot" title="Нажми на меня!">
-    <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="20,42 26,14 45,32" fill="#fff" stroke="#5c2a42" stroke-width="4" stroke-linejoin="round"/>
-      <polygon points="80,42 74,14 55,32" fill="#fff" stroke="#5c2a42" stroke-width="4" stroke-linejoin="round"/>
-      <ellipse cx="50" cy="56" rx="36" ry="28" fill="#fff" stroke="#5c2a42" stroke-width="4"/>
-      <ellipse cx="36" cy="56" rx="3.5" ry="5" fill="#5c2a42"/>
-      <ellipse cx="64" cy="56" rx="3.5" ry="5" fill="#5c2a42"/>
-      <ellipse cx="50" cy="63" rx="4" ry="2.8" fill="#ffd166" stroke="#5c2a42" stroke-width="2"/>
-      <line x1="12" y1="52" x2="24" y2="54" stroke="#5c2a42" stroke-width="3" stroke-linecap="round"/>
-      <line x1="10" y1="60" x2="23" y2="60" stroke="#5c2a42" stroke-width="3" stroke-linecap="round"/>
-      <line x1="88" y1="52" x2="76" y2="54" stroke="#5c2a42" stroke-width="3" stroke-linecap="round"/>
-      <line x1="90" y1="60" x2="77" y2="60" stroke="#5c2a42" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="72" cy="30" r="8" fill="#ff4d8d" stroke="#5c2a42" stroke-width="3"/>
-      <circle cx="85" cy="36" r="8" fill="#ff4d8d" stroke="#5c2a42" stroke-width="3"/>
-      <circle cx="78" cy="33" r="4.5" fill="#ff85b3" stroke="#5c2a42" stroke-width="2.5"/>
-    </svg>
-  </div>
-
   <div id="toast" class="toast"></div>
 
   <script>
     const GOAL = 115500;
     const JAPAN_GOAL = 100000;
-    const KEY = "kawaii_tokyo_tracker_v8";
+    const KEY = "kawaii_tokyo_tracker_v10_time";
 
     const RB_SWEETS = [
       "1. Шоколад Milka MMMAX (карамель / Oreo)", "2. Десерт «Савушкин ТОП» (карамель / фундук)",
@@ -1003,8 +860,25 @@
       "13. Шоколад «Коммунарка» с солёной карамелью или нугой", "14. Конфеты Raffaello или батончик Bounty",
       "15. Круассан 7Days с варёнкой или какао", "16. Сырок «Ростагроэкспорт» в молочном шоколаде",
       "17. Воздушный розовый маршмеллоу", "18. Шоколад Ritter Sport (клубника-йогурт / печенье)",
-      "19. Пирожное «Медвежонок Барни»", "20. Пирожное Моти (манго / клубника)"
+      "19. Пирожное «Медвежонок Барни»", "20. Пирожное Моти (манго / клубника)",
+      "21. Сочник 🥐", "22. Киндер 🥚💖"
     ];
+
+    const TIME_COLORS = {
+      "Учёба": "#FF7597",
+      "Японский": "#C084FC",
+      "Отдых": "#FFD166",
+      "Прогулка": "#77B28C",
+      "Спорт": "#FF4D6D",
+      "Сон": "#818CF8"
+    };
+    function getCategoryColor(cat) {
+      if (TIME_COLORS[cat]) return TIME_COLORS[cat];
+      let hash = 0;
+      for (let i = 0; i < cat.length; i++) hash = (cat.charCodeAt(i) + ((hash << 5) - hash)) | 0;
+      const hue = Math.abs(hash) % 360;
+      return `hsl(${hue}, 72%, 68%)`;
+    }
 
     const SOUVENIRS = [
       ["🍡", "Моти с матча"], ["💄", "Блеск с бантом"], ["🏮", "Асакуса"], ["🍢", "Данго"], ["🌸", "Палетка сакуры"],
@@ -1057,19 +931,12 @@
       ["私は世界一幸せ", "わたしはせかいいちしあわせ", "Watashi wa sekaiichi shiawase", "Я самая счастливая девушка на свете"]
     ];
 
-    const WORDS = [
-      { jp: "お餅", hira: "おもち", romaji: "omochi", ru: "моти (рисовый десерт)", emoji: "🍡" },
-      { jp: "苺大福", hira: "いちごだいふく", romaji: "ichigo daifuku", ru: "клубничный дайфуку", emoji: "🍓" },
-      { jp: "団子", hira: "だんご", romaji: "dango", ru: "данго на шпажке", emoji: "🍢" },
-      { jp: "抹茶", hira: "まっちゃ", romaji: "matcha", ru: "матча (зелёный чай)", emoji: "🍵" },
-      { jp: "桜", hira: "さくら", romaji: "sakura", ru: "сакура", emoji: "🌸" }
-    ];
-
-    const DAILY_QUOTES = [
-      { text: "На этом пути ни одно усилие не пропадает даром, и ни один шаг не бывает напрасным.", source: "БГ 2.40", author: "Шри Кришна" },
-      { text: "Кто сам себя победил, тот сам себе друг.", source: "БГ 6.6", author: "Шри Кришна" },
-      { text: "Тот, кто умерен в еде, сне, труде и отдыхе, может избавиться от всех страданий.", source: "БГ 6.17", author: "Шри Кришна" },
-      { text: "Невозможно — фраза из словаря дураков.", source: "Утренняя прогулка, 1975", author: "Шрила Прабхупада" }
+    const SWEET_WORDS = [
+      "🌸 Ты — маленькое чудо, и каждый твой шаг к мечте прекрасен.",
+      "🎀 Не торопись: нежная дисциплина творит настоящие чудеса.",
+      "🍓 Ты достойна самого тёплого утра, красивых лент и светлого Токио.",
+      "✨ Даже тихие победы сегодня складываются в твоё большое сияние.",
+      "☁️ Береги себя, пей воду и помни, какая ты невероятная."
     ];
 
     const TREATS_LETTER = [
@@ -1082,7 +949,10 @@
 
     function defaultPrincess() {
       return {
-        streak: 0, pity3: 0, walk: null, boudoir: null, walkDone: false, boudoirDone: false,
+        streak: 0, pity3: 0,
+        walk: { steps: 8000, stars: 3, label: "8 000 шагов", rarity: "Прогулка 3★" },
+        boudoir: { cat: "Японский", text: "Прописывать кандзи (5–10 иероглифов)" },
+        walkDone: false, boudoirDone: false,
         treat: null, historyOpen: true,
         stats: { closedDays: 0, totalSteps: 0, s3: 0, s4: 0, s5: 0, counts: {} },
         history: []
@@ -1092,16 +962,21 @@
     function defaultState() {
       const now = new Date();
       const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+      const todayIso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       return {
         theme: "sunny", bgUrl: "", bgBlur: 0, bgDim: 0, stickers: ["", "", ""],
         step: 600, weekPlan: 8400, calYear: y, calMonth: m,
-        selected: `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
-        deficits: {}, fastingDays: {}, fastingBonusDays: 0, fastingGoal: 20, gachaPrize: null,
-        measures: [], antiSlip: 0, catXp: 0, catMode: "auto", equipped: ["bow"], kittyStageLvl: 1,
-        bubbleText: "Гамбаттэ! Мы на пути к Токио, ня~ 🍓", mirrorIdx: 0, kanji: 0, genki: [], wordIdx: 0,
-        japanSaved: 0, wordTap7: 0, ozonTaps: 0, passengerName: "Принцесса Сакуры 🌸", ticketCelebrated: false,
+        selected: todayIso,
+        deficits: {}, fastingDays: {}, fastingBonusDays: 0, fastingGoal: 20,
+        gachaPrize: RB_SWEETS[0],
+        measures: [], antiSlip: 0, mirrorIdx: 0, sweetWordIdx: 0,
+        japanSaved: 0, passengerName: "Принцесса Сакуры 🌸", ticketCelebrated: false,
         mood: MOOD_PRESETS.map((p) => ({ label: p.label, url: "" })),
-        princess: defaultPrincess()
+        princess: defaultPrincess(),
+        timeLogs: [],
+        timeDate: todayIso,
+        timeYear: y,
+        timeMonth: m
       };
     }
 
@@ -1129,6 +1004,7 @@
           ...(parsed.princess || {}),
           stats: { ...defaultPrincess().stats, ...((parsed.princess && parsed.princess.stats) || {}) }
         };
+        merged.timeLogs = Array.isArray(parsed.timeLogs) ? parsed.timeLogs : [];
         return merged;
       } catch {
         return defaultState();
@@ -1272,10 +1148,31 @@
     }
 
     function totalDeficit() { return Object.values(state.deficits || {}).reduce((a, b) => a + (Number(b) || 0), 0); }
-    function catLevel() { return Math.floor((Number(state.catXp) || 0) / 100) + 1; }
     function getFastingDaysCount() {
       const calCount = Object.values(state.fastingDays || {}).filter(Boolean).length;
       return Math.max(0, calCount + (Number(state.fastingBonusDays) || 0));
+    }
+
+    function renderFastingGacha() {
+      const days = getFastingDaysCount();
+      const hours = days * 24;
+      const goal = Math.max(1, Number(state.fastingGoal) || 20);
+      const unlocked = days >= 20;
+      document.getElementById("fastingDaysBig").textContent = `${days} дн.`;
+      document.getElementById("fastingHoursText").textContent = `${hours} ч`;
+      document.getElementById("fastingGoalLabel").textContent = goal;
+      const gInp = document.getElementById("fastingGoalInput");
+      if (gInp && document.activeElement !== gInp) gInp.value = goal;
+      document.getElementById("fastingGoalBar").style.width = `${Math.min(100, (days / goal) * 100)}%`;
+      document.getElementById("fastingCount").textContent = days;
+      document.getElementById("gachaMachine").classList.toggle("gacha-locked", !unlocked);
+      const spinBtn = document.getElementById("gachaSpinBtn");
+      spinBtn.disabled = true;
+      spinBtn.textContent = "🔒";
+      document.getElementById("gachaStatusSlot").textContent = "🔒 Гачапон заблокирован • Нажимание отключено";
+      const fixedPrize = state.gachaPrize || RB_SWEETS[0];
+      document.getElementById("gachaPrizeTitle").textContent = `🎀 ${fixedPrize}`;
+      document.getElementById("gachaPrizeSub").textContent = "Прокрутка и смена капсулы заблокированы.";
     }
 
     function setKittyMood(phrase) {
@@ -1420,6 +1317,9 @@
       document.getElementById("mirrorJp").textContent = p[0];
       document.getElementById("mirrorReading").textContent = `${p[1]} • ${p[2]}`;
       document.getElementById("mirrorRu").textContent = p[3];
+      const sw = SWEET_WORDS[(Number(state.sweetWordIdx) || 0) % SWEET_WORDS.length];
+      const swEl = document.getElementById("sweetWordNote");
+      if (swEl) swEl.textContent = sw;
     }
 
     function renderCat() {
@@ -1592,9 +1492,9 @@
       { cat: "Японский", text: "Прописывать кандзи (5–10 иероглифов)" }, { cat: "Японский", text: "Учить новую лексику (7–10 слов)" },
       { cat: "Отдых", text: "Посмотреть сериал, фильм или аниме" }
     ];
-    const GP_MENU_3 = ["🍓 Нежный творожный сырок с чаем", "🥄 Воздушный йогурт", "🍪 Хрустящее печенье"];
-    const GP_MENU_4 = ["☕️ Чашка тёплого какао с зефирками", "🥤 Молочный коктейль", "🍨 Шарик мороженого"];
-    const GP_MENU_5 = ["👑 Королевский дуэт: какао и сырок", "🎀 Сладкий каприз: мороженое"];
+    const GP_MENU_3 = ["🍓 Нежный творожный сырок с чаем", "🥄 Воздушный йогурт", "🍪 Хрустящее печенье", "🥐 Сочник"];
+    const GP_MENU_4 = ["☕️ Чашка тёплого какао с зефирками", "🥤 Молочный коктейль", "🍨 Шарик мороженого", "🥚💖 Киндер"];
+    const GP_MENU_5 = ["👑 Королевский дуэт: какао и сырок", "🎀 Сладкий каприз: мороженое", "🥐🥚💖 Сочник и Киндер"];
 
     function gpRank(streak) {
       if (streak >= 14) return "Королева Чаепития";
@@ -1618,18 +1518,23 @@
     }
     function renderPrincess() {
       const gp = state.princess;
+      if (!gp.walk) gp.walk = { steps: 8000, stars: 3, label: "8 000 шагов", rarity: "Прогулка 3★" };
+      if (!gp.boudoir) gp.boudoir = { cat: "Японский", text: "Прописывать кандзи (5–10 иероглифов)" };
       document.getElementById("gpStreakTitle").textContent = `👑 ${gp.streak} дней подряд`;
       document.getElementById("gpStreakRank").textContent = gpRank(gp.streak);
       document.getElementById("gpWalkCard").classList.toggle("done", !!gp.walkDone);
-      document.getElementById("gpWalkBadge").textContent = gp.walk ? gp.walk.rarity : "3★ / 4★ / 5★";
-      document.getElementById("gpWalkVal").textContent = gp.walk ? gp.walk.label : "— шагов";
+      document.getElementById("gpWalkBadge").textContent = gp.walk.rarity;
+      document.getElementById("gpWalkVal").textContent = gp.walk.label;
       document.getElementById("gpWalkCheckBtn").textContent = gp.walkDone ? "💖 Выполнено 🩰" : "♡ Выполнено 🩰";
       document.getElementById("gpWalkCheckBtn").classList.toggle("checked", !!gp.walkDone);
       document.getElementById("gpBoudoirCard").classList.toggle("done", !!gp.boudoirDone);
-      document.getElementById("gpBoudoirBadge").textContent = gp.boudoir ? gp.boudoir.cat : "Будуар";
-      document.getElementById("gpBoudoirVal").textContent = gp.boudoir ? gp.boudoir.text : "—";
+      document.getElementById("gpBoudoirBadge").textContent = gp.boudoir.cat;
+      document.getElementById("gpBoudoirVal").textContent = gp.boudoir.text;
       document.getElementById("gpBoudoirCheckBtn").textContent = gp.boudoirDone ? "💖 Выполнено 🌸" : "♡ Выполнено 🌸";
       document.getElementById("gpBoudoirCheckBtn").classList.toggle("checked", !!gp.boudoirDone);
+      document.getElementById("gpSpinWalkBtn").disabled = true;
+      document.getElementById("gpSpinBoudoirBtn").disabled = true;
+      document.getElementById("gpNewDayBtn").disabled = true;
       const bothReady = !!(gp.walk && gp.boudoir && gp.walkDone && gp.boudoirDone);
       const menuBtn = document.getElementById("gpOpenMenuBtn");
       menuBtn.disabled = !!gp.treat || !bothReady;
@@ -1662,6 +1567,127 @@
       setKittyMood(`+${n} кандзи! Умничка, ня~ ✨`); save(); renderGenki(); renderCat();
     }
 
+    function parseMinutes(hhmm) {
+      if (!hhmm || typeof hhmm !== "string") return null;
+      const parts = hhmm.split(":");
+      if (parts.length < 2) return null;
+      const h = Number(parts[0]), m = Number(parts[1]);
+      if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 24 || m < 0 || m >= 60) return null;
+      return h * 60 + m;
+    }
+
+    function formatDuration(mins) {
+      const safe = Math.max(0, Math.round(mins));
+      const h = Math.floor(safe / 60), m = safe % 60;
+      return `${h} ч ${m} мин`;
+    }
+
+    function renderTimeTracker() {
+      const dateInput = document.getElementById("timeDateInput");
+      const activeDate = state.timeDate || getTodayIso();
+      if (dateInput && document.activeElement !== dateInput) dateInput.value = activeDate;
+
+      const dayLogs = (state.timeLogs || [])
+        .filter((item) => item.date === activeDate)
+        .sort((a, b) => a.startMin - b.startMin);
+
+      const scaleBar = document.getElementById("timeScaleBar");
+      const legend = document.getElementById("timeLegend");
+      const entriesList = document.getElementById("timeEntriesList");
+      const summaryEl = document.getElementById("timeDaySummary");
+
+      scaleBar.innerHTML = "";
+      legend.innerHTML = "";
+      entriesList.innerHTML = "";
+
+      let dayTotalMins = 0;
+      const usedCats = new Set();
+
+      dayLogs.forEach((item) => {
+        const dur = Math.max(0, item.endMin - item.startMin);
+        dayTotalMins += dur;
+        usedCats.add(item.category);
+        const leftPct = (item.startMin / 1440) * 100;
+        const widthPct = Math.max(0.4, (dur / 1440) * 100);
+        const seg = document.createElement("div");
+        seg.className = "time-seg";
+        seg.style.left = `${leftPct}%`;
+        seg.style.width = `${widthPct}%`;
+        seg.style.background = getCategoryColor(item.category);
+        seg.title = `${item.category} (${item.start}–${item.end})`;
+        scaleBar.appendChild(seg);
+
+        const row = document.createElement("div");
+        row.className = "time-entry-item";
+        row.innerHTML = `
+          <div>
+            <span class="time-swatch" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${getCategoryColor(item.category)};"></span>
+            <strong>${item.start}–${item.end}</strong> • <span>${item.category}</span>
+            ${item.note ? `<div class="muted">${item.note}</div>` : ""}
+          </div>
+          <button type="button" class="btn" style="padding:6px 10px;font-size:0.78rem;" data-del-id="${item.id}">✕</button>
+        `;
+        row.querySelector("[data-del-id]").onclick = () => {
+          state.timeLogs = (state.timeLogs || []).filter((x) => x.id !== item.id);
+          save();
+          renderTimeTracker();
+          toast("Запись удалена");
+        };
+        entriesList.appendChild(row);
+      });
+
+      usedCats.forEach((cat) => {
+        const chip = document.createElement("span");
+        chip.className = "time-legend-item";
+        chip.innerHTML = `<span class="time-swatch" style="background:${getCategoryColor(cat)};"></span>${cat}`;
+        legend.appendChild(chip);
+      });
+
+      summaryEl.textContent = dayLogs.length
+        ? `За ${activeDate}: записано ${formatDuration(dayTotalMins)} (${dayLogs.length} блоков)`
+        : `За ${activeDate} пока нет записей — добавь первый блок с 0:00 до 24:00`;
+
+      const y = Number.isFinite(state.timeYear) ? state.timeYear : new Date().getFullYear();
+      const m = Number.isFinite(state.timeMonth) ? state.timeMonth : new Date().getMonth();
+      const prefix = `${y}-${String(m + 1).padStart(2, "0")}-`;
+      document.getElementById("timeMonthTitle").textContent = new Date(y, m, 1).toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
+
+      const monthLogs = (state.timeLogs || []).filter((item) => item.date && item.date.startsWith(prefix));
+      const catTotals = {};
+      let monthTotal = 0;
+      monthLogs.forEach((item) => {
+        const dur = Math.max(0, item.endMin - item.startMin);
+        monthTotal += dur;
+        catTotals[item.category] = (catTotals[item.category] || 0) + dur;
+      });
+
+      document.getElementById("timeMonthTotal").textContent = formatDuration(monthTotal);
+      const statsBox = document.getElementById("timeMonthStats");
+      statsBox.innerHTML = "";
+
+      const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      if (!sortedCats.length) {
+        statsBox.innerHTML = `<div class="muted" style="text-align:center;">Нет данных за выбранный месяц</div>`;
+        return;
+      }
+
+      sortedCats.forEach(([cat, mins]) => {
+        const pct = monthTotal > 0 ? (mins / monthTotal) * 100 : 0;
+        const wrap = document.createElement("div");
+        wrap.className = "time-stat-row";
+        wrap.innerHTML = `
+          <div class="time-stat-head">
+            <span><span class="time-swatch" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${getCategoryColor(cat)};"></span>${cat}</span>
+            <span>${pct.toFixed(1)}% (${formatDuration(mins)})</span>
+          </div>
+          <div class="progress-track" style="margin:0;">
+            <div class="progress-fill" style="width:${pct.toFixed(1)}%;background:${getCategoryColor(cat)};"></div>
+          </div>
+        `;
+        statsBox.appendChild(wrap);
+      });
+    }
+
     // Event bindings
     document.querySelectorAll(".modal-backdrop").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); }));
     document.querySelectorAll(".tab-btn").forEach((b) => b.onclick = () => {
@@ -1685,7 +1711,7 @@
 
     document.getElementById("stepSlider").oninput = (e) => { state.step = Number(e.target.value); save(); renderWeight(); };
     document.getElementById("weekPlanInput").onchange = (e) => { state.weekPlan = Math.max(500, Number(e.target.value) || 8400); save(); renderWeight(); };
-    document.getElementById("antiSlipBtn").onclick = () => { state.antiSlip = (state.antiSlip || 0) + 1; state.catXp = (state.catXp || 0) + 50; setKittyMood("Ураа! Ты супер-сильная, ня~ 💖"); save(); renderWeight(); renderCat(); toast("Ня~ +50 XP 💖"); };
+    document.getElementById("antiSlipBtn").onclick = () => { state.antiSlip = (state.antiSlip || 0) + 1; save(); renderWeight(); toast("Ня~ Победа засчитана 💖"); };
     document.getElementById("prevM").onclick = () => { if (state.calMonth === 0) { state.calMonth = 11; state.calYear--; } else state.calMonth--; save(); renderCalendar(); };
     document.getElementById("nextM").onclick = () => { if (state.calMonth === 11) { state.calMonth = 0; state.calYear++; } else state.calMonth++; save(); renderCalendar(); };
     document.getElementById("modalDeficit").addEventListener("input", (e) => {
@@ -1697,8 +1723,7 @@
       state.deficits[iso] = def; state.fastingDays = state.fastingDays || {}; state.fastingDays[iso] = !!document.getElementById("modalFasting").checked;
       const c = canMeasure(iso), w = Number(document.getElementById("modalWeight").value) || 0, wa = Number(document.getElementById("modalWaist").value) || 0, h = Number(document.getElementById("modalHips").value) || 0;
       if (c.ok && (w || wa || h)) state.measures.push({ date: iso, weight: w, waist: wa, hips: h });
-      if (def > 0) setKittyMood("Ураа! Мы на шаг ближе к Токио, ня~ 🍓");
-      save(); document.getElementById("dayModal").classList.remove("open"); renderWeight(); renderCat(); toast("Сохранено");
+      save(); document.getElementById("dayModal").classList.remove("open"); renderWeight(); toast("Сохранено");
     };
 
     document.getElementById("addFastingDayBtn").onclick = () => { state.fastingBonusDays = (Number(state.fastingBonusDays) || 0) + 1; save(); renderWeight(); toast("+1 день голодания 🫧"); };
@@ -1709,52 +1734,24 @@
       save(); renderWeight(); toast("−1 день голодания");
     };
     document.getElementById("fastingGoalInput").onchange = (e) => { state.fastingGoal = Math.max(1, Math.min(60, Number(e.target.value) || 20)); save(); renderFastingGacha(); };
-    document.getElementById("gachaSpinBtn").onclick = () => {
-      const days = getFastingDaysCount();
-      if (days < 20) return toast(`Нужно 20 дней голодания (сейчас ${days}) 🔒`);
-      const machine = document.getElementById("gachaMachine"); machine.classList.add("spinning");
-      document.getElementById("gachaStatusSlot").textContent = "🎀 Капсулы прыгают...";
-      setTimeout(() => {
-        state.gachaPrize = RB_SWEETS[Math.floor(Math.random() * RB_SWEETS.length)];
-        save(); machine.classList.remove("spinning"); renderFastingGacha(); launchTicketFireworks(); toast(`Выпало: ${state.gachaPrize} 🎀`);
-      }, 780);
+    document.getElementById("gachaSpinBtn").onclick = (e) => {
+      e.preventDefault();
+      toast("Гачапон заблокирован • Нажимание отключено 🔒");
     };
 
-    document.getElementById("petBtn").onclick = () => { state.catXp = (state.catXp || 0) + 15; setKittyMood("Мур~ Так приятно! ♡"); save(); renderCat(); };
-    document.getElementById("mochiBtn").onclick = () => { state.catXp = (state.catXp || 0) + 25; setKittyMood("Вкусный моти! Спасибо~ 🍡"); save(); renderCat(); };
-    document.getElementById("toggleDayNightBtn").onclick = () => { const o = ["auto", "day", "night"]; state.catMode = o[(o.indexOf(state.catMode) + 1) % 3]; save(); renderCat(); };
     document.getElementById("mirrorBtn").onclick = () => {
       const glass = document.getElementById("mirrorGlass"); glass.classList.add("sparkle");
-      state.mirrorIdx = (Number(state.mirrorIdx) || 0) + 1; state.catXp = (state.catXp || 0) + 10; save();
-      setTimeout(() => { renderMirror(); renderCat(); glass.classList.remove("sparkle"); }, 180);
-      toast("Зеркальце сияет! +10 XP ✨");
+      state.mirrorIdx = (Number(state.mirrorIdx) || 0) + 1;
+      state.sweetWordIdx = (Number(state.sweetWordIdx) || 0) + 1;
+      save();
+      setTimeout(() => { renderMirror(); glass.classList.remove("sparkle"); }, 180);
+      toast("Новая аффирмация и милые слова ✨");
     };
-
-    document.getElementById("dailyQuoteBtn").onclick = () => {
-      const today = getTodayIso();
-      if (state.dailyQuoteDate === today && typeof state.dailyQuoteIdx === "number") return toast("Сегодняшняя цитата уже открыта 🌸");
-      state.dailyQuoteDate = today; state.dailyQuoteIdx = Math.floor(Math.random() * DAILY_QUOTES.length);
-      state.catXp = (Number(state.catXp) || 0) + 15; save(); renderDailyQuote(); renderCat(); toast("Цитата дня открыта! +15 XP 🌸");
-    };
-
-    document.getElementById("wordBox").addEventListener("pointerdown", (e) => {
-      const box = e.currentTarget;
-      const pop = document.createElement("div"); pop.className = "tap-float"; pop.textContent = "+1 🌸 ✨";
-      pop.style.left = `${e.clientX || innerWidth / 2}px`; pop.style.top = `${e.clientY || innerHeight / 2}px`;
-      document.body.appendChild(pop); setTimeout(() => pop.remove(), 800);
-      state.wordTap7 = (Number(state.wordTap7) || 0) + 1;
-      state.ozonTaps = (Number(state.ozonTaps) || 0) + 1;
-      state.catXp = (Number(state.catXp) || 0) + 1;
-      if (state.wordTap7 >= 7) { state.wordTap7 = 0; state.wordIdx = ((Number(state.wordIdx) || 0) + 1) % WORDS.length; renderGenki(); }
-      if (state.ozonTaps >= 100) { state.ozonTaps = 0; state.catXp = (Number(state.catXp) || 0) + 50; launchTicketFireworks(); toast("100 тапов! +50 XP! 🌸"); }
-      save(); renderWordTapper(); renderCat();
-    });
-    document.getElementById("nextWordBtn").onclick = () => { state.wordIdx = ((Number(state.wordIdx) || 0) + 1) % WORDS.length; save(); renderGenki(); };
 
     document.getElementById("japanAddBtn").onclick = () => {
       const add = Number(document.getElementById("japanInput").value) || 0; if (!add) return;
       state.japanSaved = (Number(state.japanSaved) || 0) + add; document.getElementById("japanInput").value = "";
-      setKittyMood("Поезд едет дальше! Скоро Токио~ 🚄"); save(); renderJapan(); renderCat(); toast("Добавлено");
+      save(); renderJapan(); toast("Добавлено");
     };
     document.getElementById("ticketPassengerBtn").onclick = () => {
       document.getElementById("passengerInput").value = state.passengerName || "Принцесса Сакуры 🌸";
@@ -1789,16 +1786,16 @@
         try {
           const p = JSON.parse(r.result);
           state = { ...defaultState(), ...p, mood: normalizeMood(p.mood) };
-          save(); applyBg(); renderWeight(); renderCat(); renderGenki(); renderJapan(); renderDailyQuote(); renderPrincess(); toast("Загружено");
+          save(); applyBg(); renderWeight(); renderJapan(); renderPrincess(); toast("Загружено");
         } catch { toast("Ошибка JSON"); }
       };
       r.readAsText(f);
     };
 
-    document.getElementById("gpSpinWalkBtn").onclick = () => { state.princess.walk = rollWalk(); state.princess.walkDone = false; save(); renderPrincess(); toast("Слот шагов открыт! 🩰"); };
-    document.getElementById("gpSpinBoudoirBtn").onclick = () => { state.princess.boudoir = GP_DECK[Math.floor(Math.random() * GP_DECK.length)]; state.princess.boudoirDone = false; save(); renderPrincess(); toast("Дело дня выбрано! 🎀"); };
-    document.getElementById("gpWalkCheckBtn").onclick = () => { if (!state.princess.walk) return toast("Сначала крути шаги 🩰"); state.princess.walkDone = !state.princess.walkDone; save(); renderPrincess(); };
-    document.getElementById("gpBoudoirCheckBtn").onclick = () => { if (!state.princess.boudoir) return toast("Сначала крути дело 🎀"); state.princess.boudoirDone = !state.princess.boudoirDone; save(); renderPrincess(); };
+    document.getElementById("gpSpinWalkBtn").onclick = (e) => { e.preventDefault(); toast("Прокрутка шагов заблокирована 🔒"); };
+    document.getElementById("gpSpinBoudoirBtn").onclick = (e) => { e.preventDefault(); toast("Прокрутка дела заблокирована 🔒"); };
+    document.getElementById("gpWalkCheckBtn").onclick = () => { state.princess.walkDone = !state.princess.walkDone; save(); renderPrincess(); };
+    document.getElementById("gpBoudoirCheckBtn").onclick = () => { state.princess.boudoirDone = !state.princess.boudoirDone; save(); renderPrincess(); };
     document.getElementById("gpOpenMenuBtn").onclick = () => {
       const gp = state.princess;
       if (gp.treat || !gp.walk || !gp.boudoir || !gp.walkDone || !gp.boudoirDone) return;
@@ -1810,18 +1807,68 @@
       if (rolled.stars === 5) gp.stats.s5 = (gp.stats.s5 || 0) + 1; else if (rolled.stars === 4) gp.stats.s4 = (gp.stats.s4 || 0) + 1; else gp.stats.s3 = (gp.stats.s3 || 0) + 1;
       gp.stats.counts[rolled.name] = (gp.stats.counts[rolled.name] || 0) + 1;
       gp.history.unshift({ date: getTodayIso(), done: true, walk: gp.walk.label, boudoir: gp.boudoir.text, treat: rolled.name, stars: rolled.stars });
-      state.catXp = (Number(state.catXp) || 0) + 35; launchTicketFireworks(); save(); renderPrincess(); renderCat(); toast(`Открыто: ${rolled.name} (${rolled.stars}★) 🍰`);
+      launchTicketFireworks(); save(); renderPrincess(); toast(`Открыто: ${rolled.name} (${rolled.stars}★) 🍰`);
     };
-    document.getElementById("gpNewDayBtn").onclick = () => {
-      const gp = state.princess;
-      if (!gp.treat) { gp.streak = 0; gp.history.unshift({ date: getTodayIso(), done: false, walk: gp.walk ? gp.walk.label : "—", boudoir: gp.boudoir ? gp.boudoir.text : "—", treat: "Не открыто", stars: 0 }); }
-      gp.walk = rollWalk(); gp.boudoir = GP_DECK[Math.floor(Math.random() * GP_DECK.length)]; gp.walkDone = false; gp.boudoirDone = false; gp.treat = null;
-      save(); renderPrincess(); toast("Новые задания дня призваны! 🪄");
-    };
+    document.getElementById("gpNewDayBtn").onclick = (e) => { e.preventDefault(); toast("Смена дня заблокирована 🔒"); };
     document.getElementById("gpToggleHistoryBtn").onclick = () => { state.princess.historyOpen = !state.princess.historyOpen; save(); renderPrincess(); };
     document.getElementById("gpStreakBtn").onclick = openPrincessStats;
     document.getElementById("gpOpenStatsBtn").onclick = openPrincessStats;
     document.getElementById("gpStatsCloseBtn").onclick = () => document.getElementById("gpStatsModal").classList.remove("open");
+
+    // Time Tracker bindings
+    const timeCatSel = document.getElementById("timeCategorySelect");
+    const timeCustomCatInp = document.getElementById("timeCustomCatInput");
+    timeCatSel.onchange = () => {
+      timeCustomCatInp.style.display = timeCatSel.value === "Своя категория" ? "block" : "none";
+    };
+    document.getElementById("timeDateInput").onchange = (e) => {
+      state.timeDate = e.target.value || getTodayIso();
+      save();
+      renderTimeTracker();
+    };
+    document.getElementById("timeAddBtn").onclick = () => {
+      const date = document.getElementById("timeDateInput").value || getTodayIso();
+      const startStr = document.getElementById("timeStartInput").value;
+      const endStr = document.getElementById("timeEndInput").value;
+      const startMin = parseMinutes(startStr);
+      const endMin = endStr === "00:00" ? 1440 : parseMinutes(endStr);
+      if (startMin === null || endMin === null || endMin <= startMin) {
+        return toast("Укажи корректный интервал (например, 09:00–10:30 или до 00:00)");
+      }
+      let category = timeCatSel.value;
+      if (category === "Своя категория") {
+        const custom = timeCustomCatInp.value.trim();
+        if (!custom) return toast("Введи название своей категории");
+        category = custom;
+      }
+      const note = document.getElementById("timeNoteInput").value.trim();
+      state.timeLogs = state.timeLogs || [];
+      state.timeLogs.push({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        date,
+        start: startStr,
+        end: endStr,
+        startMin,
+        endMin,
+        category,
+        note
+      });
+      state.timeDate = date;
+      document.getElementById("timeNoteInput").value = "";
+      save();
+      renderTimeTracker();
+      toast("Блок времени сохранён 🕒");
+    };
+    document.getElementById("timePrevMonthBtn").onclick = () => {
+      if (state.timeMonth === 0) { state.timeMonth = 11; state.timeYear--; } else state.timeMonth--;
+      save();
+      renderTimeTracker();
+    };
+    document.getElementById("timeNextMonthBtn").onclick = () => {
+      if (state.timeMonth === 11) { state.timeMonth = 0; state.timeYear++; } else state.timeMonth++;
+      save();
+      renderTimeTracker();
+    };
 
     // Sweet Letter modal
     const letterBackdrop = document.getElementById("letterBackdrop");
@@ -1840,14 +1887,7 @@
       document.getElementById("drawLetterBtn").textContent = "Вытянуть другое письмо 💌";
     };
 
-    // Mascot & twinkles
-    const mascotPhrases = ["Ты сегодня просто чудо! 🎀", "Сакура цветёт для тебя 🌸", "Не забудь улыбнуться ♡", "У тебя всё получится, мяу! ✨", "Немного магии Токио для тебя 🍓"];
-    let mascotTimer;
-    document.getElementById("kawaiiMascot").onclick = () => {
-      const b = document.getElementById("mascotBubble");
-      b.textContent = mascotPhrases[Math.floor(Math.random() * mascotPhrases.length)];
-      b.classList.add("show"); clearTimeout(mascotTimer); mascotTimer = setTimeout(() => b.classList.remove("show"), 2600);
-    };
+    // Twinkles
     const starChars = ["✦", "✧", "⋆", "˚", "♡"];
     setInterval(() => {
       if (document.hidden) return;
@@ -1858,7 +1898,7 @@
     }, 700);
 
     try {
-      applyBg(); renderWeight(); renderCat(); renderGenki(); renderJapan(); renderDailyQuote(); renderPrincess();
+      applyBg(); renderWeight(); renderJapan(); renderPrincess(); renderTimeTracker();
     } catch (err) {
       console.error("Init error:", err);
       toast("Ошибка запуска приложения");
